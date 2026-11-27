@@ -91,7 +91,7 @@ export function HomeHeroCarousel() {
               </div>
             )}
 
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] text-white">
+            <h1 className="font-gothic text-5xl sm:text-7xl lg:text-8xl leading-[0.92] text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
               {slide.headline}
             </h1>
 

@@ -1,31 +1,35 @@
 @import "tailwindcss";
 
 /* ============================================================
-   61st Sec — Global Design System
-   Background #0A0A0A | Surface #FFFFFF / #F4F1EA | Ink #111111
-   Accent Gold #C9A227 | Red #8E1F1F | Teal #2E7E86
+   61st Sec — Liquid Death Inspired Theme Tokens
+   Pitch Black #000000 / #111111 | Bone #F5F2EB | White #FFFFFF
+   Vintage Gold #CBA14F | Blood Red #8E1F1F | Ice Teal #2E7E86
    ============================================================ */
 
 :root {
-  --bg-black: #0a0a0a;
-  --surface-white: #ffffff;
-  --surface-cream: #f4f1ea;
-  --ink-dark: #111111;
-  --accent-gold: #c9a227;
-  --accent-red: #8e1f1f;
-  --accent-teal: #2e7e86;
+  --ld-black: #000000;
+  --ld-dark: #111111;
+  --ld-charcoal: #151515;
+  --ld-white: #ffffff;
+  --ld-bone: #f5f2eb;
+  --ld-gold: #cba14f;
+  --ld-red: #8e1f1f;
+  --ld-teal: #2e7e86;
 }
 
 @theme inline {
-  --color-bg-black: var(--bg-black);
-  --color-surface-white: var(--surface-white);
-  --color-surface-cream: var(--surface-cream);
-  --color-ink-dark: var(--ink-dark);
-  --color-accent-gold: var(--accent-gold);
-  --color-accent-red: var(--accent-red);
-  --color-accent-teal: var(--accent-teal);
-  --font-display: var(--font-anton);
-  --font-sans: var(--font-inter);
+  --color-ld-black: var(--ld-black);
+  --color-ld-dark: var(--ld-dark);
+  --color-ld-charcoal: var(--ld-charcoal);
+  --color-ld-white: var(--ld-white);
+  --color-ld-bone: var(--ld-bone);
+  --color-ld-gold: var(--ld-gold);
+  --color-ld-red: var(--ld-red);
+  --color-ld-teal: var(--ld-teal);
+  --font-display: var(--font-oswald);
+  --font-gothic: var(--font-pirata);
+  --font-serif-slab: var(--font-roboto-slab);
+  --font-sans: var(--font-oswald);
 }
 
 html {
@@ -35,25 +39,45 @@ html {
 }
 
 body {
-  background-color: var(--bg-black);
-  color: #ffffff;
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  background-color: var(--ld-black);
+  color: var(--ld-white);
+  font-family: var(--font-roboto-slab), Georgia, serif;
   overflow-x: hidden;
 }
 
 .font-display {
-  font-family: var(--font-anton), Impact, 'Arial Black', sans-serif;
-  letter-spacing: 0.02em;
+  font-family: var(--font-oswald), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.font-gothic {
+  font-family: var(--font-pirata), Georgia, serif;
+}
+
+.font-slab {
+  font-family: var(--font-roboto-slab), Georgia, serif;
 }
 
 ::selection {
-  background-color: var(--accent-gold);
-  color: #0a0a0a;
+  background-color: var(--ld-gold);
+  color: #000000;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-gold);
+  outline: 2px solid var(--ld-gold);
   outline-offset: 2px;
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 24s linear infinite;
 }
 
 @keyframes glitch-jitter {

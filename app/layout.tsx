@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Anton, Inter } from 'next/font/google';
+import { Oswald, Pirata_One, Roboto_Slab } from 'next/font/google';
 import './globals.css';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { IMAGES } from '@/data/images';
@@ -11,14 +11,20 @@ import { CartDrawer } from '@/components/layout/CartDrawer';
 import { CookieBanner } from '@/components/layout/CookieBanner';
 import { EmailPopup } from '@/components/layout/EmailPopup';
 
-const anton = Anton({
-  variable: '--font-anton',
+const oswald = Oswald({
+  variable: '--font-oswald',
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+});
+
+const pirata = Pirata_One({
+  variable: '--font-pirata',
   subsets: ['latin'],
   weight: '400',
 });
 
-const inter = Inter({
-  variable: '--font-inter',
+const robotoSlab = Roboto_Slab({
+  variable: '--font-roboto-slab',
   subsets: ['latin'],
 });
 
@@ -65,8 +71,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${anton.variable} ${inter.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#0A0A0A] text-white">
+    <html lang="en" className={`${oswald.variable} ${pirata.variable} ${robotoSlab.variable}`}>
+      <body className="min-h-screen flex flex-col bg-black text-white">
         <SiteProvider>
           <AnnouncementBar />
           <SiteHeader />

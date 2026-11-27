@@ -42,6 +42,24 @@ export default function HomePage() {
       {/* 2. Hero Carousel (3 slides) */}
       <HomeHeroCarousel />
 
+      {/* Liquid Death Style Marquee Ticker */}
+      <div className="bg-black border-y border-[#CBA14F]/50 py-3 overflow-hidden select-none">
+        <div className="animate-marquee flex items-center gap-8 text-xs sm:text-sm font-display tracking-[0.22em] text-[#CBA14F]">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <span key={i} className="whitespace-nowrap flex items-center gap-8">
+              <span>0.0% ALCOHOL</span>
+              <span>★</span>
+              <span>NON-ALCOHOLIC BEER</span>
+              <span>★</span>
+              <span>THE 61ST SECOND DOESN&apos;T EXIST</span>
+              <span>★</span>
+              <span>OUT OF STOCK · JOIN NOTIFY ME</span>
+              <span>★</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* 3. 0.0% Strip */}
       <section className="bg-[#C9A227] text-[#0A0A0A] py-10 sm:py-12 px-4 sm:px-6 border-b border-black/20">
         <div className="max-w-7xl mx-auto">
