@@ -154,7 +154,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Video Section */}
+      {/* 6. Kill Plastic Full-Width Banner */}
+      <section className="bg-black border-y border-white/15 relative overflow-hidden">
+        <Link href="/pages/kill-plastic" className="block group relative">
+          <img
+            src={IMAGES.IMG_31.src}
+            alt={IMAGES.IMG_31.alt}
+            loading="lazy"
+            className="w-full h-56 sm:h-72 object-cover opacity-70 group-hover:opacity-90 transition-opacity"
+          />
+          <div className="absolute inset-0 bg-black/45 flex flex-col items-center justify-center text-center px-4">
+            <p className="text-xs font-display tracking-[0.25em] text-[#CBA14F] mb-2">
+              ALUMINIUM OVER PLASTIC
+            </p>
+            <h2 className="font-gothic text-4xl sm:text-6xl text-white">
+              KILL PLASTIC. CAN EVERYTHING.
+            </h2>
+            <span className="mt-4 inline-block px-6 py-2.5 bg-[#CBA14F] text-black font-display text-sm tracking-widest group-hover:bg-white transition-colors">
+              READ THE MISSION →
+            </span>
+          </div>
+        </Link>
+      </section>
+
+      {/* 7. Video Section */}
       <section className="bg-[#0A0A0A] py-16 sm:py-20 px-4 sm:px-6 border-b border-white/15">
         <div className="max-w-5xl mx-auto space-y-6">
           <div className="text-center space-y-2">
