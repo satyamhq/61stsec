@@ -17,19 +17,19 @@ export const metadata: Metadata = {
 
 export default function CareersPage() {
   return (
-    <div className="bg-[#0A0A0A] text-white">
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-          <div className="space-y-4">
+    <div className="bg-[#050505] bg-ld-grain text-white">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6 space-y-4">
             <ZeroBadge variant="gold" />
-            <h1 className="font-display text-5xl sm:text-7xl uppercase leading-[0.95] text-white">
-              WORK AT 61ST SEC.
+            <h1 className="font-gothic text-6xl sm:text-8xl leading-[0.9] text-white">
+              Work at 61st Sec.
             </h1>
-            <p className="text-base text-white/75">
-              We are building a 0.0% alcohol beer brand that lives past the 60-second mark.
+            <p className="text-base sm:text-lg text-white/80 font-slab">
+              We are building a 0.0% alcohol non-alcoholic beer brand that lives past the 60-second mark.
             </p>
           </div>
-          <div className="aspect-video bg-[#111111] border border-white/15 overflow-hidden">
+          <div className="lg:col-span-6 aspect-video bg-[#0C0C0C] border-2 border-[#CBA14F]/50 shadow-[8px_8px_0_rgba(203,161,79,0.2)] overflow-hidden">
             <img
               src={IMAGES.IMG_45.src}
               alt={IMAGES.IMG_45.alt}
@@ -40,23 +40,23 @@ export default function CareersPage() {
 
         {/* Roles List */}
         <div className="space-y-4">
-          <h2 className="font-display text-3xl uppercase text-[#C9A227]">OPEN ROLES</h2>
+          <h2 className="font-gothic text-4xl sm:text-5xl text-[#CBA14F]">Open Roles</h2>
           <div className="space-y-4">
             {ROLES.map((role) => (
               <div
                 key={role.id}
-                className="p-6 bg-[#111111] border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="p-6 bg-[#0D0D0D] border-2 border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-5"
               >
-                <div className="space-y-1">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#C9A227]">
+                <div className="space-y-1.5">
+                  <p className="font-display text-xs uppercase tracking-[0.2em] text-[#CBA14F]">
                     {role.department} · {role.location}
                   </p>
                   <h3 className="font-display text-2xl uppercase text-white">{role.title}</h3>
-                  <p className="text-sm text-white/70">{role.description}</p>
+                  <p className="text-sm text-white/75 font-slab">{role.description}</p>
                 </div>
                 <Link
                   href="/pages/contact"
-                  className="shrink-0 px-5 py-2.5 bg-[#C9A227] text-[#0A0A0A] font-display text-sm uppercase tracking-wider hover:bg-white transition-colors text-center"
+                  className="btn-ld-gold px-6 py-3 text-xs shrink-0"
                 >
                   Apply via Contact ({SITE_CONFIG.contactEmail})
                 </Link>
@@ -66,13 +66,13 @@ export default function CareersPage() {
         </div>
 
         {/* Benefits Placeholder */}
-        <div className="p-6 bg-[#111111] border border-white/15 space-y-2">
-          <h2 className="font-display text-2xl uppercase text-white">BENEFITS</h2>
-          <p className="text-sm text-white/75 font-mono">{SITE_CONFIG.benefitsPlaceholder}</p>
+        <div className="p-6 sm:p-8 bg-[#0D0D0D] border-2 border-white/20 space-y-2">
+          <h2 className="font-display text-2xl uppercase text-[#CBA14F]">BENEFITS</h2>
+          <p className="text-sm text-white/80 font-mono">{SITE_CONFIG.benefitsPlaceholder}</p>
         </div>
 
         {/* Team Lifestyle Strip (IMG-21) */}
-        <div className="aspect-video bg-[#111111] border border-white/15 overflow-hidden">
+        <div className="aspect-video bg-[#0C0C0C] border-2 border-white/20 overflow-hidden">
           <img
             src={IMAGES.IMG_21.src}
             alt={IMAGES.IMG_21.alt}

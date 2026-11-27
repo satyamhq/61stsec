@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 /* ============================================================
-   61st Sec — Liquid Death Inspired Theme Tokens
-   Pitch Black #000000 / #111111 | Bone #F5F2EB | White #FFFFFF
-   Vintage Gold #CBA14F | Blood Red #8E1F1F | Ice Teal #2E7E86
+   61st Sec — Liquid Death-Inspired Design System
+   Pitch Black #000000 / #0B0B0B | Antique Bone #F5F0E1
+   Vintage Brass Gold #CBA14F | Blood Red #8E1F1F | Ice Teal #2E7E86
    ============================================================ */
 
 :root {
   --ld-black: #000000;
-  --ld-dark: #111111;
-  --ld-charcoal: #151515;
+  --ld-dark: #0b0b0b;
+  --ld-charcoal: #141414;
   --ld-white: #ffffff;
-  --ld-bone: #f5f2eb;
+  --ld-bone: #f5f0e1;
   --ld-gold: #cba14f;
+  --ld-gold-bright: #e5c871;
   --ld-red: #8e1f1f;
   --ld-teal: #2e7e86;
 }
@@ -45,6 +46,22 @@ body {
   overflow-x: hidden;
 }
 
+/* Custom Dark Metal Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2619;
+  border: 2px solid #050505;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ld-gold);
+}
+
 .font-display {
   font-family: var(--font-oswald), Impact, sans-serif;
   text-transform: uppercase;
@@ -57,6 +74,88 @@ body {
 
 .font-slab {
   font-family: var(--font-roboto-slab), Georgia, serif;
+}
+
+/* Distressed analog film grain texture for dark poster sections */
+.bg-ld-grain {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+    radial-gradient(rgba(203, 161, 79, 0.03) 1px, transparent 0);
+  background-size: 24px 24px, 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* Paper grain texture on antique bone surfaces */
+.bg-ld-bone-grain {
+  background-color: #f5f0e1;
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(142, 31, 31, 0.02) 1px, transparent 0);
+  background-size: 20px 20px, 13px 13px;
+  background-position: 0 0, 6px 6px;
+}
+
+/* Brutalist Liquid Death Rectangular CTA Buttons */
+.btn-ld-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ld-gold);
+  color: #050505;
+  border: 2px solid var(--ld-gold);
+  font-family: var(--font-oswald), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.18);
+}
+.btn-ld-gold:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ld-gold);
+}
+
+.btn-ld-black {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0a0a0a;
+  color: var(--ld-gold);
+  border: 2px solid #0a0a0a;
+  font-family: var(--font-oswald), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  box-shadow: 4px 4px 0 var(--ld-gold);
+}
+.btn-ld-black:hover {
+  background-color: var(--ld-gold);
+  color: #000000;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #0a0a0a;
+}
+
+.btn-ld-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  font-family: var(--font-oswald), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  transition: all 150ms ease;
+}
+.btn-ld-outline:hover {
+  border-color: var(--ld-gold);
+  color: var(--ld-gold);
+  background-color: rgba(203, 161, 79, 0.08);
 }
 
 ::selection {
@@ -74,20 +173,31 @@ body {
   100% { transform: translateX(-50%); }
 }
 
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 24s linear infinite;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 30s linear infinite;
 }
 
 @keyframes glitch-jitter {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-1px, 1px); }
-  40% { transform: translate(1px, -1px); }
-  60% { transform: translate(-1px, 0); }
-  80% { transform: translate(1px, 1px); }
+  0%, 100% { transform: translate(0, 0); text-shadow: 2px 0 #8e1f1f, -2px 0 #2e7e86; }
+  20% { transform: translate(-2px, 1px); text-shadow: -2px 0 #cba14f, 2px 0 #8e1f1f; }
+  40% { transform: translate(2px, -1px); text-shadow: 2px 1px #8e1f1f, -2px -1px #ffffff; }
+  60% { transform: translate(-1px, 2px); text-shadow: -3px 0 #cba14f, 3px 0 #2e7e86; }
+  80% { transform: translate(1px, -1px); text-shadow: 2px 0 #ffffff, -2px 0 #8e1f1f; }
 }
 
 .animate-glitch {
-  animation: glitch-jitter 0.25s steps(2) infinite;
+  animation: glitch-jitter 0.22s steps(2) infinite;
 }

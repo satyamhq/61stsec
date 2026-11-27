@@ -1,5 +1,6 @@
 // ============================================================
 // 61st Sec — Page 7: About / Manifesto (/pages/manifesto)
+// Liquid Death Editorial Manifesto Style
 // ============================================================
 
 import type { Metadata } from 'next';
@@ -8,6 +9,7 @@ import { PRODUCTS } from '@/data/products';
 import { ProductCard } from '@/components/products/ProductCard';
 import { VideoPosterBlock } from '@/components/home/VideoPosterBlock';
 import { ZeroBadge } from '@/components/brand/ZeroBadge';
+import { TornEdge } from '@/components/brand/TornEdge';
 
 export const metadata: Metadata = {
   title: '61st Sec: About & Manifesto — Non-Alcoholic Beer, 0.0% Alcohol',
@@ -18,13 +20,13 @@ export const metadata: Metadata = {
 
 export default function ManifestoPage() {
   return (
-    <div className="bg-[#0A0A0A] text-white">
+    <div className="bg-[#050505] bg-ld-grain text-white">
       {/* 1. ABOUT US + Poster */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-8">
-        <div className="space-y-3">
+        <div className="space-y-4">
           <ZeroBadge variant="gold" />
-          <h1 className="font-display text-5xl sm:text-7xl uppercase text-white">ABOUT US</h1>
-          <p className="text-lg text-white/75 max-w-2xl">
+          <h1 className="font-gothic text-6xl sm:text-8xl leading-[0.9] text-white">About Us</h1>
+          <p className="text-lg sm:text-xl text-white/80 max-w-2xl font-slab">
             The 61st second doesn&apos;t exist. Drink it anyway.
           </p>
         </div>
@@ -36,41 +38,46 @@ export default function ManifestoPage() {
         />
       </section>
 
-      {/* 2. Manifesto Text */}
-      <section className="bg-[#F4F1EA] text-[#111111] py-16 sm:py-20 px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto space-y-8">
-          <h2 className="font-display text-4xl sm:text-6xl uppercase leading-[0.95]">
-            A MINUTE HAS 60 SECONDS. NOBODY SAID YOU HAD TO STOP THERE.
+      {/* 2. Manifesto Text (Antique Bone Paper with Torn Edges) */}
+      <section className="relative bg-ld-bone-grain text-[#111111]">
+        <TornEdge fill="#F5F0E1" className="bg-[#050505]" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-22 space-y-10">
+          <h2 className="font-gothic text-5xl sm:text-7xl leading-[0.9] text-[#0A0A0A]">
+            A minute has 60 seconds. Nobody said you had to stop there.
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm sm:text-base text-[#111111]/85 leading-relaxed">
-            <div className="space-y-2">
-              <h3 className="font-display text-xl uppercase text-[#111111]">WHY A 61ST SECOND</h3>
-              <p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 bg-[#0A0A0A] text-white border-2 border-[#0A0A0A] shadow-[6px_6px_0_#CBA14F] space-y-2.5">
+              <span className="font-display text-xs tracking-[0.22em] text-[#CBA14F]">01 · CONCEPT</span>
+              <h3 className="font-display text-2xl uppercase text-white">WHY A 61ST SECOND</h3>
+              <p className="text-sm text-white/80 leading-relaxed font-slab">
                 Every calendar and every clock tells you when the minute ends. The 61st second is the extra beat you steal for yourself — no permission needed.
               </p>
             </div>
-            <div className="space-y-2">
-              <h3 className="font-display text-xl uppercase text-[#111111]">WHY 0.0% BEER</h3>
-              <p>
+            <div className="p-6 bg-[#0A0A0A] text-white border-2 border-[#0A0A0A] shadow-[6px_6px_0_#CBA14F] space-y-2.5">
+              <span className="font-display text-xs tracking-[0.22em] text-[#CBA14F]">02 · ZERO ALCOHOL</span>
+              <h3 className="font-display text-2xl uppercase text-white">WHY 0.0% BEER</h3>
+              <p className="text-sm text-white/80 leading-relaxed font-slab">
                 Real beer belongs at 2 pm, after a workout, at your desk, and at 1 am. Brewing at 0.0% alcohol means you get all the beer and keep all your tomorrow.
               </p>
             </div>
-            <div className="space-y-2">
-              <h3 className="font-display text-xl uppercase text-[#111111]">WHY A TALLBOY CAN</h3>
-              <p>
+            <div className="p-6 bg-[#0A0A0A] text-white border-2 border-[#0A0A0A] shadow-[6px_6px_0_#CBA14F] space-y-2.5">
+              <span className="font-display text-xs tracking-[0.22em] text-[#CBA14F]">03 · PACKAGING</span>
+              <h3 className="font-display text-2xl uppercase text-white">WHY A TALLBOY CAN</h3>
+              <p className="text-sm text-white/80 leading-relaxed font-slab">
                 Aluminium chills faster, blocks light completely, and recycles infinitely without plastic waste. Plus, it looks like it means business.
               </p>
             </div>
           </div>
         </div>
+        <TornEdge fill="#050505" />
       </section>
 
       {/* 3. The 3 Drink Blocks */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
-        <h2 className="font-display text-3xl sm:text-5xl uppercase text-white mb-8">
-          THE THREE DRINKS
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-22">
+        <h2 className="font-gothic text-5xl sm:text-6xl text-white mb-10">
+          The Three Drinks
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
           {PRODUCTS.map((p) => (
             <ProductCard key={p.id} product={p} showDescription />
           ))}
@@ -78,9 +85,9 @@ export default function ManifestoPage() {
       </section>
 
       {/* 4. Story Photo */}
-      <section className="bg-[#111111] border-t border-white/15 py-16 px-4 sm:px-6">
+      <section className="bg-[#0D0D0D] border-t-2 border-[#CBA14F]/35 py-16 sm:py-20 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-          <div className="aspect-[4/3] bg-[#0A0A0A] border border-white/15 overflow-hidden">
+          <div className="aspect-[4/3] bg-[#050505] border-2 border-white/20 shadow-[8px_8px_0_rgba(203,161,79,0.2)] overflow-hidden">
             <img
               src={IMAGES.IMG_34.src}
               alt={IMAGES.IMG_34.alt}
@@ -89,13 +96,13 @@ export default function ManifestoPage() {
             />
           </div>
           <div className="space-y-4">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9A227]">
+            <p className="font-display text-xs uppercase tracking-[0.22em] text-[#CBA14F]">
               THE 61 WATCH
             </p>
-            <h2 className="font-display text-3xl sm:text-5xl uppercase text-white">
-              FROZEN PAST 60
+            <h2 className="font-gothic text-4xl sm:text-6xl leading-[0.95] text-white">
+              Frozen Past 60
             </h2>
-            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
+            <p className="text-sm sm:text-base text-white/80 leading-relaxed font-slab">
               Our mark is the 61 Watch — a dial that refuses to reset at 60. No mascot, no gimmicks, just a reminder that 0.0% alcohol lets you own every extra second.
             </p>
           </div>

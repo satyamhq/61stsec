@@ -4,28 +4,29 @@
 
 import Link from 'next/link';
 import { IMAGES } from '@/data/images';
+import { ZeroBadge } from '@/components/brand/ZeroBadge';
 
 export default function NotFound() {
   return (
-    <div className="bg-[#0A0A0A] text-white py-16 sm:py-24 px-4 sm:px-6 text-center">
+    <div className="bg-[#050505] bg-ld-grain text-white py-16 sm:py-24 px-4 sm:px-6 text-center">
       <div className="max-w-xl mx-auto space-y-6">
-        <div className="w-64 h-64 mx-auto bg-[#111111] border border-white/15 overflow-hidden">
+        <div className="w-64 h-64 mx-auto bg-[#0B0B0B] border-2 border-[#CBA14F]/60 shadow-[8px_8px_0_rgba(203,161,79,0.22)] overflow-hidden">
           <img
             src={IMAGES.IMG_48.src}
             alt={IMAGES.IMG_48.alt}
             className="w-full h-full object-cover"
           />
         </div>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9A227]">ERROR 404</p>
-        <h1 className="font-display text-4xl sm:text-6xl uppercase leading-[0.95] text-white">
-          THIS PAGE LIVES IN THE 62ND SECOND. IT DOESN&apos;T EXIST EITHER.
+        <div className="flex justify-center">
+          <ZeroBadge variant="gold" />
+        </div>
+        <p className="font-display text-xs uppercase tracking-[0.26em] text-[#CBA14F]">ERROR 404</p>
+        <h1 className="font-gothic text-5xl sm:text-6xl leading-[0.92] text-white">
+          This page lives in the 62nd second. It doesn&apos;t exist either.
         </h1>
-        <div className="pt-2">
-          <Link
-            href="/"
-            className="inline-block px-7 py-3.5 bg-[#C9A227] text-[#0A0A0A] font-display text-lg uppercase tracking-wider hover:bg-white transition-colors"
-          >
-            GO TO HOMEPAGE
+        <div className="pt-3">
+          <Link href="/" className="btn-ld-gold px-8 py-4 text-base">
+            GO TO HOMEPAGE →
           </Link>
         </div>
       </div>

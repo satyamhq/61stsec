@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 
 export default function AccountLoginPage() {
   return (
-    <div className="bg-[#0A0A0A] text-white py-16 sm:py-24 px-4 sm:px-6">
-      <div className="max-w-md mx-auto border border-white/20 bg-[#111111] p-8 space-y-6 text-center">
+    <div className="bg-[#050505] bg-ld-grain text-white py-16 sm:py-24 px-4 sm:px-6">
+      <div className="max-w-md mx-auto border-2 border-[#CBA14F] bg-[#0B0B0B] p-8 sm:p-10 shadow-[8px_8px_0_rgba(203,161,79,0.25)] space-y-6 text-center">
         <img
           src={IMAGES.IMG_01.src}
           alt={IMAGES.IMG_01.alt}
@@ -26,10 +26,10 @@ export default function AccountLoginPage() {
         <div className="flex justify-center">
           <ZeroBadge variant="gold" />
         </div>
-        <h1 className="font-display text-3xl sm:text-4xl uppercase text-white">
-          ACCOUNTS DROP WITH THE FIRST BATCH
+        <h1 className="font-gothic text-4xl sm:text-5xl leading-[0.95] text-white">
+          Accounts drop with the first batch
         </h1>
-        <p className="text-sm text-white/75">
+        <p className="text-sm text-white/80 font-slab">
           Accounts drop with the first batch — join the list and we&apos;ll notify you as soon as sign-in opens.
         </p>
         <NotifyMeForm

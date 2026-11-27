@@ -16,13 +16,13 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-[#0A0A0A] text-white py-14 sm:py-20 px-4 sm:px-6">
+    <div className="bg-[#050505] bg-ld-grain text-white py-14 sm:py-20 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto space-y-8">
-        <div className="space-y-3">
+        <div className="space-y-4 border-b border-white/15 pb-6">
           <ZeroBadge variant="gold" />
-          <h1 className="font-display text-5xl sm:text-7xl uppercase text-white">CONTACT US</h1>
-          <p className="text-base text-white/75">
-            Direct email: <span className="text-[#C9A227] font-mono">{SITE_CONFIG.contactEmail}</span>
+          <h1 className="font-gothic text-6xl sm:text-8xl leading-[0.9] text-white">Contact Us</h1>
+          <p className="text-base text-white/80 font-slab">
+            Direct email: <span className="text-[#CBA14F] font-mono">{SITE_CONFIG.contactEmail}</span>
           </p>
         </div>
 

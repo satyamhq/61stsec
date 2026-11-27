@@ -1,5 +1,6 @@
 // ============================================================
 // 61st Sec — Reusable Notify Me / Email Signup Form
+// Liquid Death brutalist dark/light styling
 // ============================================================
 'use client';
 
@@ -98,10 +99,10 @@ export function NotifyMeForm({
   if (status === 'success') {
     return (
       <div
-        className={`p-3.5 border text-sm font-medium ${
+        className={`p-3.5 border-2 font-medium text-sm ${
           isLight
-            ? 'bg-[#111111] text-[#C9A227] border-[#111111]'
-            : 'bg-[#C9A227]/15 text-[#C9A227] border-[#C9A227]/60'
+            ? 'bg-[#0A0A0A] text-[#CBA14F] border-[#0A0A0A]'
+            : 'bg-[#CBA14F]/15 text-[#CBA14F] border-[#CBA14F]'
         } ${className}`}
         role="status"
       >
@@ -136,10 +137,10 @@ export function NotifyMeForm({
           placeholder={placeholder}
           aria-label="Email address for Notify Me"
           required
-          className={`flex-1 px-3.5 py-2.5 text-sm border outline-none transition-colors ${
+          className={`flex-1 px-3.5 py-2.5 text-sm border-2 outline-none transition-colors ${
             isLight
-              ? 'bg-white text-[#111111] border-[#111111]/30 placeholder:text-[#111111]/50 focus:border-[#111111]'
-              : 'bg-[#141414] text-white border-white/25 placeholder:text-white/45 focus:border-[#C9A227]'
+              ? 'bg-white text-[#111111] border-[#111111]/40 placeholder:text-[#111111]/50 focus:border-[#111111]'
+              : 'bg-[#0D0D0D] text-white border-white/25 placeholder:text-white/45 focus:border-[#CBA14F]'
           }`}
         />
         {includePhone && (
@@ -149,20 +150,20 @@ export function NotifyMeForm({
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Phone (optional)"
             aria-label="Phone number (optional)"
-            className={`sm:w-44 px-3.5 py-2.5 text-sm border outline-none transition-colors ${
+            className={`sm:w-44 px-3.5 py-2.5 text-sm border-2 outline-none transition-colors ${
               isLight
-                ? 'bg-white text-[#111111] border-[#111111]/30 placeholder:text-[#111111]/50 focus:border-[#111111]'
-                : 'bg-[#141414] text-white border-white/25 placeholder:text-white/45 focus:border-[#C9A227]'
+                ? 'bg-white text-[#111111] border-[#111111]/40 placeholder:text-[#111111]/50 focus:border-[#111111]'
+                : 'bg-[#0D0D0D] text-white border-white/25 placeholder:text-white/45 focus:border-[#CBA14F]'
             }`}
           />
         )}
         <button
           type="submit"
           disabled={status === 'loading'}
-          className={`px-5 py-2.5 text-xs sm:text-sm font-display uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap ${
+          className={`px-5 py-2.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.16em] border-2 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap ${
             isLight
-              ? 'bg-[#111111] text-[#C9A227] hover:bg-[#C9A227] hover:text-[#111111]'
-              : 'bg-[#C9A227] text-[#0A0A0A] hover:bg-white hover:text-[#0A0A0A]'
+              ? 'bg-[#0A0A0A] text-[#CBA14F] border-[#0A0A0A] hover:bg-[#CBA14F] hover:text-[#0A0A0A]'
+              : 'bg-[#CBA14F] text-[#050505] border-[#CBA14F] hover:bg-white hover:border-white'
           }`}
         >
           {status === 'loading' ? <WatchSpinner label="SAVING" /> : buttonLabel}
