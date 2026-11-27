@@ -1,22 +1,43 @@
 // ============================================================
 // 61st Sec — Page 11: The Club (/pages/61st-club)
-// Liquid Death Country Club Waitlist Style (no points or tiers)
 // ============================================================
 
 import type { Metadata } from 'next';
 import { IMAGES } from '@/data/images';
+import {
+  buildPageMetadata,
+  getBreadcrumbSchema,
+  getWebPageSchema,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ZeroBadge } from '@/components/brand/ZeroBadge';
 import { NotifyMeForm } from '@/components/forms/NotifyMeForm';
 
-export const metadata: Metadata = {
-  title: '61st Sec: The 61st Club — Non-Alcoholic Beer, 0.0% Alcohol',
-  description: 'The 61st Club is getting ready. Join the waitlist for early drops and first access.',
-  alternates: { canonical: '/pages/61st-club' },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: '61st Sec: The 61st Club — Waitlist, Non-Alcoholic Beer, 0.0% Alcohol',
+  description: 'The 61st Club is getting ready. Join the waitlist for early Batch 1 alerts and first-batch access.',
+  path: '/pages/61st-club',
+  image: IMAGES.IMG_37.src,
+  imageAlt: IMAGES.IMG_37.alt,
+});
 
 export default function ClubPage() {
   return (
     <div className="relative min-h-[82vh] flex items-center justify-center bg-[#050505] text-white overflow-hidden">
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            name: 'The 61st Club Waitlist',
+            description: 'Pre-launch waitlist for The 61st Club community and Batch 1 drops.',
+            path: '/pages/61st-club',
+          }),
+          getBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'The 61st Club', path: '/pages/61st-club' },
+          ]),
+        ]}
+      />
+
       <img
         src={IMAGES.IMG_37.src}
         alt={IMAGES.IMG_37.alt}

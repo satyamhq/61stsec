@@ -1,26 +1,55 @@
 // ============================================================
 // 61st Sec — Page 8: Sustainability (/pages/kill-plastic)
-// Liquid Death "#DeathToPlastic" Style Mission Page
 // ============================================================
 
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { IMAGES } from '@/data/images';
+import {
+  buildPageMetadata,
+  getBreadcrumbSchema,
+  getWebPageSchema,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { VideoPosterBlock } from '@/components/home/VideoPosterBlock';
 import { ZeroBadge } from '@/components/brand/ZeroBadge';
 import { TornEdge } from '@/components/brand/TornEdge';
 
-export const metadata: Metadata = {
-  title: '61st Sec: Kill Plastic — Non-Alcoholic Beer, 0.0% Alcohol',
-  description: 'Why 61st Sec brews in aluminium tallboy cans instead of plastic bottles.',
-  alternates: { canonical: '/pages/kill-plastic' },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: '61st Sec: Kill Plastic — Aluminium Sustainability, 0.0% Alcohol',
+  description:
+    'Why 61st Sec brews 0.0% alcohol non-alcoholic beer in infinitely recyclable aluminium tallboy cans instead of single-use plastic bottles.',
+  path: '/pages/kill-plastic',
+  image: IMAGES.IMG_35.src,
+  imageAlt: IMAGES.IMG_35.alt,
+});
 
 export default function KillPlasticPage() {
   return (
     <div className="bg-[#050505] bg-ld-grain text-white">
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            type: 'AboutPage',
+            name: 'Kill Plastic. Can Everything. — 61st Sec Sustainability',
+            description: 'Why 61st Sec uses infinitely recyclable aluminium tallboy cans instead of plastic bottles.',
+            path: '/pages/kill-plastic',
+          }),
+          getBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Kill Plastic', path: '/pages/kill-plastic' },
+          ]),
+        ]}
+      />
+
       {/* 1. Hero Graphic */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-8">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-18 space-y-8">
+        <nav aria-label="Breadcrumb" className="font-display text-xs tracking-[0.18em] text-white/55 flex items-center gap-2">
+          <Link href="/" className="hover:text-[#CBA14F]">HOME</Link>
+          <span>/</span>
+          <span className="text-[#CBA14F]">KILL PLASTIC</span>
+        </nav>
+
         <div className="space-y-4">
           <ZeroBadge variant="gold" />
           <h1 className="font-gothic text-6xl sm:text-8xl leading-[0.9] text-white">

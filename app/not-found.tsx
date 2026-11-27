@@ -3,8 +3,17 @@
 // ============================================================
 
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { IMAGES } from '@/data/images';
 import { ZeroBadge } from '@/components/brand/ZeroBadge';
+
+export const metadata: Metadata = {
+  title: '61st Sec: 404 Not Found — Non-Alcoholic Beer, 0.0% Alcohol',
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function NotFound() {
   return (

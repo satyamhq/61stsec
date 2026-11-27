@@ -1,28 +1,61 @@
 // ============================================================
 // 61st Sec — Page 2: Drinks / Shop All (/collections/beverages)
-// Strictly 3 non-alcoholic beers, no fake filters.
+// Strictly 3 non-alcoholic beers + AEO side-by-side comparison table
 // ============================================================
 
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { PRODUCTS } from '@/data/products';
+import { IMAGES } from '@/data/images';
 import { SITE_CONFIG } from '@/lib/site-config';
+import {
+  buildPageMetadata,
+  getBreadcrumbSchema,
+  getProductListSchema,
+  getWebPageSchema,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ZeroBadge, OutOfStockBadge } from '@/components/brand/ZeroBadge';
 import { NotifyMeForm } from '@/components/forms/NotifyMeForm';
 import { TornEdge } from '@/components/brand/TornEdge';
 
-export const metadata: Metadata = {
-  title: '61st Sec: Drinks — Non-Alcoholic Beer, 0.0% Alcohol',
+export const metadata: Metadata = buildPageMetadata({
+  title: '61st Sec: Drinks — Non-Alcoholic Beer Lineup, 0.0% Alcohol',
   description:
-    'Explore all 3 61st Sec 0.0% alcohol non-alcoholic beers: 61st Original, 61st Red, and 61st Frost.',
-  alternates: { canonical: '/collections/beverages' },
-};
+    'Explore all 3 61st Sec 0.0% alcohol non-alcoholic beers: 61st Original lager-style, 61st Red amber-style, and 61st Frost crisp ice wheat-style in 500 ml tallboys.',
+  path: '/collections/beverages',
+  image: IMAGES.IMG_20.src,
+  imageAlt: IMAGES.IMG_20.alt,
+});
 
 export default function BeveragesPage() {
   return (
     <div className="bg-[#050505] bg-ld-grain text-white">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-        <div className="mb-12 space-y-4 border-b border-white/15 pb-8">
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            type: 'CollectionPage',
+            name: '61st Sec Drinks — Non-Alcoholic Beer Lineup (0.0% Alcohol)',
+            description:
+              'Complete lineup of all 3 61st Sec 0.0% alcohol non-alcoholic beers in 500 ml tallboy aluminium cans.',
+            path: '/collections/beverages',
+          }),
+          getProductListSchema(PRODUCTS, '61st Sec Non-Alcoholic Beers'),
+          getBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Drinks', path: '/collections/beverages' },
+          ]),
+        ]}
+      />
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-18 space-y-12">
+        <nav aria-label="Breadcrumb" className="font-display text-xs tracking-[0.18em] text-white/55 flex items-center gap-2">
+          <Link href="/" className="hover:text-[#CBA14F]">HOME</Link>
+          <span>/</span>
+          <span className="text-[#CBA14F]">DRINKS</span>
+        </nav>
+
+        <div className="space-y-4 border-b border-white/15 pb-8">
           <div className="flex flex-wrap items-center gap-3">
             <ZeroBadge variant="gold" />
             <OutOfStockBadge />
@@ -35,7 +68,7 @@ export default function BeveragesPage() {
           </p>
         </div>
 
-        {/* 3 Large Liquid-Death-Style Category Tiles */}
+        {/* 3 Large Category Tiles */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
           {PRODUCTS.map((product) => (
             <Link
@@ -71,6 +104,50 @@ export default function BeveragesPage() {
               </div>
             </Link>
           ))}
+        </div>
+
+        {/* Semantic AEO Comparison Matrix */}
+        <div className="pt-6 space-y-4">
+          <div className="space-y-1">
+            <p className="font-display text-xs tracking-[0.22em] text-[#CBA14F]">
+              SIDE-BY-SIDE SPEC SHEET
+            </p>
+            <h2 className="font-gothic text-4xl sm:text-5xl text-white">
+              Compare All 3 0.0% Beers
+            </h2>
+          </div>
+          <div className="overflow-x-auto border-2 border-white/20 bg-[#0A0A0A]">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b-2 border-[#CBA14F]/40 bg-[#121212] font-display text-xs tracking-[0.18em] text-[#CBA14F]">
+                  <th className="py-3.5 px-4">DRINK</th>
+                  <th className="py-3.5 px-4">STYLE</th>
+                  <th className="py-3.5 px-4">ABV</th>
+                  <th className="py-3.5 px-4">FORMAT</th>
+                  <th className="py-3.5 px-4">CAN COLOURWAY</th>
+                  <th className="py-3.5 px-4">AVAILABILITY</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-sm">
+                {PRODUCTS.map((p) => (
+                  <tr key={p.id} className="hover:bg-white/[0.03]">
+                    <td className="py-4 px-4 font-display text-base text-white">
+                      <Link href={`/products/${p.slug}`} className="hover:text-[#CBA14F] underline underline-offset-4">
+                        {p.name}
+                      </Link>
+                    </td>
+                    <td className="py-4 px-4 text-white/80 font-slab">{p.style}</td>
+                    <td className="py-4 px-4 font-mono text-[#CBA14F] font-bold">{p.abv} Alcohol</td>
+                    <td className="py-4 px-4 text-white/75">{SITE_CONFIG.canSize} Tallboy</td>
+                    <td className="py-4 px-4 text-white/75">{p.colourway.name}</td>
+                    <td className="py-4 px-4 font-display text-xs tracking-wider text-[#FF7A7A]">
+                      OUT OF STOCK
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 

@@ -1,6 +1,6 @@
 // ============================================================
 // 61st Sec — Homepage (Page 1)
-// Liquid Death structural rhythm adapted 100% for 61st Sec 0.0% Beer
+// Liquid Death structural rhythm + full SEO/AEO JSON-LD & semantic signals
 // ============================================================
 
 import Link from 'next/link';
@@ -9,6 +9,13 @@ import { PRODUCTS } from '@/data/products';
 import { IMAGES } from '@/data/images';
 import { VIDEOS } from '@/data/videos';
 import { HOMEPAGE_FAQS } from '@/data/faqs';
+import {
+  buildPageMetadata,
+  getWebPageSchema,
+  getProductListSchema,
+  getFaqSchema,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { HomeHeroCarousel } from '@/components/home/HomeHeroCarousel';
 import { ProductCard } from '@/components/products/ProductCard';
 import { VideoPosterBlock } from '@/components/home/VideoPosterBlock';
@@ -17,12 +24,14 @@ import { NotifyMeForm } from '@/components/forms/NotifyMeForm';
 import { ZeroBadge, OutOfStockBadge } from '@/components/brand/ZeroBadge';
 import { TornEdge, WatchWatermark } from '@/components/brand/TornEdge';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: '61st Sec: Home — Non-Alcoholic Beer, 0.0% Alcohol',
   description:
-    "The 61st second doesn't exist. Drink it anyway. 61st Sec is 0.0% alcohol non-alcoholic beer in three flavours: Original, Red, and Frost.",
-  alternates: { canonical: '/' },
-};
+    "The 61st second doesn't exist. Drink it anyway. 61st Sec is 0.0% alcohol non-alcoholic beer in three flavours: 61st Original, 61st Red, and 61st Frost.",
+  path: '/',
+  image: IMAGES.IMG_04.src,
+  imageAlt: IMAGES.IMG_04.alt,
+});
 
 const PROOF_POINTS = [
   {
@@ -45,10 +54,23 @@ const PROOF_POINTS = [
 export default function HomePage() {
   return (
     <div>
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            name: '61st Sec — Non-Alcoholic Beer (0.0% Alcohol)',
+            description:
+              "The 61st second doesn't exist. Drink it anyway. 61st Sec brews three 0.0% alcohol non-alcoholic beers in 500 ml aluminium tallboy cans.",
+            path: '/',
+          }),
+          getProductListSchema(PRODUCTS, '61st Sec 0.0% Non-Alcoholic Beers'),
+          getFaqSchema(HOMEPAGE_FAQS),
+        ]}
+      />
+
       {/* 1. Hero Carousel (3 slides, one per drink + 58->61 counter) */}
       <HomeHeroCarousel />
 
-      {/* 2. Liquid Death Style Double-Band Marquee Ticker */}
+      {/* 2. Liquid Death Style Marquee Ticker */}
       <div className="bg-[#050505] border-b border-[#CBA14F]/30 py-3 overflow-hidden select-none">
         <div className="animate-marquee flex items-center gap-8 font-display text-xs sm:text-sm tracking-[0.24em] text-[#CBA14F]">
           {Array.from({ length: 8 }).map((_, i) => (
@@ -225,7 +247,6 @@ export default function HomePage() {
             title="THE 61ST SECOND LAUNCH FILM"
           />
 
-          {/* 3-Card Teaser Strip matching Liquid Death Timewaster previews */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {VIDEOS.slice(0, 3).map((vid) => (
               <Link
@@ -302,7 +323,6 @@ export default function HomePage() {
               All 3 flavours — 61st Original, 61st Red, and 61st Frost — together in one non-alcoholic lineup. Currently Out of Stock while Batch 1 is in the tank.
             </p>
 
-            {/* Swatch indicators for the 3 included flavours */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               {PRODUCTS.map((p) => (
                 <Link

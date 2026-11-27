@@ -1,23 +1,52 @@
 // ============================================================
 // 61st Sec — Page 12: Video Library (/pages/timewaster)
-// Liquid Death "Timewaster 5000" Retro Broadcast TV Hub
 // ============================================================
 
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { IMAGES } from '@/data/images';
+import {
+  buildPageMetadata,
+  getBreadcrumbSchema,
+  getWebPageSchema,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ZeroBadge } from '@/components/brand/ZeroBadge';
 import { TimewasterGrid } from '@/components/home/TimewasterGrid';
 
-export const metadata: Metadata = {
-  title: '61st Sec: Timewaster — Non-Alcoholic Beer, 0.0% Alcohol',
-  description: 'Waste a minute. Find the 61st second. Watch 61st Sec films and shorts.',
-  alternates: { canonical: '/pages/timewaster' },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: '61st Sec: Timewaster — Brand Films & Shorts, 0.0% Alcohol',
+  description: 'Waste a minute. Find the 61st second. Explore the 61st Sec film and video archive.',
+  path: '/pages/timewaster',
+  image: IMAGES.IMG_38.src,
+  imageAlt: IMAGES.IMG_38.alt,
+});
 
 export default function TimewasterPage() {
   return (
     <div className="bg-[#050505] bg-ld-grain text-white">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-12">
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            type: 'CollectionPage',
+            name: '61st Sec Timewaster — Film & Video Archive',
+            description: 'Six upcoming 61st Sec brand films and campaign shorts.',
+            path: '/pages/timewaster',
+          }),
+          getBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Timewaster', path: '/pages/timewaster' },
+          ]),
+        ]}
+      />
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-18 space-y-12">
+        <nav aria-label="Breadcrumb" className="font-display text-xs tracking-[0.18em] text-white/55 flex items-center gap-2">
+          <Link href="/" className="hover:text-[#CBA14F]">HOME</Link>
+          <span>/</span>
+          <span className="text-[#CBA14F]">TIMEWASTER</span>
+        </nav>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-white/15 pb-12">
           <div className="lg:col-span-6 space-y-4">
             <ZeroBadge variant="gold" />

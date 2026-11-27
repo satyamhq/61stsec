@@ -1,7 +1,6 @@
 // ============================================================
 // 61st Sec — Pages 3-5: Product Page Template (/products/[slug])
-// Liquid Death PDP structure: sticky gallery, flavour swatches,
-// disabled Subscribe/One-Time stub, Out of Stock, Notify Me, accordions.
+// Full Schema.org Product + OutOfStock Offer + BreadcrumbList + <dl> AEO facts
 // ============================================================
 
 import Link from 'next/link';
@@ -10,6 +9,12 @@ import type { Metadata } from 'next';
 import { PRODUCTS, getProductBySlug, getOtherProducts } from '@/data/products';
 import { IMAGES } from '@/data/images';
 import { SITE_CONFIG } from '@/lib/site-config';
+import {
+  buildPageMetadata,
+  getBreadcrumbSchema,
+  getProductSchema,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ProductGallery } from '@/components/products/ProductGallery';
 import { ProductCard } from '@/components/products/ProductCard';
 import { PdpPurchaseOptionsStub, PdpAccordions } from '@/components/products/PdpAccordions';
@@ -29,15 +34,21 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) {
-    return {
+    return buildPageMetadata({
       title: '61st Sec: Not Found — Non-Alcoholic Beer, 0.0% Alcohol',
-    };
+      description: 'Product not found.',
+      path: '/collections/beverages',
+      noIndex: true,
+    });
   }
-  return {
+  return buildPageMetadata({
     title: `61st Sec: ${product.name} — Non-Alcoholic Beer, 0.0% Alcohol`,
-    description: product.description,
-    alternates: { canonical: `/products/${product.slug}` },
-  };
+    description: `${product.name} is a ${product.style.toLowerCase()} with 0.0% alcohol in a ${SITE_CONFIG.canSize} tallboy can. ${product.description}`,
+    path: `/products/${product.slug}`,
+    image: product.gallery[0].src,
+    imageAlt: product.gallery[0].alt,
+    keywords: [product.name, product.style, '0.0% ABV beer', 'alcohol-free tallboy'],
+  });
 }
 
 export default async function ProductDetailPage({
@@ -55,15 +66,29 @@ export default async function ProductDetailPage({
 
   return (
     <div className="bg-[#050505] bg-ld-grain text-white">
+      <JsonLd
+        data={[
+          getProductSchema(product),
+          getBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Drinks', path: '/collections/beverages' },
+            { name: product.name, path: `/products/${product.slug}` },
+          ]),
+        ]}
+      />
+
       {/* Breadcrumb Bar */}
       <div className="border-b border-white/10 bg-[#080808]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 font-display text-xs tracking-[0.18em] text-white/60">
+        <nav
+          aria-label="Breadcrumb"
+          className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 font-display text-xs tracking-[0.18em] text-white/60"
+        >
           <Link href="/" className="hover:text-[#CBA14F]">HOME</Link>
           <span>/</span>
           <Link href="/collections/beverages" className="hover:text-[#CBA14F]">DRINKS</Link>
           <span>/</span>
           <span className="text-[#CBA14F]">{product.name}</span>
-        </div>
+        </nav>
       </div>
 
       {/* Main Product Section */}
@@ -97,6 +122,26 @@ export default async function ProductDetailPage({
               )}
             </div>
 
+            {/* Structured Quick Specs <dl> for AI & Search Engines */}
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-[#0B0B0B] border border-white/15 text-xs">
+              <div>
+                <dt className="font-display tracking-[0.16em] text-white/50">ABV</dt>
+                <dd className="font-mono text-[#CBA14F] font-bold mt-0.5">{product.abv} Alcohol</dd>
+              </div>
+              <div>
+                <dt className="font-display tracking-[0.16em] text-white/50">FORMAT</dt>
+                <dd className="text-white mt-0.5">{SITE_CONFIG.canSize} Can</dd>
+              </div>
+              <div>
+                <dt className="font-display tracking-[0.16em] text-white/50">COLOURWAY</dt>
+                <dd className="text-white mt-0.5">{product.colourway.name}</dd>
+              </div>
+              <div>
+                <dt className="font-display tracking-[0.16em] text-white/50">STOCK</dt>
+                <dd className="text-[#FF7A7A] font-semibold mt-0.5">Out of Stock (0)</dd>
+              </div>
+            </dl>
+
             {/* Drink Switcher Swatches */}
             <div className="space-y-2.5 pt-4 border-t border-white/15">
               <p className="font-display text-xs uppercase tracking-[0.18em] text-white/70">
@@ -127,7 +172,6 @@ export default async function ProductDetailPage({
               </div>
             </div>
 
-            {/* Disabled Liquid Death Style Subscribe / One-Time Stub */}
             <PdpPurchaseOptionsStub />
 
             {/* Disabled Size & Quantity */}
@@ -190,7 +234,6 @@ export default async function ProductDetailPage({
               FIND IN STORE →
             </Link>
 
-            {/* Collapsible Liquid Death PDP Spec Accordions */}
             <PdpAccordions
               description={product.description}
               tastingNotes={product.tastingNotes}

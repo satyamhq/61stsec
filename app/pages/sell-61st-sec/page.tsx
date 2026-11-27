@@ -1,18 +1,27 @@
 // ============================================================
 // 61st Sec — Page 10: Sell / Wholesale (/pages/sell-61st-sec)
-// Liquid Death "Sell Liquid Death" Wholesale Page
 // ============================================================
 
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { IMAGES } from '@/data/images';
+import {
+  buildPageMetadata,
+  getBreadcrumbSchema,
+  getWebPageSchema,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ZeroBadge } from '@/components/brand/ZeroBadge';
 import { WholesaleForm } from '@/components/forms/WholesaleForm';
 
-export const metadata: Metadata = {
-  title: '61st Sec: Sell 61st Sec — Non-Alcoholic Beer, 0.0% Alcohol',
-  description: 'Stock 61st Sec 0.0% alcohol non-alcoholic beer in your bar, café, gym, office, or store.',
-  alternates: { canonical: '/pages/sell-61st-sec' },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: '61st Sec: Sell 61st Sec (Wholesale) — Non-Alcoholic Beer, 0.0% Alcohol',
+  description:
+    'Stock 61st Sec 0.0% alcohol non-alcoholic beer in your bar, café, gym, office, or bottle shop. Submit a wholesale inquiry before Batch 1 drops.',
+  path: '/pages/sell-61st-sec',
+  image: IMAGES.IMG_46.src,
+  imageAlt: IMAGES.IMG_46.alt,
+});
 
 const VENUE_PERKS = [
   { tag: '0.0% ALCOHOL', title: 'NO LIQUOR LICENCE NEEDED', desc: 'Stock in gyms, studios, barbershops, cafés, offices, and venues.' },
@@ -23,7 +32,27 @@ const VENUE_PERKS = [
 export default function SellWholesalePage() {
   return (
     <div className="bg-[#050505] bg-ld-grain text-white">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 space-y-12">
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            name: 'Sell 61st Sec — Wholesale Trade Inquiries',
+            description: 'Wholesale ordering and stockist onboarding for 61st Sec 0.0% non-alcoholic beer.',
+            path: '/pages/sell-61st-sec',
+          }),
+          getBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Sell 61st Sec', path: '/pages/sell-61st-sec' },
+          ]),
+        ]}
+      />
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-18 space-y-12">
+        <nav aria-label="Breadcrumb" className="font-display text-xs tracking-[0.18em] text-white/55 flex items-center gap-2">
+          <Link href="/" className="hover:text-[#CBA14F]">HOME</Link>
+          <span>/</span>
+          <span className="text-[#CBA14F]">SELL 61ST SEC</span>
+        </nav>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-4">
             <ZeroBadge variant="gold" />
@@ -43,7 +72,6 @@ export default function SellWholesalePage() {
           </div>
         </div>
 
-        {/* Trade Highlights Strip */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {VENUE_PERKS.map((perk) => (
             <div key={perk.title} className="p-5 bg-[#0D0D0D] border-2 border-white/15 space-y-2">

@@ -3,17 +3,26 @@
 // Zero purchasable merch products at launch (Hard Rule §2.3 & §3).
 // ============================================================
 
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { IMAGES } from '@/data/images';
+import {
+  buildPageMetadata,
+  getBreadcrumbSchema,
+  getWebPageSchema,
+} from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ZeroBadge } from '@/components/brand/ZeroBadge';
 import { NotifyMeForm } from '@/components/forms/NotifyMeForm';
 import { TornEdge } from '@/components/brand/TornEdge';
 
-export const metadata: Metadata = {
-  title: '61st Sec: Merch — Non-Alcoholic Beer, 0.0% Alcohol',
-  description: '61st Sec merch is not dropped yet. Join the list to be told when merch drops.',
-  alternates: { canonical: '/collections/merch-store' },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: '61st Sec: Merch Coming Soon — Non-Alcoholic Beer, 0.0% Alcohol',
+  description: '61st Sec merch is not dropped yet. Join the waitlist to be notified when official 61 Watch apparel and glassware launch.',
+  path: '/collections/merch-store',
+  image: IMAGES.IMG_32.src,
+  imageAlt: IMAGES.IMG_32.alt,
+});
 
 const FUTURE_DROPS = [
   { tag: 'APPAREL', title: 'TEES & HOODIES', status: 'LOCKED UNTIL AFTER BATCH 1' },
@@ -25,7 +34,30 @@ const FUTURE_DROPS = [
 export default function MerchStorePage() {
   return (
     <div className="bg-[#050505] bg-ld-grain text-white">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            type: 'CollectionPage',
+            name: '61st Sec Merch — Coming Soon',
+            description: '61st Sec merchandise drop waitlist ahead of launch.',
+            path: '/collections/merch-store',
+          }),
+          getBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Merch', path: '/collections/merch-store' },
+          ]),
+        ]}
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
+        <nav aria-label="Breadcrumb" className="font-display text-xs tracking-[0.18em] text-white/55 flex items-center gap-2">
+          <Link href="/" className="hover:text-[#CBA14F]">HOME</Link>
+          <span>/</span>
+          <span className="text-[#CBA14F]">MERCH</span>
+        </nav>
+      </div>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-6 aspect-video bg-[#0C0C0C] border-2 border-[#CBA14F]/50 shadow-[8px_8px_0_rgba(203,161,79,0.2)] overflow-hidden">
           <img
             src={IMAGES.IMG_32.src}
@@ -60,7 +92,6 @@ export default function MerchStorePage() {
         </div>
       </section>
 
-      {/* Locked Categories Preview (Not Products — Zero Fake Stock/Prices) */}
       <section className="relative bg-ld-bone-grain text-[#111111]">
         <TornEdge fill="#F5F0E1" className="bg-[#050505]" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-18">

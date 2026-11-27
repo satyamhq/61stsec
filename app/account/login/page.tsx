@@ -5,18 +5,29 @@
 
 import type { Metadata } from 'next';
 import { IMAGES } from '@/data/images';
+import { buildPageMetadata, getBreadcrumbSchema } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { NotifyMeForm } from '@/components/forms/NotifyMeForm';
 import { ZeroBadge } from '@/components/brand/ZeroBadge';
 
-export const metadata: Metadata = {
-  title: '61st Sec: Account — Non-Alcoholic Beer, 0.0% Alcohol',
-  description: '61st Sec accounts drop with the first batch. Join the list for early access.',
-  alternates: { canonical: '/account/login' },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: '61st Sec: Account Login — Non-Alcoholic Beer, 0.0% Alcohol',
+  description: '61st Sec customer accounts drop with Batch 1. Join the Notify Me list for early sign-in access.',
+  path: '/account/login',
+  image: IMAGES.IMG_01.src,
+  imageAlt: IMAGES.IMG_01.alt,
+});
 
 export default function AccountLoginPage() {
   return (
     <div className="bg-[#050505] bg-ld-grain text-white py-16 sm:py-24 px-4 sm:px-6">
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Account', path: '/account/login' },
+        ])}
+      />
+
       <div className="max-w-md mx-auto border-2 border-[#CBA14F] bg-[#0B0B0B] p-8 sm:p-10 shadow-[8px_8px_0_rgba(203,161,79,0.25)] space-y-6 text-center">
         <img
           src={IMAGES.IMG_01.src}
