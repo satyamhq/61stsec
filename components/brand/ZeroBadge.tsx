@@ -1,27 +1,20 @@
 // ============================================================
-// 61st Sec — Reusable Badges (0.0% ALCOHOL & OUT OF STOCK)
-// Thick Liquid Death zine stamp styling
+// 61st Sec — Reusable Badges (§3 & §6 Exact Tokens)
+// 0.0% ALCOHOL = gold bg / black text
+// OUT OF STOCK = red bg / white text
+// Font: 11px, 900, line-height 1, 0.09em tracking, uppercase, pad 5px 9px
 // ============================================================
 
 export function ZeroBadge({
-  variant = 'dark',
   className = '',
 }: {
   variant?: 'dark' | 'light' | 'gold' | 'stamp';
   className?: string;
 }) {
-  const styles = {
-    dark: 'bg-[#050505] text-[#CBA14F] border-2 border-[#CBA14F]',
-    light: 'bg-[#0A0A0A] text-[#CBA14F] border-2 border-[#0A0A0A] shadow-[3px_3px_0_#8E1F1F]',
-    gold: 'bg-[#CBA14F] text-[#050505] border-2 border-[#CBA14F]',
-    stamp: 'bg-[#F5F0E1] text-[#050505] border-2 border-[#050505] shadow-[3px_3px_0_#CBA14F]',
-  }[variant];
-
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-3 py-1 font-display text-xs font-bold uppercase tracking-[0.18em] ${styles} ${className}`}
+      className={`inline-flex items-center px-[9px] py-[5px] bg-[#c9a227] text-[#000000] text-[11px] font-black leading-none tracking-[0.09em] uppercase border-2 border-[#000000] ${className}`}
     >
-      <span className="w-2 h-2 rounded-full bg-current" aria-hidden="true" />
       0.0% ALCOHOL
     </span>
   );
@@ -30,7 +23,7 @@ export function ZeroBadge({
 export function OutOfStockBadge({ className = '' }: { className?: string }) {
   return (
     <span
-      className={`inline-flex items-center px-3 py-1 font-display text-xs font-bold uppercase tracking-[0.18em] bg-[#8E1F1F]/25 text-[#FF7A7A] border-2 border-[#8E1F1F] ${className}`}
+      className={`inline-flex items-center px-[9px] py-[5px] bg-[#8e1f1f] text-[#ffffff] text-[11px] font-black leading-none tracking-[0.09em] uppercase border-2 border-[#000000] ${className}`}
     >
       OUT OF STOCK
     </span>

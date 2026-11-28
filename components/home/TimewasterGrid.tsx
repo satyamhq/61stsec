@@ -1,5 +1,7 @@
 // ============================================================
-// 61st Sec — Timewaster Interactive Video Library Component
+// 61st Sec — Timewaster Video Grid (§6 Video Card Exact Spec)
+// 3px black border, thumbnail 16:9, gold round play button 54px centred,
+// title bar black bg / white text, 14px padding.
 // ============================================================
 'use client';
 
@@ -13,72 +15,84 @@ export function TimewasterGrid() {
   return (
     <div className="space-y-10">
       {activeVideo && (
-        <div className="p-6 sm:p-10 bg-[#0A0A0A] border-2 border-[#CBA14F] shadow-[8px_8px_0_rgba(203,161,79,0.25)] space-y-5 text-center">
-          <div className="flex items-center justify-between border-b border-white/15 pb-3">
-            <span className="font-display text-xs tracking-[0.2em] text-[#CBA14F]">
+        <div className="p-8 bg-[#000000] text-[#ffffff] border-[3px] border-[#c9a227] space-y-5 text-center">
+          <div className="flex items-center justify-between border-b border-[#2a2a2a] pb-3">
+            <span className="text-[12.5px] font-black uppercase tracking-[0.2em] text-[#c9a227]">
               NOW QUEUED · {activeVideo.duration}
             </span>
             <button
               type="button"
               onClick={() => setActiveVideo(null)}
-              className="px-3 py-1 border border-white/25 text-xs font-display text-white hover:border-[#CBA14F] hover:text-[#CBA14F] cursor-pointer"
+              className="h-9 px-4 border-2 border-[#c9a227] text-[12px] font-black uppercase text-[#ffffff] hover:bg-[#c9a227] hover:text-[#000000] cursor-pointer"
             >
-              CLOSE PREVIEW ✕
+              CLOSE ✕
             </button>
           </div>
-          <div className="py-6 space-y-5">
-            <WatchCounter size="md" loop interactive={false} />
-            <h2 className="font-gothic text-4xl sm:text-5xl text-white">
-              {activeVideo.title}
-            </h2>
-            <p className="text-sm text-white/70 max-w-lg mx-auto font-slab">
+          <div className="py-6 space-y-4">
+            <WatchCounter size="md" loop />
+            <h2 className="ld-h2 text-[#ffffff]">{activeVideo.title}</h2>
+            <p className="text-[16px] text-[#f4f1ea]/80 max-w-lg mx-auto">
               Full film upload drops alongside Batch 1. Zero alcohol, 100% worth the extra second.
             </p>
           </div>
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-        {VIDEOS.map((vid, idx) => (
-          <a
-            key={vid.id}
-            href={vid.href}
-            onClick={(e) => {
-              if (vid.href === '#') {
-                e.preventDefault();
-                setActiveVideo(vid);
-              }
-            }}
-            className="group block border-2 border-white/20 bg-[#0C0C0C] overflow-hidden hover:border-[#CBA14F] hover:-translate-y-1 transition-all hover:shadow-[6px_6px_0_rgba(203,161,79,0.28)]"
-          >
-            <div className="relative aspect-video bg-black overflow-hidden border-b border-white/15">
-              <img
-                src={vid.thumbnail}
-                alt={vid.alt}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                <span className="w-12 h-12 rounded-full bg-[#CBA14F] text-black flex items-center justify-center border-2 border-white opacity-90 group-hover:scale-110 transition-transform">
-                  <svg className="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="6,4 20,12 6,20" />
-                  </svg>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px]">
+        {VIDEOS.map((vid) => {
+          const inner = (
+            <>
+              <div className="relative aspect-video bg-[#000000] overflow-hidden">
+                <img
+                  src={vid.thumbnail}
+                  alt={vid.alt}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-[#000000]/30 flex items-center justify-center">
+                  <span className="video-play-btn w-[54px] h-[54px] bg-[#c9a227] text-[#000000] border-[3px] border-[#000000] flex items-center justify-center group-hover:bg-[#ffffff] transition-colors duration-150">
+                    <svg className="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="6,4 20,12 6,20" />
+                    </svg>
+                  </span>
+                </div>
+                <span className="absolute bottom-2 right-2 px-2 py-0.5 bg-[#000000] border border-[#c9a227] text-[11px] font-black text-[#c9a227]">
+                  {vid.duration}
                 </span>
               </div>
-              <span className="absolute bottom-2 right-2 px-2 py-0.5 bg-black/90 border border-[#CBA14F]/50 text-[11px] font-mono text-[#CBA14F]">
-                {vid.duration}
-              </span>
-            </div>
-            <div className="p-5 space-y-1">
-              <span className="font-display text-[11px] tracking-[0.2em] text-[#CBA14F]">
-                REEL 0{idx + 1}
-              </span>
-              <h2 className="font-display text-xl uppercase text-white group-hover:text-[#CBA14F] transition-colors">
-                {vid.title}
-              </h2>
-            </div>
-          </a>
-        ))}
+              <div className="p-[14px] bg-[#000000] text-[#ffffff] border-t-[3px] border-[#000000] text-left">
+                <h2 className="text-[14px] font-black uppercase tracking-[0.04em] group-hover:text-[#c9a227] transition-colors duration-150">
+                  {vid.title}
+                </h2>
+              </div>
+            </>
+          );
+
+          if (vid.href === '#') {
+            return (
+              <button
+                key={vid.id}
+                type="button"
+                onClick={() => setActiveVideo(vid)}
+                className="group block w-full border-[3px] border-[#000000] bg-[#000000] ld-card-hover overflow-hidden cursor-pointer"
+              >
+                {inner}
+              </button>
+            );
+          }
+
+          return (
+            <a
+              key={vid.id}
+              href={vid.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block border-[3px] border-[#000000] bg-[#000000] ld-card-hover overflow-hidden"
+            >
+              {inner}
+            </a>
+          );
+        })}
       </div>
     </div>
   );

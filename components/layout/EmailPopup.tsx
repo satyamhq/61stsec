@@ -1,9 +1,11 @@
 // ============================================================
-// 61st Sec — Liquid Death Style Email Popup Modal
-// Shows once per session after cookies dismissed & >= 12s.
+// 61st Sec — Email Popup Modal (§6 Exact Spec)
+// Max width 520px, black bg, 3px gold border, padding 38px,
+// watch-stacked logo on top, gold CTA, exact decline text.
 // ============================================================
 'use client';
 
+import { useEffect } from 'react';
 import { useSite } from '@/components/providers/SiteProvider';
 import { IMAGES } from '@/data/images';
 import { NotifyMeForm } from '@/components/forms/NotifyMeForm';
@@ -12,64 +14,66 @@ import { ZeroBadge } from '@/components/brand/ZeroBadge';
 export function EmailPopup() {
   const { isPopupOpen, closePopup } = useSite();
 
+  useEffect(() => {
+    if (!isPopupOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closePopup();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isPopupOpen, closePopup]);
+
   if (!isPopupOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000]/80 p-4"
       role="dialog"
       aria-modal="true"
       aria-label="Join the 61st Sec email list"
     >
-      <div className="relative w-full max-w-2xl bg-[#080808] bg-ld-grain border-2 border-[#CBA14F] shadow-[10px_10px_0_rgba(203,161,79,0.28)] grid grid-cols-1 md:grid-cols-2 overflow-hidden">
+      <div className="relative w-full max-w-[520px] bg-[#000000] text-[#ffffff] border-[3px] border-[#c9a227] p-[38px] text-center space-y-5">
         <button
           type="button"
           onClick={closePopup}
           aria-label="Close popup"
-          className="absolute top-3 right-3 z-10 w-9 h-9 flex items-center justify-center bg-black text-white hover:bg-[#CBA14F] hover:text-black border-2 border-white/30 hover:border-[#CBA14F] transition-colors cursor-pointer"
+          className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center bg-[#000000] text-[#ffffff] hover:bg-[#c9a227] hover:text-[#000000] border-[3px] border-[#c9a227] font-black cursor-pointer transition-colors duration-150"
         >
           ✕
         </button>
 
-        <div className="relative aspect-[4/5] bg-[#111111] border-b-2 md:border-b-0 md:border-r-2 border-white/15">
-          <img
-            src={IMAGES.IMG_49.src}
-            alt={IMAGES.IMG_49.alt}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute top-3 left-3">
-            <ZeroBadge variant="gold" />
-          </div>
+        <img
+          src={IMAGES.LOGO_STACKED.src}
+          alt={IMAGES.LOGO_STACKED.alt}
+          className="h-[110px] w-auto min-w-[110px] mx-auto object-contain"
+        />
+
+        <div className="flex justify-center">
+          <ZeroBadge />
         </div>
 
-        <div className="p-6 sm:p-8 flex flex-col justify-center space-y-4">
-          <p className="font-display text-xs tracking-[0.22em] text-[#CBA14F]">
-            FIRST ACCESS · ZERO ALCOHOL
-          </p>
-          <h2 className="font-gothic text-4xl leading-[0.95] text-white">
-            Bad news: there is no 61st second.
-          </h2>
-          <p className="font-display text-xl uppercase text-[#CBA14F]">
-            GOOD NEWS: THERE WILL BE BEER FOR IT.
-          </p>
-          <p className="text-sm text-white/75">
-            Drop your email to be first in line when Batch 1 of 61st Original, 61st Red, and 61st Frost drops.
-          </p>
+        <h2 className="ld-h2 text-[#ffffff]">
+          STEAL BATCH 1 FIRST.
+        </h2>
 
-          <NotifyMeForm
-            formType="notify"
-            buttonLabel="I WANT IN"
-            placeholder="you@email.com"
-          />
+        <p className="text-[16px] text-[#f4f1ea]/85 leading-[1.55]">
+          All 3 drinks are Out of Stock. Drop your email and be first to know when the 61st second lands.
+        </p>
 
-          <button
-            type="button"
-            onClick={closePopup}
-            className="text-left text-xs text-white/50 hover:text-[#CBA14F] underline underline-offset-4 cursor-pointer"
-          >
-            No thanks, 60 seconds is enough for me
-          </button>
-        </div>
+        <NotifyMeForm
+          formType="notify"
+          buttonLabel="NOTIFY ME"
+          placeholder="you@email.com"
+          onSuccessCallback={() => setTimeout(closePopup, 1400)}
+        />
+
+        <button
+          type="button"
+          onClick={closePopup}
+          className="inline-block text-[13.5px] font-semibold text-[#f4f1ea]/70 hover:text-[#c9a227] underline underline-offset-4 cursor-pointer"
+        >
+          No thanks, 60 seconds is enough for me
+        </button>
       </div>
     </div>
   );

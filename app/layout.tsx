@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Oswald, Pirata_One, Roboto_Slab } from 'next/font/google';
+import { Archivo, Archivo_Black, Anton } from 'next/font/google';
 import './globals.css';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { IMAGES } from '@/data/images';
@@ -13,21 +13,21 @@ import { CartDrawer } from '@/components/layout/CartDrawer';
 import { CookieBanner } from '@/components/layout/CookieBanner';
 import { EmailPopup } from '@/components/layout/EmailPopup';
 
-const oswald = Oswald({
-  variable: '--font-oswald',
+const archivo = Archivo({
+  variable: '--font-archivo',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
 });
 
-const pirata = Pirata_One({
-  variable: '--font-pirata',
+const archivoBlack = Archivo_Black({
+  variable: '--font-archivo-black',
   subsets: ['latin'],
   weight: '400',
 });
 
-const robotoSlab = Roboto_Slab({
-  variable: '--font-roboto-slab',
+const anton = Anton({
+  variable: '--font-anton',
   subsets: ['latin'],
+  weight: '400',
 });
 
 export const metadata: Metadata = {
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     images: [
       {
-        url: absUrl(IMAGES.IMG_04.src),
+        url: absUrl('/og-image.png'),
         width: 1200,
         height: 630,
         alt: IMAGES.IMG_04.alt,
@@ -86,11 +86,17 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: '61st Sec — Non-Alcoholic Beer, 0.0% Alcohol',
     description: "The 61st second doesn't exist. Drink it anyway.",
-    images: [absUrl(IMAGES.IMG_04.src)],
+    images: [absUrl('/og-image.png')],
   },
   icons: {
-    icon: IMAGES.IMG_03.src,
-    apple: IMAGES.IMG_03.src,
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/assets/logo/watch-icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
 };
 
@@ -100,8 +106,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${oswald.variable} ${pirata.variable} ${robotoSlab.variable}`}>
-      <body className="min-h-screen flex flex-col bg-black text-white">
+    <html lang="en" className={`${archivo.variable} ${archivoBlack.variable} ${anton.variable}`}>
+      <body className="min-h-screen flex flex-col bg-[#ffffff] text-[#0a0a0a]">
         <JsonLd data={getGlobalGraphSchema()} />
         <SiteProvider>
           <AnnouncementBar />

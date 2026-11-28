@@ -1,58 +1,63 @@
 // ============================================================
-// 61st Sec — Liquid Death Style Global Header + Mega Menu
-// Centred logo | Left nav + Mega-menus | Right: Account + Cart (0)
-// No search bar (per reference structure).
+// 61st Sec — Global Header (§1C & §5 Exact Spec)
+// Sticky top, Light (#ffffff) bg, 3px black bottom border.
+// Height 88px desktop / 64px mobile. Collapses at <= 1024px.
+// Drinks & Merch open full-width white dropdown panels on hover.
+// Centre: logo-black-on-light.svg (44px desktop / 34px mobile).
+// Right: Account + Cart (0). NO search icon or page.
 // ============================================================
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { IMAGES } from '@/data/images';
 import { PRODUCTS } from '@/data/products';
 import { useSite } from '@/components/providers/SiteProvider';
-import { ZeroBadge, OutOfStockBadge } from '@/components/brand/ZeroBadge';
-
-const ABOUT_SUBLINKS = [
-  { label: 'About & Manifesto', href: '/pages/manifesto', tag: 'Our Story' },
-  { label: 'Kill Plastic', href: '/pages/kill-plastic', tag: 'Aluminium Cans' },
-  { label: 'Sell 61st Sec', href: '/pages/sell-61st-sec', tag: 'Wholesale' },
-  { label: 'FAQ', href: '/pages/faq', tag: 'Straight Answers' },
-  { label: 'Careers', href: '/pages/careers', tag: 'Team' },
-  { label: 'Contact Us', href: '/pages/contact', tag: 'Reach Out' },
-];
+import { ZeroBadge } from '@/components/brand/ZeroBadge';
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeMenu, setActiveMenu] = useState<'drinks' | 'about' | null>(null);
+  const [activeMenu, setActiveMenu] = useState<'drinks' | 'merch' | null>(null);
   const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
   const { openCart } = useSite();
 
-  const handleEnter = (menu: 'drinks' | 'about') => {
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setActiveMenu(null);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  const handleEnter = (menu: 'drinks' | 'merch') => {
     if (closeTimeout.current) clearTimeout(closeTimeout.current);
     setActiveMenu(menu);
   };
 
   const handleLeave = () => {
-    closeTimeout.current = setTimeout(() => setActiveMenu(null), 160);
+    closeTimeout.current = setTimeout(() => setActiveMenu(null), 120);
   };
 
   return (
     <header
-      className="sticky top-0 z-40 w-full bg-[#050505]/95 backdrop-blur-md border-b-2 border-[#CBA14F]/35"
+      className="sticky top-0 z-40 w-full bg-[#ffffff] text-[#0a0a0a] border-b-[3px] border-[#000000]"
       onMouseLeave={handleLeave}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 sm:h-22 flex items-center justify-between gap-4">
-        {/* Mobile Hamburger */}
+      <div className="ld-container h-[64px] lg:h-[88px] flex items-center justify-between gap-4">
+        {/* Mobile Hamburger (<=1024px) */}
         <div className="flex items-center lg:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
-            className="p-2 border border-white/25 text-white hover:border-[#CBA14F] hover:text-[#CBA14F] cursor-pointer"
+            className="w-[44px] h-[44px] flex items-center justify-center border-[3px] border-[#000000] bg-[#ffffff] text-[#000000] hover:bg-[#c9a227] transition-colors duration-150 cursor-pointer"
           >
             {mobileOpen ? (
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -66,15 +71,17 @@ export function SiteHeader() {
           </button>
         </div>
 
-        {/* Desktop Left Nav with Mega Menu Triggers */}
-        <nav className="hidden lg:flex items-center gap-5 flex-1" aria-label="Main navigation">
+        {/* Desktop Left Nav (6 items, >1024px) */}
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-6 flex-1" aria-label="Main navigation">
           {SITE_CONFIG.navLinks.map((item) => {
-            const active = pathname === item.href || (item.href === '/collections/beverages' && pathname.startsWith('/products/'));
+            const active =
+              pathname === item.href ||
+              (item.href === '/collections/beverages' && pathname.startsWith('/products/'));
             const isDrinks = item.href === '/collections/beverages';
-            const isAbout = item.href === '/pages/manifesto';
+            const isMerch = item.href === '/collections/merch-store';
 
-            if (isDrinks || isAbout) {
-              const menuKey = isDrinks ? 'drinks' : 'about';
+            if (isDrinks || isMerch) {
+              const menuKey = isDrinks ? 'drinks' : 'merch';
               return (
                 <div
                   key={item.href}
@@ -84,12 +91,15 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     onClick={() => setActiveMenu(null)}
-                    className={`font-display text-sm font-bold uppercase tracking-[0.14em] whitespace-nowrap transition-colors py-2 flex items-center gap-1 ${
-                      active || activeMenu === menuKey ? 'text-[#CBA14F]' : 'text-white hover:text-[#CBA14F]'
+                    aria-expanded={activeMenu === menuKey}
+                    className={`text-[14px] font-extrabold leading-none tracking-[0.06em] uppercase whitespace-nowrap py-3 transition-colors duration-150 flex items-center gap-1 ${
+                      active || activeMenu === menuKey
+                        ? 'text-[#8a6d35] underline decoration-[3px] underline-offset-4'
+                        : 'text-[#0a0a0a] hover:text-[#c9a227]'
                     }`}
                   >
                     {item.label}
-                    <span className="text-[10px] opacity-70" aria-hidden="true">▾</span>
+                    <span className="text-[10px]" aria-hidden="true">▾</span>
                   </Link>
                 </div>
               );
@@ -100,8 +110,10 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 onMouseEnter={() => setActiveMenu(null)}
-                className={`font-display text-sm font-bold uppercase tracking-[0.14em] whitespace-nowrap transition-colors py-2 ${
-                  active ? 'text-[#CBA14F]' : 'text-white hover:text-[#CBA14F]'
+                className={`text-[14px] font-extrabold leading-none tracking-[0.06em] uppercase whitespace-nowrap py-3 transition-colors duration-150 ${
+                  active
+                    ? 'text-[#8a6d35] underline decoration-[3px] underline-offset-4'
+                    : 'text-[#0a0a0a] hover:text-[#c9a227]'
                 }`}
               >
                 {item.label}
@@ -110,37 +122,33 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Centred Gothic Wordmark Logo */}
-        <div className="flex-shrink-0 flex items-center justify-center">
+        {/* Centred Logo (44px desktop / 34px mobile, min width 110px) */}
+        <div className="flex-shrink-0 flex items-center justify-center px-2">
           <Link
             href="/"
             onClick={() => {
               setActiveMenu(null);
               setMobileOpen(false);
             }}
-            className="flex items-center gap-2 group"
             aria-label="61st Sec Home"
+            className="block"
           >
             <img
-              src={IMAGES.IMG_01.src}
-              alt={IMAGES.IMG_01.alt}
-              className="h-11 sm:h-14 w-auto object-contain transition-transform duration-150 group-hover:scale-105"
+              src={IMAGES.LOGO_BLACK_LIGHT.src}
+              alt={IMAGES.LOGO_BLACK_LIGHT.alt}
+              className="h-[34px] lg:h-[44px] w-auto min-w-[110px] object-contain"
             />
           </Link>
         </div>
 
-        {/* Right: 0.0% Seal + Account + Cart (always 0) */}
-        <div className="flex items-center justify-end gap-2.5 sm:gap-3.5 lg:flex-1">
-          <span className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 border border-[#CBA14F]/45 text-[#CBA14F] font-display text-[11px] tracking-[0.18em]">
-            0.0% ALCOHOL
-          </span>
-
+        {/* Right: Account Icon + Cart (0) */}
+        <div className="flex items-center justify-end gap-3 lg:flex-1">
           <Link
             href="/account/login"
             aria-label="Account login"
-            className="p-2 border border-white/20 text-white hover:border-[#CBA14F] hover:text-[#CBA14F] transition-colors"
+            className="hidden sm:flex w-[44px] h-[44px] items-center justify-center border-[3px] border-[#000000] bg-[#ffffff] text-[#000000] hover:bg-[#c9a227] transition-colors duration-150"
           >
-            <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
               <circle cx="12" cy="8" r="4" />
               <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
             </svg>
@@ -150,169 +158,128 @@ export function SiteHeader() {
             type="button"
             onClick={openCart}
             aria-label="Open cart drawer (0 items)"
-            className="relative flex items-center gap-2 px-3 py-2 border-2 border-[#CBA14F] bg-[#0B0B0B] text-white hover:bg-[#CBA14F] hover:text-[#050505] transition-colors cursor-pointer"
+            className="h-[44px] px-3 sm:px-4 flex items-center gap-2 border-[3px] border-[#000000] bg-[#000000] text-[#ffffff] hover:bg-[#c9a227] hover:text-[#000000] transition-colors duration-150 cursor-pointer"
           >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M6 2L3 6v14h18V6l-3-4z" />
               <path d="M3 6h18M16 10a4 4 0 01-8 0" />
             </svg>
-            <span className="font-display text-xs font-bold tabular-nums tracking-wider" data-testid="cart-count">
-              0
+            <span className="text-[13px] font-black uppercase tracking-[0.06em] whitespace-nowrap">
+              Cart (<span data-testid="cart-count">0</span>)
             </span>
           </button>
         </div>
       </div>
 
-      {/* Desktop Mega-Menu: DRINKS (Exactly 3 Cans) */}
+      {/* Drinks Hover Dropdown Panel (White bg, 3px black bottom border, 28px padding, <=150ms) */}
       {activeMenu === 'drinks' && (
         <div
-          className="hidden lg:block absolute left-0 right-0 top-full bg-[#070707] border-b-2 border-[#CBA14F] shadow-2xl z-50 bg-ld-grain"
+          className="hidden lg:block absolute left-0 right-0 top-full bg-[#ffffff] text-[#0a0a0a] border-b-[3px] border-[#000000] p-[28px] z-50 ld-hard-shadow transition-opacity duration-150"
           onMouseEnter={() => handleEnter('drinks')}
         >
-          <div className="max-w-7xl mx-auto px-6 py-8">
-            <div className="flex items-center justify-between mb-6 pb-3 border-b border-white/15">
-              <div className="flex items-center gap-3">
-                <span className="font-display text-xl text-white tracking-wider">
-                  0.0% ALCOHOL NON-ALCOHOLIC BEER
-                </span>
-                <ZeroBadge variant="dark" />
-              </div>
+          <div className="ld-container !px-0 grid grid-cols-4 gap-6 items-stretch">
+            {PRODUCTS.map((p) => (
               <Link
-                href="/collections/beverages"
+                key={p.id}
+                href={`/products/${p.slug}`}
                 onClick={() => setActiveMenu(null)}
-                className="font-display text-xs tracking-[0.2em] text-[#CBA14F] hover:text-white underline underline-offset-4"
+                className="group flex items-center gap-4 p-4 border-[3px] border-[#000000] bg-[#f4f1ea] hover:bg-[#c9a227] transition-colors duration-150"
               >
-                VIEW ALL 3 DRINKS →
+                <img
+                  src={p.gallery[0].src}
+                  alt={p.gallery[0].alt}
+                  className="w-16 h-24 object-contain bg-[#000000] p-1 border-2 border-[#000000] shrink-0"
+                />
+                <div className="space-y-1.5">
+                  <ZeroBadge className="!text-[10px]" />
+                  <p className="text-[16px] font-extrabold leading-tight uppercase text-[#0a0a0a]">
+                    {p.name}
+                  </p>
+                  <p className="text-[12px] font-semibold text-[#151515] group-hover:text-[#000000]">
+                    Out of Stock · Notify Me
+                  </p>
+                </div>
+              </Link>
+            ))}
+
+            <Link
+              href="/collections/beverages"
+              onClick={() => setActiveMenu(null)}
+              className="flex flex-col justify-between p-5 border-[3px] border-[#000000] bg-[#000000] text-[#ffffff] hover:bg-[#c9a227] hover:text-[#000000] transition-colors duration-150"
+            >
+              <span className="text-[12px] font-black tracking-[0.2em] uppercase text-[#c9a227] group-hover:text-[#000000]">
+                0.0% ALCOHOL
+              </span>
+              <span className="text-[16px] font-extrabold uppercase tracking-[0.06em]">
+                Shop All 3 Drinks →
+              </span>
+            </Link>
+          </div>
+        </div>
+      )}
+
+      {/* Merch Hover Dropdown Panel: One "Coming soon" link (§5) */}
+      {activeMenu === 'merch' && (
+        <div
+          className="hidden lg:block absolute left-0 right-0 top-full bg-[#ffffff] text-[#0a0a0a] border-b-[3px] border-[#000000] p-[28px] z-50 ld-hard-shadow transition-opacity duration-150"
+          onMouseEnter={() => handleEnter('merch')}
+        >
+          <div className="ld-container !px-0 flex items-center justify-between gap-6">
+            <div>
+              <p className="text-[12px] font-black tracking-[0.24em] uppercase text-[#8a6d35] mb-1">
+                61ST SEC MERCH STORE
+              </p>
+              <Link
+                href="/collections/merch-store"
+                onClick={() => setActiveMenu(null)}
+                className="text-[16px] font-extrabold uppercase tracking-[0.06em] text-[#0a0a0a] hover:text-[#c9a227] underline decoration-[3px] underline-offset-4 transition-colors duration-150"
+              >
+                Coming soon →
               </Link>
             </div>
-
-            <div className="grid grid-cols-3 gap-6">
-              {PRODUCTS.map((p) => (
-                <Link
-                  key={p.id}
-                  href={`/products/${p.slug}`}
-                  onClick={() => setActiveMenu(null)}
-                  className="group flex items-center gap-5 p-4 border-2 border-white/15 bg-[#0E0E0E] hover:border-[#CBA14F] transition-colors"
-                >
-                  <div className="w-20 h-28 bg-black border border-white/10 shrink-0 overflow-hidden p-1.5">
-                    <img
-                      src={p.gallery[0].src}
-                      alt={p.gallery[0].alt}
-                      className="w-full h-full object-contain group-hover:scale-110 transition-transform"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <OutOfStockBadge className="!text-[10px] !px-2 !py-0.5" />
-                    <h3 className="font-display text-2xl text-white group-hover:text-[#CBA14F] transition-colors">
-                      {p.name}
-                    </h3>
-                    <p className="text-xs text-white/65 line-clamp-2">{p.style}</p>
-                    <p className="font-display text-[11px] tracking-[0.16em] text-[#CBA14F]">
-                      NOTIFY ME →
-                    </p>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            <Link
+              href="/collections/merch-store"
+              onClick={() => setActiveMenu(null)}
+              className="btn-primary"
+            >
+              Notify Me When Merch Drops
+            </Link>
           </div>
         </div>
       )}
 
-      {/* Desktop Mega-Menu: ABOUT / EXPLORE */}
-      {activeMenu === 'about' && (
-        <div
-          className="hidden lg:block absolute left-0 right-0 top-full bg-[#070707] border-b-2 border-[#CBA14F] shadow-2xl z-50 bg-ld-grain"
-          onMouseEnter={() => handleEnter('about')}
-        >
-          <div className="max-w-7xl mx-auto px-6 py-7 grid grid-cols-4 gap-5">
-            <div className="col-span-1 border-r border-white/15 pr-5 space-y-2">
-              <p className="font-display text-xs tracking-[0.2em] text-[#CBA14F]">61ST SEC</p>
-              <p className="font-gothic text-3xl text-white leading-none">
-                Steal the Extra Second.
-              </p>
-              <p className="text-xs text-white/65">
-                0.0% alcohol brewed for any clock, any room, Batch 1 launching in {SITE_CONFIG.country}.
-              </p>
-            </div>
-            <div className="col-span-3 grid grid-cols-3 gap-4">
-              {ABOUT_SUBLINKS.map((sub) => (
-                <Link
-                  key={sub.href}
-                  href={sub.href}
-                  onClick={() => setActiveMenu(null)}
-                  className="p-4 border border-white/15 bg-[#0F0F0F] hover:border-[#CBA14F] group transition-colors"
-                >
-                  <p className="text-[10px] font-display tracking-[0.2em] text-[#CBA14F]">
-                    {sub.tag}
-                  </p>
-                  <p className="font-display text-lg text-white group-hover:text-[#CBA14F] mt-1">
-                    {sub.label} →
-                  </p>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Mobile Full-Screen Metal Poster Drawer */}
+      {/* Mobile Menu Drawer (<=1024px) */}
       {mobileOpen && (
         <nav
-          className="lg:hidden absolute left-0 right-0 top-full h-[calc(100dvh-4.5rem)] z-50 bg-[#050505] bg-ld-grain overflow-y-auto px-6 py-6 flex flex-col justify-between border-t border-white/15"
+          className="lg:hidden absolute left-0 right-0 top-full h-[calc(100dvh-64px)] z-50 bg-[#ffffff] text-[#0a0a0a] border-t-[3px] border-[#000000] overflow-y-auto px-[20px] py-6 flex flex-col justify-between"
           aria-label="Mobile navigation"
         >
-          <div className="space-y-6">
-            <div className="space-y-2">
-              {SITE_CONFIG.navLinks.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`block py-2 border-b border-white/10 font-display text-3xl uppercase tracking-wider ${
-                    pathname === item.href ? 'text-[#CBA14F]' : 'text-white hover:text-[#CBA14F]'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              ))}
+          <div className="space-y-3">
+            {SITE_CONFIG.navLinks.map((item) => (
               <Link
-                href="/account/login"
+                key={item.href}
+                href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="block py-2 border-b border-white/10 font-display text-2xl uppercase tracking-wider text-white/80 hover:text-[#CBA14F]"
+                className={`block py-3 border-b-2 border-[#e5e0d3] text-[22px] font-black uppercase tracking-[0.04em] ${
+                  pathname === item.href ? 'text-[#8a6d35]' : 'text-[#0a0a0a] hover:text-[#c9a227]'
+                }`}
               >
-                Account
+                {item.label}
               </Link>
-            </div>
-
-            {/* Mobile Quick 3 Drinks Strip */}
-            <div className="space-y-2">
-              <p className="font-display text-xs tracking-[0.2em] text-[#CBA14F]">
-                THE 3 DRINKS · OUT OF STOCK
-              </p>
-              <div className="grid grid-cols-3 gap-2">
-                {PRODUCTS.map((p) => (
-                  <Link
-                    key={p.id}
-                    href={`/products/${p.slug}`}
-                    onClick={() => setMobileOpen(false)}
-                    className="p-2 border border-white/15 bg-[#0F0F0F] text-center space-y-1"
-                  >
-                    <img
-                      src={p.gallery[0].src}
-                      alt={p.gallery[0].alt}
-                      className="h-16 w-auto mx-auto object-contain"
-                    />
-                    <p className="font-display text-xs text-white truncate">{p.shortName}</p>
-                  </Link>
-                ))}
-              </div>
-            </div>
+            ))}
+            <Link
+              href="/account/login"
+              onClick={() => setMobileOpen(false)}
+              className="block py-3 border-b-2 border-[#e5e0d3] text-[20px] font-extrabold uppercase tracking-[0.04em] text-[#151515]"
+            >
+              Account
+            </Link>
           </div>
 
-          <div className="pt-6 border-t border-white/15 flex items-center justify-between">
-            <ZeroBadge variant="dark" />
-            <span className="text-xs text-white/55 font-display tracking-widest">
-              61ST SEC · 0.0%
+          <div className="pt-6 border-t-[3px] border-[#000000] flex items-center justify-between">
+            <ZeroBadge />
+            <span className="text-[12px] font-extrabold uppercase tracking-[0.12em]">
+              0.0% Beer · Out of Stock
             </span>
           </div>
         </nav>

@@ -1,6 +1,7 @@
 // ============================================================
-// 61st Sec — Reusable Notify Me / Email Signup Form
-// Liquid Death brutalist dark/light styling
+// 61st Sec — Notify Me Row (§6 Exact Spec)
+// Total height 52px; input + button joined cleanly.
+// Border 3px solid black (2px inside cards). Focus 3px gold outline.
 // ============================================================
 'use client';
 
@@ -14,6 +15,7 @@ interface NotifyMeFormProps {
   buttonLabel?: string;
   placeholder?: string;
   variant?: 'dark' | 'light';
+  compactBorder?: boolean;
   includePhone?: boolean;
   className?: string;
   onSuccessCallback?: () => void;
@@ -23,8 +25,9 @@ export function NotifyMeForm({
   formType = 'notify',
   productSlug,
   buttonLabel = 'NOTIFY ME',
-  placeholder = 'Enter your email',
+  placeholder = 'you@email.com',
   variant = 'dark',
+  compactBorder = false,
   includePhone = false,
   className = '',
   onSuccessCallback,
@@ -95,14 +98,15 @@ export function NotifyMeForm({
   };
 
   const isLight = variant === 'light';
+  const borderClass = compactBorder ? 'border-[2px]' : 'border-[3px]';
 
   if (status === 'success') {
     return (
       <div
-        className={`p-3.5 border-2 font-medium text-sm ${
+        className={`p-3.5 border-[3px] text-[14px] font-bold leading-[1.4] ${
           isLight
-            ? 'bg-[#0A0A0A] text-[#CBA14F] border-[#0A0A0A]'
-            : 'bg-[#CBA14F]/15 text-[#CBA14F] border-[#CBA14F]'
+            ? 'bg-[#ffffff] text-[#1d7a2f] border-[#1d7a2f]'
+            : 'bg-[#000000] text-[#c9a227] border-[#c9a227]'
         } ${className}`}
         role="status"
       >
@@ -123,7 +127,23 @@ export function NotifyMeForm({
         className="hidden"
         aria-hidden="true"
       />
-      <div className="flex flex-col sm:flex-row gap-2">
+      {includePhone && (
+        <input
+          type="tel"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          placeholder="Phone (optional)"
+          aria-label="Phone number (optional)"
+          className={`w-full h-[52px] px-[14px] text-[16px] ${borderClass} outline-none ${
+            isLight
+              ? 'bg-[#ffffff] text-[#0a0a0a] border-[#000000] placeholder:text-[#6b6b6b]'
+              : 'bg-[#ffffff] text-[#0a0a0a] border-[#c9a227] placeholder:text-[#6b6b6b]'
+          }`}
+        />
+      )}
+
+      {/* Joined 52px Notify Me Row */}
+      <div className="flex w-full h-[52px]">
         <input
           type="email"
           value={email}
@@ -137,40 +157,27 @@ export function NotifyMeForm({
           placeholder={placeholder}
           aria-label="Email address for Notify Me"
           required
-          className={`flex-1 px-3.5 py-2.5 text-sm border-2 outline-none transition-colors ${
+          className={`min-w-0 flex-1 h-[52px] px-[14px] text-[16px] ${borderClass} border-r-0 outline-none ${
             isLight
-              ? 'bg-white text-[#111111] border-[#111111]/40 placeholder:text-[#111111]/50 focus:border-[#111111]'
-              : 'bg-[#0D0D0D] text-white border-white/25 placeholder:text-white/45 focus:border-[#CBA14F]'
+              ? 'bg-[#ffffff] text-[#0a0a0a] border-[#000000] placeholder:text-[#6b6b6b]'
+              : 'bg-[#ffffff] text-[#0a0a0a] border-[#c9a227] placeholder:text-[#6b6b6b]'
           }`}
         />
-        {includePhone && (
-          <input
-            type="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="Phone (optional)"
-            aria-label="Phone number (optional)"
-            className={`sm:w-44 px-3.5 py-2.5 text-sm border-2 outline-none transition-colors ${
-              isLight
-                ? 'bg-white text-[#111111] border-[#111111]/40 placeholder:text-[#111111]/50 focus:border-[#111111]'
-                : 'bg-[#0D0D0D] text-white border-white/25 placeholder:text-white/45 focus:border-[#CBA14F]'
-            }`}
-          />
-        )}
         <button
           type="submit"
           disabled={status === 'loading'}
-          className={`px-5 py-2.5 font-display text-xs sm:text-sm font-bold uppercase tracking-[0.16em] border-2 transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap ${
+          className={`h-[52px] px-5 ${borderClass} text-[14px] font-black leading-none tracking-[0.08em] uppercase transition-colors duration-150 cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0 ${
             isLight
-              ? 'bg-[#0A0A0A] text-[#CBA14F] border-[#0A0A0A] hover:bg-[#CBA14F] hover:text-[#0A0A0A]'
-              : 'bg-[#CBA14F] text-[#050505] border-[#CBA14F] hover:bg-white hover:border-white'
+              ? 'bg-[#000000] text-[#c9a227] border-[#000000] hover:bg-[#c9a227] hover:text-[#000000]'
+              : 'bg-[#c9a227] text-[#000000] border-[#c9a227] hover:bg-[#ffffff] hover:border-[#ffffff]'
           }`}
         >
           {status === 'loading' ? <WatchSpinner label="SAVING" /> : buttonLabel}
         </button>
       </div>
+
       {status === 'error' && feedback && (
-        <p className="text-xs font-medium text-red-400" role="alert">
+        <p className="text-[14px] font-bold text-[#b00020] bg-[#ffffff] px-2 py-1 inline-block" role="alert">
           {feedback}
         </p>
       )}

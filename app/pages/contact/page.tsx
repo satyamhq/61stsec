@@ -1,9 +1,8 @@
 // ============================================================
-// 61st Sec — Page 15: Contact (/pages/contact)
-// 0 images. ContactPage Schema.org + BreadcrumbList
+// 61st Sec — Page 15: Contact (/pages/contact, §9 Social Config Reuse)
+// Uses ONLY socials.instagram & socials.linkedin from SITE_CONFIG.
 // ============================================================
 
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/lib/site-config';
 import {
@@ -22,8 +21,10 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ContactPage() {
+  const socials = [SITE_CONFIG.socials.instagram, SITE_CONFIG.socials.linkedin];
+
   return (
-    <div className="bg-[#050505] bg-ld-grain text-white py-12 sm:py-18 px-4 sm:px-6">
+    <div className="bg-[#f4f1ea] text-[#0a0a0a]">
       <JsonLd
         data={[
           getWebPageSchema({
@@ -39,23 +40,31 @@ export default function ContactPage() {
         ]}
       />
 
-      <div className="max-w-3xl mx-auto space-y-8">
-        <nav aria-label="Breadcrumb" className="font-display text-xs tracking-[0.18em] text-white/55 flex items-center gap-2">
-          <Link href="/" className="hover:text-[#CBA14F]">HOME</Link>
-          <span>/</span>
-          <span className="text-[#CBA14F]">CONTACT</span>
-        </nav>
-
-        <div className="space-y-4 border-b border-white/15 pb-6">
-          <ZeroBadge variant="gold" />
-          <h1 className="font-gothic text-6xl sm:text-8xl leading-[0.9] text-white">Contact Us</h1>
-          <p className="text-base text-white/80 font-slab">
-            Direct email: <span className="text-[#CBA14F] font-mono">{SITE_CONFIG.contactEmail}</span>
+      <section className="ld-container ld-section space-y-10">
+        <div className="space-y-4 max-w-[640px]">
+          <ZeroBadge />
+          <p className="ld-kicker text-[#8a6d35]">REACH OUT</p>
+          <h1 className="ld-h1-page text-[#000000]">CONTACT US</h1>
+          <p className="ld-lead text-[#151515]">
+            Direct email: <span className="font-mono font-bold text-[#000000]">{SITE_CONFIG.contactEmail}</span>
           </p>
+          <div className="flex flex-wrap gap-3 pt-1">
+            {socials.map((s) => (
+              <a
+                key={s.id}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center h-[48px] px-[18px] border-[3px] border-[#000000] bg-[#ffffff] text-[#000000] text-[13.5px] font-black uppercase tracking-[0.06em] hover:bg-[#c9a227] transition-colors duration-150"
+              >
+                {s.label}: {s.handle}
+              </a>
+            ))}
+          </div>
         </div>
 
         <ContactForm />
-      </div>
+      </section>
     </div>
   );
 }

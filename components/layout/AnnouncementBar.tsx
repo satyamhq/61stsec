@@ -1,5 +1,6 @@
 // ============================================================
-// 61st Sec — Liquid Death Style Rotating Announcement Bar
+// 61st Sec — Rotating Announcement Bar (§5 Exact Spec)
+// Height 40px, black bg, gold text, 3 rotating messages crossfading every 4s.
 // ============================================================
 'use client';
 
@@ -8,40 +9,34 @@ import { SITE_CONFIG } from '@/lib/site-config';
 
 export function AnnouncementBar() {
   const [index, setIndex] = useState(0);
+  const [fading, setFading] = useState(false);
   const total = SITE_CONFIG.announcements.length;
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % total);
-    }, 4500);
+      setFading(true);
+      setTimeout(() => {
+        setIndex((prev) => (prev + 1) % total);
+        setFading(false);
+      }, 150);
+    }, 4000);
     return () => clearInterval(timer);
   }, [total]);
 
   return (
-    <div className="w-full bg-[#CBA14F] text-[#050505] py-2 px-4 border-b-2 border-[#050505] select-none">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => setIndex((prev) => (prev - 1 + total) % total)}
-          aria-label="Previous announcement"
-          className="text-xs font-black px-1.5 py-0.5 hover:bg-black hover:text-[#CBA14F] transition-colors cursor-pointer"
-        >
-          ‹
-        </button>
-
-        <p className="font-display text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-center truncate">
-          {SITE_CONFIG.announcements[index]}
-        </p>
-
-        <button
-          type="button"
-          onClick={() => setIndex((prev) => (prev + 1) % total)}
-          aria-label="Next announcement"
-          className="text-xs font-black px-1.5 py-0.5 hover:bg-black hover:text-[#CBA14F] transition-colors cursor-pointer"
-        >
-          ›
-        </button>
-      </div>
+    <div className="w-full h-[40px] bg-[#000000] text-[#c9a227] flex items-center justify-center px-4 border-b border-[#2a2a2a] select-none">
+      <p
+        className={`text-[12.5px] font-extrabold uppercase leading-[1.3] tracking-[0.14em] text-center truncate transition-opacity duration-150 ${
+          fading ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        {SITE_CONFIG.announcements[index]}
+      </p>
     </div>
   );
 }

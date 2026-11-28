@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function LegalPage() {
   return (
-    <div className="bg-[#050505] bg-ld-grain text-white py-12 sm:py-18 px-4 sm:px-6">
+    <div className="bg-[#ffffff] text-[#0a0a0a]">
       <JsonLd
         data={[
           getWebPageSchema({
@@ -36,39 +36,36 @@ export default function LegalPage() {
         ]}
       />
 
-      <div className="max-w-3xl mx-auto space-y-8 border-2 border-white/15 bg-[#0A0A0A] p-8 sm:p-10">
-        <nav aria-label="Breadcrumb" className="font-display text-xs tracking-[0.18em] text-white/55 flex items-center gap-2">
-          <Link href="/" className="hover:text-[#CBA14F]">HOME</Link>
-          <span>/</span>
-          <span className="text-[#CBA14F]">LEGAL</span>
-        </nav>
-
-        <ZeroBadge variant="gold" />
-        <h1 className="font-gothic text-5xl sm:text-7xl text-white">Legal Notice</h1>
-        <div className="space-y-4 text-sm sm:text-base text-white/80 leading-relaxed font-slab">
-          <p>
-            <strong>Brand:</strong> {SITE_CONFIG.brandName} ({SITE_CONFIG.category})
-          </p>
-          <p>
-            <strong>Legal Entity:</strong> {SITE_CONFIG.legalName}
-          </p>
-          <p>
-            <strong>Registered Address:</strong> {SITE_CONFIG.legalAddress}
-          </p>
-          <p>
-            <strong>Contact Email:</strong> {SITE_CONFIG.contactEmail}
-          </p>
-          <p>
-            All 61st Sec beverages are 0.0% alcohol non-alcoholic beer. Nothing on this site constitutes an offer for sale while all products are Out of Stock prior to Batch 1 launch.
-          </p>
-        </div>
-        <div className="flex gap-5 pt-4 border-t border-white/15 font-display text-xs uppercase tracking-[0.18em]">
-          <Link href="/pages/privacy-policy" className="text-[#CBA14F] hover:text-white">
-            Privacy Policy →
-          </Link>
-          <Link href="/pages/terms-and-conditions" className="text-[#CBA14F] hover:text-white">
-            Terms &amp; Conditions →
-          </Link>
+      <div className="ld-container ld-section">
+        <div className="max-w-[780px] space-y-6 bg-[#f4f1ea] border-[3px] border-[#000000] p-8 sm:p-10">
+          <ZeroBadge />
+          <p className="ld-kicker text-[#8a6d35]">LEGAL INFORMATION</p>
+          <h1 className="ld-h1-page text-[#000000]">LEGAL NOTICE</h1>
+          <div className="space-y-4 text-[16px] text-[#151515] leading-[1.55]">
+            <p>
+              <strong>Brand:</strong> {SITE_CONFIG.brandName} ({SITE_CONFIG.category})
+            </p>
+            <p>
+              <strong>Legal Entity:</strong> {SITE_CONFIG.legalName}
+            </p>
+            <p>
+              <strong>Registered Address:</strong> {SITE_CONFIG.legalAddress}
+            </p>
+            <p>
+              <strong>Contact Email:</strong> {SITE_CONFIG.contactEmail}
+            </p>
+            <p>
+              All 61st Sec beverages are 0.0% alcohol non-alcoholic beer. Nothing on this site constitutes an offer for sale while all products are Out of Stock prior to Batch 1 launch.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-6 pt-4 border-t-[3px] border-[#000000] text-[14px] font-black uppercase tracking-[0.06em]">
+            <Link href="/pages/privacy-policy" className="text-[#000000] hover:text-[#c9a227] underline decoration-2">
+              Privacy Policy →
+            </Link>
+            <Link href="/pages/terms-and-conditions" className="text-[#000000] hover:text-[#c9a227] underline decoration-2">
+              Terms &amp; Conditions →
+            </Link>
+          </div>
         </div>
       </div>
     </div>

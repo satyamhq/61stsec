@@ -1,6 +1,9 @@
 // ============================================================
-// 61st Sec — Liquid Death Style Product Card
-// Hover image swap, drink spotlight glow, 0.0% + Out of Stock, Notify Me
+// 61st Sec — Product Card (§6 Exact Spec)
+// White bg, 3px black border, radius 0.
+// Can image height 340px desktop / 280px mobile, object-cover.
+// Body padding 20px. Full-width stacked buttons, gap 10px.
+// Hover: card lifts with hard shadow 8px 8px 0 #000 (150ms).
 // ============================================================
 'use client';
 
@@ -20,101 +23,71 @@ export function ProductCard({
   showDescription?: boolean;
 }) {
   const frontImage = product.gallery[0];
-  const hoverImage = product.gallery[1] || product.gallery[0];
 
   return (
     <article
       id={id}
-      className="group relative flex flex-col border-2 border-white/20 bg-[#0A0A0A] p-5 sm:p-6 transition-all duration-200 hover:border-[#CBA14F] hover:-translate-y-1 hover:shadow-[8px_8px_0_rgba(203,161,79,0.3)]"
+      className="flex flex-col bg-[#ffffff] text-[#0a0a0a] border-[3px] border-[#000000] ld-card-hover"
     >
-      {/* Top Stamp Badges */}
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <ZeroBadge variant="dark" />
-        <OutOfStockBadge />
-      </div>
-
-      {/* Tallboy Can Stage with Hover Swap & Colourway Glow */}
+      {/* Can Image Stage: 340px desktop / 280px mobile */}
       <Link
         href={`/products/${product.slug}`}
-        className="relative block aspect-[3/4] w-full overflow-hidden bg-[#050505] border border-white/15 mb-5"
+        className="relative block h-[280px] md:h-[340px] w-full bg-[#000000] border-b-[3px] border-[#000000] overflow-hidden"
       >
-        <div
-          className="absolute inset-0 opacity-30 group-hover:opacity-55 transition-opacity duration-300"
-          style={{
-            background: `radial-gradient(circle at 50% 48%, ${product.colourway.accent}, transparent 72%)`,
-          }}
-          aria-hidden="true"
-        />
-
         <img
           src={frontImage.src}
           alt={frontImage.alt}
           loading="lazy"
-          className="relative z-10 h-full w-full object-contain p-4 transition-all duration-300 group-hover:opacity-0 group-hover:scale-105"
+          className="h-full w-full object-cover"
         />
-        <img
-          src={hoverImage.src}
-          alt={hoverImage.alt}
-          loading="lazy"
-          className="absolute inset-0 z-10 h-full w-full object-contain p-4 opacity-0 scale-95 transition-all duration-300 group-hover:opacity-100 group-hover:scale-105"
-        />
-
-        <span className="absolute bottom-2.5 left-2.5 z-20 px-2 py-0.5 bg-black/80 border border-white/20 font-display text-[10px] tracking-[0.18em] text-[#CBA14F] opacity-0 group-hover:opacity-100 transition-opacity">
-          VIEW PRODUCT →
-        </span>
+        <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+          <ZeroBadge />
+          <OutOfStockBadge />
+        </div>
       </Link>
 
-      {/* Title & Tasting Style */}
-      <div className="mb-5">
-        <div className="flex items-center justify-between gap-2 mb-1">
-          <p className="font-display text-xs uppercase tracking-[0.2em] text-[#CBA14F]">
+      {/* Body Padding 20px */}
+      <div className="p-[20px] flex-1 flex flex-col justify-between gap-[16px]">
+        <div>
+          <p className="text-[12.5px] font-black uppercase tracking-[0.2em] text-[#8a6d35] mb-1">
             {SITE_CONFIG.canSize} · NON-ALCOHOLIC BEER
           </p>
-          <span
-            className="w-3.5 h-3.5 rounded-full border border-white/40 shrink-0"
-            style={{ backgroundColor: product.colourway.canBg }}
-            aria-hidden="true"
-          />
+          <Link href={`/products/${product.slug}`} className="hover:text-[#8a6d35] transition-colors duration-150">
+            <h3 className="ld-h3 text-[#0a0a0a]">{product.name}</h3>
+          </Link>
+          <p className="text-[14px] text-[#151515] mt-1">{product.style}</p>
+
+          {product.price !== null && (
+            <p className="mt-2 font-display text-[22px] font-black text-[#0a0a0a]">
+              {SITE_CONFIG.currency} {product.price}
+            </p>
+          )}
+
+          {showDescription && (
+            <p className="mt-3 text-[15px] text-[#151515] leading-[1.5]">
+              {product.description}
+            </p>
+          )}
         </div>
 
-        <Link href={`/products/${product.slug}`} className="hover:text-[#CBA14F] transition-colors">
-          <h3 className="font-gothic text-3xl sm:text-4xl text-white tracking-wide leading-tight">
-            {product.name}
-          </h3>
-        </Link>
-        <p className="text-xs sm:text-sm text-white/70 mt-1">{product.style}</p>
+        {/* Full-width stacked controls, gap 10px */}
+        <div className="flex flex-col gap-[10px]">
+          <button
+            type="button"
+            disabled
+            aria-disabled="true"
+            className="btn-disabled w-full"
+          >
+            OUT OF STOCK
+          </button>
 
-        {product.price !== null && (
-          <p className="mt-2 font-display text-xl text-[#CBA14F]">
-            {SITE_CONFIG.currency} {product.price}
-          </p>
-        )}
-
-        {showDescription && (
-          <p className="mt-3 text-sm text-white/75 leading-relaxed">{product.description}</p>
-        )}
-      </div>
-
-      {/* Disabled Buy Button + Working Notify Me */}
-      <div className="mt-auto space-y-3.5 pt-4 border-t border-white/15">
-        <button
-          type="button"
-          disabled
-          aria-disabled="true"
-          className="w-full py-2.5 px-4 font-display text-xs uppercase tracking-[0.2em] bg-white/10 text-white/45 border-2 border-white/15 cursor-not-allowed"
-        >
-          OUT OF STOCK
-        </button>
-
-        <div>
-          <p className="font-display text-[11px] uppercase tracking-[0.18em] text-[#CBA14F] mb-1.5">
-            NOTIFY ME WHEN {product.shortName} DROPS:
-          </p>
           <NotifyMeForm
             formType="notify"
             productSlug={product.slug}
             buttonLabel="NOTIFY ME"
             placeholder="you@email.com"
+            variant="light"
+            compactBorder
           />
         </div>
       </div>

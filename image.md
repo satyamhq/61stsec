@@ -14,14 +14,34 @@ All images live in **`/public/images/`** as `.webp` files. Every homepage slider
 
 ---
 
-## 1. Global / Brand Assets
+## 1. Logo Vector Set (`assets/logo/` & `public/assets/logo/`) + Favicons
+
+All 6 official **61st Sec** SVG logos live in both **`assets/logo/`** and **`public/assets/logo/`** (served on web at `/assets/logo/*.svg`):
+- `logo-black-on-light.svg` — Light Sticky Header (`44px` desktop / `34px` mobile)
+- `logo-gold-on-black.svg` — Dark Footer (`56px`) & JSON-LD Organization logo
+- `logo-white.svg` — White overlay variant for dark photography
+- `logo-stacked.svg` — Vertical Watch + Wordmark (`Login 90px`, `404 130px`, `Club 170px`, `Popup`)
+- `watch-icon.svg` — Master 61 Watch dial (Favicon source, proof strip bullets, WatchCounter spinner, empty cart)
+- `wordmark-only.svg` — Custom blackletter wordmark only
+
+Favicon set generated from `watch-icon.svg`:
+- `public/favicon.ico` + `app/favicon.ico` (16/32/48 multi-size ICO)
+- `public/favicon-16x16.png`, `public/favicon-32x32.png`, `public/favicon-48x48.png`
+- `public/apple-touch-icon.png` (`180×180`), `public/icon-192x192.png`, `public/icon-512x512.png`
+- `public/og-image.png` & `public/images/img-04-og-share.webp` (`1200×630` with `logo-gold-on-black` + 3 cans)
+
+---
+
+## 2. Global / Brand Assets
 
 | File Path | Used Where | Recommended Size / Ratio | Notes |
 |---|---|---|---|
-| `public/images/img-01-logo-wordmark.webp` | Sticky Header centered logo (every page), Account login page | Wide landscape (3:1 or 16:9) | Gold `"61ST SEC"` wordmark + 61 Watch icon *(already real)* |
+| `public/assets/logo/logo-black-on-light.svg` | Light Header (every page) | `44px` desktop / `34px` mobile | Black `"61ST SEC"` wordmark + 61 Watch |
+| `public/assets/logo/logo-gold-on-black.svg` | Footer (every page) | `56px` height | Gold `"61ST SEC"` wordmark + 61 Watch |
+| `public/assets/logo/logo-stacked.svg` | Account login (`90px`), 404 (`130px`), Club (`170px`), Email popup | Portrait | 61 Watch above wordmark |
+| `public/assets/logo/watch-icon.svg` | Favicons, proof bullets, spinner, empty cart | Square `1:1` | Master 61 Watch symbol |
 | `public/images/img-02-watch-hero.webp` | Brand mark / 61 Watch hero asset | Square `1:1` (1000×1000) | The 61 Watch face with second hand frozen at 61 *(already real)* |
-| `public/images/img-03-watch-icon.webp` | Browser favicon, Homepage 0.0% Proof Strip cards, Empty Cart Drawer | Square `1:1` (512×512) | Simple flat 61 Watch crest |
-| `public/images/img-04-og-share.webp` | Social share / OpenGraph preview (`og:image`, `twitter:image`) | `1200×630` | All 3 cans under the giant 61 Watch |
+| `public/images/img-04-og-share.webp` | Social share preview backup (`public/og-image.png` primary) | `1200×630` | All 3 cans + `logo-gold-on-black` |
 | `public/images/img-49-email-popup.webp` | Email signup popup modal (every page after 12s) | Portrait `4:5` (800×1000) | Can + ringing 61 Watch |
 | `public/images/img-48-404-melting-watch.webp` | 404 Not Found page (`/not-found`) | Square `1:1` (800×800) | Melting 61 Watch illustration |
 | `public/images/img-50-launch-sold-out.webp` | Launch / Out-of-Stock announcement slot | Square `1:1` (900×900) | All 3 cans behind velvet rope |

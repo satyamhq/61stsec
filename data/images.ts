@@ -12,8 +12,38 @@ export interface ImageAsset {
 export const IMAGES = {
   IMG_01: {
     id: 'IMG-01',
-    src: '/images/img-01-logo-wordmark.webp',
+    src: '/assets/logo/logo-black-on-light.svg',
     alt: '61st Sec non-alcoholic beer wordmark logo with 61 Watch icon',
+  },
+  LOGO_GOLD_BLACK: {
+    id: 'LOGO-GOLD-ON-BLACK',
+    src: '/assets/logo/logo-gold-on-black.svg',
+    alt: '61st Sec gold wordmark and 61 Watch logo on black',
+  },
+  LOGO_BLACK_LIGHT: {
+    id: 'LOGO-BLACK-ON-LIGHT',
+    src: '/assets/logo/logo-black-on-light.svg',
+    alt: '61st Sec black wordmark and 61 Watch logo',
+  },
+  LOGO_WHITE: {
+    id: 'LOGO-WHITE',
+    src: '/assets/logo/logo-white.svg',
+    alt: '61st Sec white wordmark and 61 Watch logo',
+  },
+  LOGO_STACKED: {
+    id: 'LOGO-STACKED',
+    src: '/assets/logo/logo-stacked.svg',
+    alt: '61st Sec stacked 61 Watch and gothic wordmark logo',
+  },
+  WATCH_SVG: {
+    id: 'WATCH-SVG',
+    src: '/assets/logo/watch-icon.svg',
+    alt: '61st Sec 61 Watch symbol showing second hand frozen past 60 at 61',
+  },
+  WORDMARK_SVG: {
+    id: 'WORDMARK-SVG',
+    src: '/assets/logo/wordmark-only.svg',
+    alt: '61st Sec custom blackletter gothic wordmark',
   },
   IMG_02: {
     id: 'IMG-02',
@@ -22,7 +52,7 @@ export const IMAGES = {
   },
   IMG_03: {
     id: 'IMG-03',
-    src: '/images/img-03-watch-icon.webp',
+    src: '/assets/logo/watch-icon.svg',
     alt: '61st Sec 61 Watch icon',
   },
   IMG_04: {

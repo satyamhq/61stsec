@@ -1,10 +1,10 @@
 // ============================================================
 // 61st Sec — Web App Manifest (/manifest.webmanifest)
+// Complete favicon icon set generated from watch-icon.svg (§1C)
 // ============================================================
 
 import type { MetadataRoute } from 'next';
 import { SITE_CONFIG } from '@/lib/site-config';
-import { IMAGES } from '@/data/images';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -13,13 +13,23 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE_CONFIG.tagline,
     start_url: '/',
     display: 'standalone',
-    background_color: '#050505',
-    theme_color: '#050505',
+    background_color: '#000000',
+    theme_color: '#000000',
     icons: [
       {
-        src: IMAGES.IMG_03.src,
+        src: '/icon-192x192.png',
+        sizes: '192x192',
+        type: 'image/png',
+      },
+      {
+        src: '/icon-512x512.png',
         sizes: '512x512',
-        type: 'image/webp',
+        type: 'image/png',
+      },
+      {
+        src: '/assets/logo/watch-icon.svg',
+        sizes: 'any',
+        type: 'image/svg+xml',
       },
     ],
   };

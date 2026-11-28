@@ -4,8 +4,9 @@
 // ============================================================
 
 export interface SocialLink {
-  id: 'instagram' | 'tiktok' | 'youtube' | 'x';
+  id: 'instagram' | 'linkedin';
   label: string;
+  handle: string;
   href: string;
 }
 
@@ -37,22 +38,30 @@ export const SITE_CONFIG = {
   giftCards: false,
   showTestimonials: false, // Hidden until owner supplies real quotes
 
-  // Social links — ALL placeholders (#) stored ONLY here
-  socials: [
-    { id: 'instagram', label: 'Instagram', href: '#' },
-    { id: 'tiktok', label: 'TikTok', href: '#' },
-    { id: 'youtube', label: 'YouTube', href: '#' },
-    { id: 'x', label: 'X', href: '#' },
-  ] as SocialLink[],
+  // Social links — ONLY Instagram & LinkedIn, real URLs in ONE place (§9)
+  socials: {
+    instagram: {
+      id: 'instagram',
+      label: 'Instagram',
+      handle: '@61stsec',
+      href: 'https://www.instagram.com/61stsec',
+    },
+    linkedin: {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      handle: '61st Sec',
+      href: 'https://www.linkedin.com/company/61stsec/',
+    },
+  } as Record<'instagram' | 'linkedin', SocialLink>,
 
-  // Announcement bar rotating messages
+  // Announcement bar rotating messages (§5)
   announcements: [
     '0.0% ALCOHOL. 100% BEER.',
     "THE 61ST SECOND DOESN'T EXIST. WE BREWED IT ANYWAY.",
     'ALL 3 FLAVOURS. CURRENTLY: 0 IN STOCK. JOIN THE LIST.',
   ],
 
-  // Header navigation (left side; centred logo; right has Account + Cart)
+  // Header navigation (6 items, Drinks & Merch open hover dropdowns §5)
   navLinks: [
     { label: 'Drinks', href: '/collections/beverages' },
     { label: 'Merch', href: '/collections/merch-store' },
@@ -62,11 +71,10 @@ export const SITE_CONFIG = {
     { label: 'Timewaster', href: '/pages/timewaster' },
   ],
 
-  // Footer columns
+  // Footer columns (§9)
   footerInformation: [
     { label: 'Where to Buy', href: '/pages/where-to-buy' },
-    { label: 'Join the Club / Earn Your Second', href: '/pages/61st-club' },
-    // Gift Card Balance is omitted unless giftCards === true
+    { label: 'Join the Club', href: '/pages/61st-club' },
     { label: 'Contact Us', href: '/pages/contact' },
     { label: 'FAQ', href: '/pages/faq' },
   ],

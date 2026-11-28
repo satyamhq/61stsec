@@ -107,7 +107,7 @@ export function buildPageMetadata({
 
 export function getGlobalGraphSchema() {
   const base = getSiteBase();
-  const realSocials = SITE_CONFIG.socials
+  const realSocials = Object.values(SITE_CONFIG.socials)
     .map((s) => s.href)
     .filter((href) => href && href !== '#' && /^https?:\/\//i.test(href));
 
@@ -118,7 +118,7 @@ export function getGlobalGraphSchema() {
     url: base,
     logo: {
       '@type': 'ImageObject',
-      url: absUrl(IMAGES.IMG_01.src),
+      url: absUrl('/assets/logo/logo-gold-on-black.svg'),
     },
     description:
       '61st Sec is a 0.0% alcohol non-alcoholic beer brand built around stealing the impossible 61st second, brewing three styles in infinitely recyclable aluminium tallboy cans: 61st Original, 61st Red, and 61st Frost.',

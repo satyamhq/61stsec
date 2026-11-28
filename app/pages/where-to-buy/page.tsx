@@ -1,9 +1,7 @@
 // ============================================================
 // 61st Sec — Page 9: Store Locator (/pages/where-to-buy)
-// Server Component with full SEO metadata + JSON-LD + Client UI
 // ============================================================
 
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { buildPageMetadata, getBreadcrumbSchema, getWebPageSchema } from '@/lib/seo';
@@ -21,7 +19,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function WhereToBuyPage() {
   return (
-    <div className="bg-[#050505] bg-ld-grain text-white py-14 sm:py-20 px-4 sm:px-6">
+    <div className="bg-[#ffffff] text-[#0a0a0a]">
       <JsonLd
         data={[
           getWebPageSchema({
@@ -36,25 +34,18 @@ export default function WhereToBuyPage() {
         ]}
       />
 
-      <div className="max-w-7xl mx-auto space-y-10">
-        <nav aria-label="Breadcrumb" className="font-display text-xs tracking-[0.18em] text-white/55 flex items-center gap-2">
-          <Link href="/" className="hover:text-[#CBA14F]">HOME</Link>
-          <span>/</span>
-          <span className="text-[#CBA14F]">WHERE TO BUY</span>
-        </nav>
-
-        <div className="space-y-4 border-b border-white/15 pb-8">
-          <ZeroBadge variant="gold" />
-          <h1 className="font-gothic text-6xl sm:text-8xl leading-[0.9] text-white">
-            Find 61st Sec Here.
-          </h1>
-          <p className="text-base sm:text-lg text-white/75 max-w-xl font-slab">
+      <section className="ld-container ld-section space-y-10">
+        <div className="space-y-4 max-w-[640px]">
+          <ZeroBadge />
+          <p className="ld-kicker text-[#8a6d35]">STORE LOCATOR</p>
+          <h1 className="ld-h1-page text-[#000000]">FIND 61ST SEC HERE.</h1>
+          <p className="ld-lead text-[#151515]">
             Search stockists by postcode, radius, or flavour. Launching in {SITE_CONFIG.country} first.
           </p>
         </div>
 
         <WhereToBuyClient />
-      </div>
+      </section>
     </div>
   );
 }

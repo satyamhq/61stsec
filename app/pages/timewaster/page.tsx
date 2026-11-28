@@ -1,8 +1,7 @@
 // ============================================================
-// 61st Sec — Page 12: Video Library (/pages/timewaster)
+// 61st Sec — Page 12: Timewaster Video Library (/pages/timewaster)
 // ============================================================
 
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import { IMAGES } from '@/data/images';
 import {
@@ -24,7 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function TimewasterPage() {
   return (
-    <div className="bg-[#050505] bg-ld-grain text-white">
+    <div className="bg-[#ffffff] text-[#0a0a0a]">
       <JsonLd
         data={[
           getWebPageSchema({
@@ -40,28 +39,23 @@ export default function TimewasterPage() {
         ]}
       />
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-18 space-y-12">
-        <nav aria-label="Breadcrumb" className="font-display text-xs tracking-[0.18em] text-white/55 flex items-center gap-2">
-          <Link href="/" className="hover:text-[#CBA14F]">HOME</Link>
-          <span>/</span>
-          <span className="text-[#CBA14F]">TIMEWASTER</span>
-        </nav>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center border-b border-white/15 pb-12">
-          <div className="lg:col-span-6 space-y-4">
-            <ZeroBadge variant="gold" />
-            <h1 className="font-gothic text-6xl sm:text-8xl leading-[0.9] text-white">
-              Waste a Minute. Find the 61st Second.
+      <section className="ld-container ld-section space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[44px] items-center">
+          <div className="space-y-4 max-w-[640px]">
+            <ZeroBadge />
+            <p className="ld-kicker text-[#8a6d35]">61ST SEC CINEMA</p>
+            <h1 className="ld-h1-page text-[#000000]">
+              WASTE A MINUTE. FIND THE 61ST SECOND.
             </h1>
-            <p className="text-base sm:text-lg text-white/80 font-slab">
-              Six upcoming 61st Sec films and shorts. Click any reel to preview the broadcast slate — full YouTube drops arrive with Batch 1.
+            <p className="ld-lead text-[#151515]">
+              Six upcoming 61st Sec films and shorts. Click any card to preview — full reels drop alongside Batch 1.
             </p>
           </div>
-          <div className="lg:col-span-6 aspect-video bg-[#0C0C0C] border-2 border-[#CBA14F]/50 shadow-[8px_8px_0_rgba(203,161,79,0.2)] overflow-hidden">
+          <div className="border-[3px] border-[#000000] bg-[#000000] overflow-hidden">
             <img
               src={IMAGES.IMG_38.src}
               alt={IMAGES.IMG_38.alt}
-              className="w-full h-full object-cover"
+              className="w-full h-[320px] md:h-[400px] object-cover"
             />
           </div>
         </div>

@@ -1,119 +1,103 @@
 // ============================================================
-// 61st Sec — Liquid Death Style Empty Cart Drawer (Page 18)
-// Permanently 0 items (all out of stock); Notify Me capture inside.
+// 61st Sec — Empty Cart Drawer (§1C & §5 Exact Spec)
+// Width 420px (92vw mobile), 300ms ease, dark overlay behind.
+// Always empty at launch; uses static watch-icon.svg + Notify Me.
+// Closes on overlay click, x button, or Esc.
 // ============================================================
 'use client';
 
-import Link from 'next/link';
+import { useEffect } from 'react';
 import { useSite } from '@/components/providers/SiteProvider';
-import { PRODUCTS } from '@/data/products';
 import { IMAGES } from '@/data/images';
 import { NotifyMeForm } from '@/components/forms/NotifyMeForm';
-import { ZeroBadge, OutOfStockBadge } from '@/components/brand/ZeroBadge';
+import { ZeroBadge } from '@/components/brand/ZeroBadge';
 
 export function CartDrawer() {
   const { isCartOpen, closeCart } = useSite();
 
-  if (!isCartOpen) return null;
+  useEffect(() => {
+    if (!isCartOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeCart();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isCartOpen, closeCart]);
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/80 backdrop-blur-sm"
+      className={`fixed inset-0 z-50 flex justify-end transition-opacity duration-300 ${
+        isCartOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+      }`}
       role="dialog"
       aria-modal="true"
+      aria-hidden={!isCartOpen}
       aria-label="Shopping cart"
     >
-      <div className="flex-1" onClick={closeCart} />
-      <aside className="w-full max-w-md bg-[#080808] bg-ld-grain border-l-2 border-[#CBA14F] flex flex-col justify-between h-full overflow-y-auto">
+      {/* Dark backdrop */}
+      <div
+        className="flex-1 bg-[#000000]/75 transition-opacity duration-300"
+        onClick={closeCart}
+      />
+
+      {/* Slide-out panel: 420px wide (92vw mobile), 300ms ease */}
+      <aside
+        className={`w-[420px] max-w-[92vw] bg-[#ffffff] text-[#0a0a0a] border-l-[3px] border-[#000000] flex flex-col justify-between h-full overflow-y-auto transition-transform duration-300 ease-out ${
+          isCartOpen ? 'translate-x-0' : 'translate-x-full'
+        }`}
+      >
         <div>
-          {/* Top Header */}
-          <div className="p-6 flex items-center justify-between border-b border-white/15 bg-[#050505]">
+          <div className="p-6 flex items-center justify-between border-b-[3px] border-[#000000] bg-[#f4f1ea]">
             <div className="flex items-center gap-3">
-              <h2 className="font-display text-2xl uppercase tracking-wider text-white">
-                YOUR CART (0)
+              <h2 className="font-display text-[24px] font-black uppercase leading-none text-[#000000]">
+                CART (0)
               </h2>
-              <ZeroBadge variant="dark" />
+              <ZeroBadge />
             </div>
             <button
               type="button"
               onClick={closeCart}
               aria-label="Close cart"
-              className="w-9 h-9 border border-white/25 text-white hover:border-[#CBA14F] hover:text-[#CBA14F] flex items-center justify-center cursor-pointer"
+              className="w-[40px] h-[40px] border-[3px] border-[#000000] bg-[#ffffff] text-[#000000] hover:bg-[#c9a227] font-black flex items-center justify-center cursor-pointer transition-colors duration-150"
             >
               ✕
             </button>
           </div>
 
-          {/* Launch Stock Status Bar */}
-          <div className="px-6 py-3 bg-[#141414] border-b border-white/10">
-            <div className="flex items-center justify-between text-[11px] font-display tracking-[0.16em] text-[#CBA14F] mb-1.5">
-              <span>BATCH 1 INVENTORY</span>
-              <span>0 IN STOCK</span>
-            </div>
-            <div className="w-full h-1.5 bg-white/10 overflow-hidden">
-              <div className="w-0 h-full bg-[#CBA14F]" />
-            </div>
-          </div>
-
-          {/* Empty Cart State */}
-          <div className="px-6 py-10 text-center space-y-4">
+          <div className="px-6 py-12 text-center space-y-5">
             <img
-              src={IMAGES.IMG_03.src}
-              alt={IMAGES.IMG_03.alt}
-              className="w-16 h-16 mx-auto object-contain opacity-90"
+              src={IMAGES.WATCH_SVG.src}
+              alt={IMAGES.WATCH_SVG.alt}
+              className="watch-circle w-20 h-20 mx-auto object-contain"
             />
-            <p className="font-display text-3xl uppercase text-[#CBA14F]">
+            <p className="font-display text-[26px] font-black uppercase leading-[1.05] text-[#000000]">
               NOTHING HERE YET.
             </p>
-            <p className="text-sm text-white/75 leading-relaxed max-w-xs mx-auto">
-              Your cart is living in the 61st second too. All 3 0.0% alcohol drinks are Out of Stock until Batch 1 drops.
+            <p className="text-[16px] text-[#151515] leading-[1.55] max-w-xs mx-auto">
+              Your cart is living in the 61st second too — nothing here yet.
             </p>
-          </div>
-
-          {/* Pre-Launch Lineup Preview */}
-          <div className="px-6 pb-6 space-y-2.5">
-            <p className="font-display text-xs tracking-[0.2em] text-white/60">
-              WAITLIST DRINKS
-            </p>
-            {PRODUCTS.map((p) => (
-              <Link
-                key={p.id}
-                href={`/products/${p.slug}`}
-                onClick={closeCart}
-                className="flex items-center justify-between p-2.5 border border-white/15 bg-[#101010] hover:border-[#CBA14F] transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <img
-                    src={p.gallery[0].src}
-                    alt={p.gallery[0].alt}
-                    className="w-8 h-12 object-contain"
-                  />
-                  <div>
-                    <p className="font-display text-sm text-white">{p.name}</p>
-                    <p className="text-[11px] text-white/55">0.0% Alcohol</p>
-                  </div>
-                </div>
-                <OutOfStockBadge className="!text-[9px] !px-1.5 !py-0.5" />
-              </Link>
-            ))}
           </div>
         </div>
 
-        {/* Sticky Footer inside Drawer */}
-        <div className="p-6 border-t border-white/15 bg-[#050505] space-y-4">
+        <div className="p-6 border-t-[3px] border-[#000000] bg-[#f4f1ea] space-y-4">
           <button
             type="button"
             disabled
             aria-disabled="true"
-            className="w-full py-3 px-4 bg-white/10 text-white/40 border border-white/15 font-display text-sm tracking-[0.18em] cursor-not-allowed"
+            className="btn-disabled w-full"
           >
-            CHECKOUT LOCKED · 0 IN CART
+            OUT OF STOCK
           </button>
           <div className="space-y-2">
-            <p className="font-display text-sm uppercase tracking-wider text-[#CBA14F]">
+            <p className="text-[12.5px] font-black uppercase tracking-[0.2em] text-[#8a6d35]">
               GET FIRST ACCESS TO BATCH 1
             </p>
-            <NotifyMeForm formType="notify" buttonLabel="NOTIFY ME" placeholder="you@email.com" />
+            <NotifyMeForm
+              formType="notify"
+              buttonLabel="NOTIFY ME"
+              placeholder="you@email.com"
+              variant="light"
+            />
           </div>
         </div>
       </aside>

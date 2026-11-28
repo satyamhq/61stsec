@@ -1,6 +1,6 @@
 // ============================================================
-// 61st Sec — Page 2: Drinks / Shop All (/collections/beverages)
-// Strictly 3 non-alcoholic beers + AEO side-by-side comparison table
+// 61st Sec — Page 2: Drinks (/collections/beverages, §§6–7 Spec)
+// Title block + 3 tiles (image 300px, footer row 18px pad) + Notify (max 520px)
 // ============================================================
 
 import Link from 'next/link';
@@ -17,7 +17,6 @@ import {
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ZeroBadge, OutOfStockBadge } from '@/components/brand/ZeroBadge';
 import { NotifyMeForm } from '@/components/forms/NotifyMeForm';
-import { TornEdge } from '@/components/brand/TornEdge';
 
 export const metadata: Metadata = buildPageMetadata({
   title: '61st Sec: Drinks — Non-Alcoholic Beer Lineup, 0.0% Alcohol',
@@ -30,7 +29,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function BeveragesPage() {
   return (
-    <div className="bg-[#050505] bg-ld-grain text-white">
+    <div className="bg-[#ffffff] text-[#0a0a0a]">
       <JsonLd
         data={[
           getWebPageSchema({
@@ -48,101 +47,76 @@ export default function BeveragesPage() {
         ]}
       />
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-18 space-y-12">
-        <nav aria-label="Breadcrumb" className="font-display text-xs tracking-[0.18em] text-white/55 flex items-center gap-2">
-          <Link href="/" className="hover:text-[#CBA14F]">HOME</Link>
-          <span>/</span>
-          <span className="text-[#CBA14F]">DRINKS</span>
-        </nav>
-
-        <div className="space-y-4 border-b border-white/15 pb-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <ZeroBadge variant="gold" />
-            <OutOfStockBadge />
-          </div>
-          <h1 className="font-gothic text-6xl sm:text-8xl leading-[0.9] text-white">
-            Drinks
-          </h1>
-          <p className="text-base sm:text-xl text-white/75 max-w-2xl font-slab">
-            Exactly three 0.0% alcohol non-alcoholic beers in {SITE_CONFIG.canSize} tallboy cans. Currently Out of Stock — inspect a can and join the Notify Me list.
+      <section className="ld-container ld-section space-y-12">
+        <div className="space-y-4 max-w-[640px]">
+          <ZeroBadge />
+          <p className="ld-kicker text-[#8a6d35]">0.0% NON-ALCOHOLIC BEER</p>
+          <h1 className="ld-h1-page text-[#000000]">DRINKS</h1>
+          <p className="ld-lead text-[#151515]">
+            Exactly three 0.0% alcohol non-alcoholic beers in {SITE_CONFIG.canSize} tallboy aluminium cans. Currently Out of Stock — choose a drink and join Notify Me.
           </p>
         </div>
 
-        {/* 3 Large Category Tiles */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+        {/* 3 Category Tiles (§6: white bg, 3px black border, image 300px, footer 18px pad) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[24px]">
           {PRODUCTS.map((product) => (
             <Link
               key={product.id}
               href={`/products/${product.slug}`}
-              className="group flex flex-col border-2 border-white/20 bg-[#0C0C0C] overflow-hidden hover:border-[#CBA14F] transition-all hover:-translate-y-1 hover:shadow-[8px_8px_0_rgba(203,161,79,0.28)]"
+              className="group flex flex-col bg-[#ffffff] border-[3px] border-[#000000] ld-card-hover overflow-hidden"
             >
-              <div className="aspect-[4/3] bg-[#050505] overflow-hidden relative border-b border-white/15">
+              <div className="relative h-[300px] w-full bg-[#000000] border-b-[3px] border-[#000000] overflow-hidden">
                 <img
                   src={product.tileImage.src}
                   alt={product.tileImage.alt}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-                  <ZeroBadge variant="dark" />
+                <div className="absolute top-3 left-3">
                   <OutOfStockBadge />
                 </div>
               </div>
-              <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+
+              <div className="p-[18px] flex items-center justify-between gap-3 bg-[#ffffff]">
                 <div>
-                  <p className="font-display text-xs tracking-[0.2em] text-[#CBA14F] mb-1">
-                    {SITE_CONFIG.canSize} TALLBOY
-                  </p>
-                  <h2 className="font-gothic text-4xl text-white group-hover:text-[#CBA14F] transition-colors">
-                    {product.name}
-                  </h2>
-                  <p className="text-sm text-white/70 mt-1">{product.style}</p>
+                  <h2 className="ld-h3 text-[#000000]">{product.name}</h2>
+                  <p className="ld-caption text-[#6b6b6b] mt-1">{product.style}</p>
                 </div>
-                <p className="pt-3 border-t border-white/10 font-display text-xs uppercase tracking-[0.2em] text-[#CBA14F]">
-                  VIEW DRINK &amp; NOTIFY ME →
-                </p>
+                <ZeroBadge className="shrink-0" />
               </div>
             </Link>
           ))}
         </div>
 
-        {/* Semantic AEO Comparison Matrix */}
+        {/* Side-by-side Spec Table (AEO) */}
         <div className="pt-6 space-y-4">
-          <div className="space-y-1">
-            <p className="font-display text-xs tracking-[0.22em] text-[#CBA14F]">
-              SIDE-BY-SIDE SPEC SHEET
-            </p>
-            <h2 className="font-gothic text-4xl sm:text-5xl text-white">
-              Compare All 3 0.0% Beers
-            </h2>
-          </div>
-          <div className="overflow-x-auto border-2 border-white/20 bg-[#0A0A0A]">
+          <p className="ld-kicker text-[#8a6d35]">SPEC SHEET</p>
+          <h2 className="ld-h2 text-[#000000]">COMPARE ALL 3 BEERS</h2>
+          <div className="overflow-x-auto border-[3px] border-[#000000] bg-[#ffffff]">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b-2 border-[#CBA14F]/40 bg-[#121212] font-display text-xs tracking-[0.18em] text-[#CBA14F]">
-                  <th className="py-3.5 px-4">DRINK</th>
-                  <th className="py-3.5 px-4">STYLE</th>
+                <tr className="border-b-[3px] border-[#000000] bg-[#000000] text-[#c9a227] text-[12.5px] font-black uppercase tracking-[0.14em]">
+                  <th className="py-3.5 px-4">Drink</th>
+                  <th className="py-3.5 px-4">Style</th>
                   <th className="py-3.5 px-4">ABV</th>
-                  <th className="py-3.5 px-4">FORMAT</th>
-                  <th className="py-3.5 px-4">CAN COLOURWAY</th>
-                  <th className="py-3.5 px-4">AVAILABILITY</th>
+                  <th className="py-3.5 px-4">Format</th>
+                  <th className="py-3.5 px-4">Colourway</th>
+                  <th className="py-3.5 px-4">Stock</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/10 text-sm">
+              <tbody className="divide-y-2 divide-[#e5e0d3] text-[15px]">
                 {PRODUCTS.map((p) => (
-                  <tr key={p.id} className="hover:bg-white/[0.03]">
-                    <td className="py-4 px-4 font-display text-base text-white">
-                      <Link href={`/products/${p.slug}`} className="hover:text-[#CBA14F] underline underline-offset-4">
+                  <tr key={p.id} className="hover:bg-[#f4f1ea]">
+                    <td className="py-4 px-4 font-black uppercase text-[#000000]">
+                      <Link href={`/products/${p.slug}`} className="underline decoration-2 underline-offset-4 hover:text-[#8a6d35]">
                         {p.name}
                       </Link>
                     </td>
-                    <td className="py-4 px-4 text-white/80 font-slab">{p.style}</td>
-                    <td className="py-4 px-4 font-mono text-[#CBA14F] font-bold">{p.abv} Alcohol</td>
-                    <td className="py-4 px-4 text-white/75">{SITE_CONFIG.canSize} Tallboy</td>
-                    <td className="py-4 px-4 text-white/75">{p.colourway.name}</td>
-                    <td className="py-4 px-4 font-display text-xs tracking-wider text-[#FF7A7A]">
-                      OUT OF STOCK
-                    </td>
+                    <td className="py-4 px-4 text-[#151515]">{p.style}</td>
+                    <td className="py-4 px-4 font-black text-[#000000]">{p.abv} Alcohol</td>
+                    <td className="py-4 px-4 text-[#151515]">{SITE_CONFIG.canSize} Tallboy</td>
+                    <td className="py-4 px-4 text-[#151515]">{p.colourway.name}</td>
+                    <td className="py-4 px-4 font-black uppercase text-[#8e1f1f]">OUT OF STOCK</td>
                   </tr>
                 ))}
               </tbody>
@@ -151,22 +125,17 @@ export default function BeveragesPage() {
         </div>
       </section>
 
-      {/* Email Signup Block (Antique Bone Paper) */}
-      <section className="relative bg-ld-bone-grain text-[#111111]">
-        <TornEdge fill="#F5F0E1" className="bg-[#050505]" />
-        <div className="max-w-2xl mx-auto py-16 sm:py-20 px-4 sm:px-6 text-center space-y-5">
-          <h2 className="font-gothic text-4xl sm:text-6xl leading-[0.92]">
-            Get First Access to All 3 Drinks
-          </h2>
-          <p className="text-sm sm:text-base text-[#111111]/80 font-slab">
-            Drop your email and we&apos;ll shout the second Batch 1 goes live in {SITE_CONFIG.country}.
-          </p>
+      {/* Notify Form Strip (max-width 520px §7) */}
+      <section className="bg-[#f4f1ea] border-t-[3px] border-[#000000] ld-section-tight">
+        <div className="ld-container text-center space-y-5">
+          <p className="ld-kicker text-[#8a6d35]">BATCH 1 ALERT</p>
+          <h2 className="ld-h2 text-[#000000]">GET FIRST ACCESS TO ALL 3 DRINKS</h2>
           <NotifyMeForm
             formType="notify"
             buttonLabel="NOTIFY ME"
             placeholder="you@email.com"
             variant="light"
-            className="max-w-md mx-auto pt-2"
+            className="max-w-[520px] mx-auto"
           />
         </div>
       </section>
