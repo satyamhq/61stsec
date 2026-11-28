@@ -80,17 +80,17 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-[24px]">
-            {PROOF_POINTS.map((point) => (
+            {PROOF_POINTS.map((point, idx) => (
               <div
                 key={point.title}
                 className="flex items-start gap-3.5 bg-[#ffffff] text-[#0a0a0a] p-4 border-[3px] border-[#000000]"
               >
-                <img
-                  src={IMAGES.WATCH_SVG.src}
-                  alt=""
+                <span
                   aria-hidden="true"
-                  className="watch-circle w-8 h-8 shrink-0 mt-0.5"
-                />
+                  className="w-9 h-9 shrink-0 mt-0.5 bg-[#000000] text-[#c9a227] font-display text-[18px] font-black flex items-center justify-center border-2 border-[#000000]"
+                >
+                  0{idx + 1}
+                </span>
                 <div>
                   <h3 className="text-[16px] font-black uppercase tracking-[0.02em] text-[#000000]">
                     {point.title}
@@ -178,7 +178,7 @@ export default function HomePage() {
           <div className="space-y-5">
             <p className="ld-kicker text-[#8a6d35]">61ST SEC TIMEWASTER</p>
             <h2 className="ld-h2 text-[#000000]">
-              WATCH THE 61ST SECOND
+              THE 61ST SECOND ON FILM
             </h2>
             <p className="ld-lead text-[#151515]">
               Brand films, fake commercials, and stopwatch madness brewed in the second that does not exist.

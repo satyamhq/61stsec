@@ -35,7 +35,7 @@ export default function ManifestoPage() {
             type: 'AboutPage',
             name: 'About 61st Sec — Non-Alcoholic Beer Manifesto',
             description:
-              'The brand story behind 61st Sec 0.0% alcohol beer, the 61 Watch emblem, and infinitely recyclable tallboy cans.',
+              'The brand story behind 61st Sec 0.0% alcohol beer and infinitely recyclable tallboy cans.',
             path: '/pages/manifesto',
           }),
           getBreadcrumbSchema([
@@ -58,7 +58,7 @@ export default function ManifestoPage() {
         <aside className="p-6 bg-[#f4f1ea] border-[3px] border-[#000000] space-y-2">
           <p className="ld-kicker text-[#8a6d35]">BRAND SUMMARY</p>
           <p className="text-[16px] text-[#0a0a0a] leading-[1.55]">
-            <strong>61st Sec</strong> is a <strong>0.0% alcohol non-alcoholic beer</strong> brand symbolized by the <strong>61 Watch</strong>, brewing three beer styles — <strong>61st Original</strong> (classic lager-style), <strong>61st Red</strong> (amber-style), and <strong>61st Frost</strong> (crisp ice wheat-style) — in {SITE_CONFIG.canSize} infinitely recyclable aluminium tallboy cans.
+            <strong>61st Sec</strong> is a <strong>0.0% alcohol non-alcoholic beer</strong> brand brewing three beer styles — <strong>61st Original</strong> (classic lager-style), <strong>61st Red</strong> (amber-style), and <strong>61st Frost</strong> (crisp ice wheat-style) — in {SITE_CONFIG.canSize} infinitely recyclable aluminium tallboy cans.
           </p>
         </aside>
 
@@ -125,10 +125,10 @@ export default function ManifestoPage() {
             />
           </div>
           <div className="space-y-4">
-            <p className="ld-kicker text-[#8a6d35]">THE 61 WATCH</p>
+            <p className="ld-kicker text-[#8a6d35]">OUR WORDMARK &amp; CAN</p>
             <h2 className="ld-h2 text-[#000000]">FROZEN PAST 60</h2>
             <p className="ld-lead text-[#151515]">
-              Our mark is the 61 Watch — a dial that refuses to reset at 60. No animal mascot, just a reminder that 0.0% alcohol lets you own every extra second.
+              Our mark is the angular 61ST SEC emblem — built to stand out on dark shelves and cold bars. No animal mascot, just a reminder that 0.0% alcohol lets you own every extra second.
             </p>
           </div>
         </div>

@@ -42,7 +42,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-[#2a2a2a]">
           <div className="lg:col-span-6 space-y-5">
             <p className="text-[12.5px] font-black uppercase leading-[1.3] tracking-[0.28em] text-[#c9a227]">
-              FOR A GOOD TIME, WATCH THE CLOCK:
+              FOLLOW THE 61ST SECOND:
             </p>
             <div className="flex flex-wrap items-center gap-4">
               {socialList.map((social) => (

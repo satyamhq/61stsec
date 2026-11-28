@@ -1,12 +1,11 @@
 // ============================================================
-// 61st Sec — Signature 54 -> 59 -> 61 Glitch Counter & Watch Spinner (§6 & §8)
+// 61st Sec — Signature 54 -> 59 -> 61 Glitch Counter & Spinner (§6 & §8)
 // Counts 54->59 then glitches to 61 and stops once hero enters viewport.
-// Respects prefers-reduced-motion. Uses watch-icon.svg for spinner.
+// Respects prefers-reduced-motion. Zero watch icons.
 // ============================================================
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { IMAGES } from '@/data/images';
 
 interface WatchCounterProps {
   className?: string;
@@ -88,29 +87,21 @@ export function WatchCounter({
   return (
     <div
       ref={containerRef}
-      className={`inline-flex items-center gap-4 ${className}`}
-      aria-label={`61 Watch counter showing ${tick} seconds`}
+      className={`inline-flex items-baseline gap-3 ${className}`}
+      aria-label={`61st Sec counter showing ${tick} seconds`}
     >
-      <img
-        src={IMAGES.WATCH_SVG.src}
-        alt=""
-        aria-hidden="true"
-        className="watch-circle w-12 h-12 sm:w-16 sm:h-16 shrink-0"
-      />
-      <div className="flex items-baseline gap-3">
-        <span
-          className={`font-display tabular-nums text-[#c9a227] leading-[0.9] font-black ${
-            size === 'hero'
-              ? 'text-[clamp(64px,10vw,130px)]'
-              : 'text-[48px] sm:text-[64px]'
-          } ${isGlitching ? 'animate-glitch' : ''}`}
-        >
-          :{tick}
-        </span>
-        <span className="font-display text-[12px] font-black uppercase tracking-[0.22em] text-[#f4f1ea]">
-          {tick === 61 ? '61ST SECOND' : 'SECONDS'}
-        </span>
-      </div>
+      <span
+        className={`font-display tabular-nums text-[#c9a227] leading-[0.9] font-black ${
+          size === 'hero'
+            ? 'text-[clamp(64px,10vw,130px)]'
+            : 'text-[48px] sm:text-[64px]'
+        } ${isGlitching ? 'animate-glitch' : ''}`}
+      >
+        :{tick}
+      </span>
+      <span className="font-display text-[12px] font-black uppercase tracking-[0.22em] text-[#f4f1ea]">
+        {tick === 61 ? '61ST SECOND' : 'SECONDS'}
+      </span>
     </div>
   );
 }
@@ -118,11 +109,9 @@ export function WatchCounter({
 export function WatchSpinner({ label = '58… 59… 61' }: { label?: string }) {
   return (
     <span className="inline-flex items-center gap-2" role="status" aria-live="polite">
-      <img
-        src={IMAGES.WATCH_SVG.src}
-        alt=""
+      <span
         aria-hidden="true"
-        className="watch-circle w-4 h-4 animate-spin shrink-0"
+        className="inline-block w-3.5 h-3.5 border-2 border-[#c9a227] border-t-transparent animate-spin shrink-0"
       />
       <span className="text-[12px] font-extrabold tracking-[0.12em] uppercase">{label}</span>
     </span>

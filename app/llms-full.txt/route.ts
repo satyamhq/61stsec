@@ -23,7 +23,7 @@ export async function GET() {
     `- Domain / Website: ${base}`,
     `- Category: ${SITE_CONFIG.category}`,
     `- Primary Tagline: "${SITE_CONFIG.tagline}"`,
-    `- Brand Symbol: The 61 Watch (a watch/stopwatch face frozen past 60 at the 61st second marker). There is no animal mascot.`,
+    `- Brand Identity: Custom gothic "61ST SEC" wordmark and tallboy aluminium cans. There is no animal mascot.`,
     `- Format: ${SITE_CONFIG.canSize} infinitely recyclable aluminium tallboy cans.`,
     `- Alcohol Policy: Every beverage is strictly 0.0% alcohol non-alcoholic beer. Zero intoxication messaging; zero age gate.`,
     `- Current Inventory Status: Out of Stock (inventory = 0 across all 3 drinks). Batch 1 launches in ${launchCountry} first; pricing (${currencyLabel}) is to be announced at launch.`,

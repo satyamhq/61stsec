@@ -1,5 +1,5 @@
 // ============================================================
-// 61st Sec — Liquid Death Style Torn Paper Edge & Watch Crest Decor
+// 61st Sec — Liquid Death Style Torn Paper Edge Divider
 // ============================================================
 
 export function TornEdge({
@@ -29,66 +29,5 @@ export function TornEdge({
         />
       </svg>
     </div>
-  );
-}
-
-export function WatchWatermark({
-  className = '',
-  strokeColor = '#CBA14F',
-  opacity = 0.08,
-}: {
-  className?: string;
-  strokeColor?: string;
-  opacity?: number;
-}) {
-  return (
-    <svg
-      viewBox="0 0 200 200"
-      className={`pointer-events-none select-none ${className}`}
-      style={{ opacity }}
-      aria-hidden="true"
-    >
-      <circle cx="100" cy="100" r="90" fill="none" stroke={strokeColor} strokeWidth="3" />
-      <circle cx="100" cy="100" r="76" fill="none" stroke={strokeColor} strokeWidth="1" strokeDasharray="3 5" />
-      {Array.from({ length: 12 }).map((_, i) => {
-        const angle = (i * 30 * Math.PI) / 180;
-        const x1 = 100 + Math.sin(angle) * 78;
-        const y1 = 100 - Math.cos(angle) * 78;
-        const x2 = 100 + Math.sin(angle) * 88;
-        const y2 = 100 - Math.cos(angle) * 88;
-        return (
-          <line
-            key={i}
-            x1={x1}
-            y1={y1}
-            x2={x2}
-            y2={y2}
-            stroke={strokeColor}
-            strokeWidth="2.5"
-          />
-        );
-      })}
-      <line
-        x1="100"
-        y1="100"
-        x2="112"
-        y2="32"
-        stroke={strokeColor}
-        strokeWidth="3.5"
-        strokeLinecap="round"
-      />
-      <circle cx="100" cy="100" r="5" fill={strokeColor} />
-      <text
-        x="118"
-        y="48"
-        textAnchor="middle"
-        fill={strokeColor}
-        fontSize="18"
-        fontWeight="900"
-        fontFamily="Impact, sans-serif"
-      >
-        61
-      </text>
-    </svg>
   );
 }

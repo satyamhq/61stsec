@@ -16,7 +16,7 @@ import { NotifyMeForm } from '@/components/forms/NotifyMeForm';
 
 export const metadata: Metadata = buildPageMetadata({
   title: '61st Sec: Merch Coming Soon — Non-Alcoholic Beer, 0.0% Alcohol',
-  description: '61st Sec merch is not dropped yet. Join the waitlist to be notified when official 61 Watch apparel and glassware launch.',
+  description: '61st Sec merch is not dropped yet. Join the waitlist to be notified when official 61st Sec apparel and glassware launch.',
   path: '/collections/merch-store',
   image: IMAGES.IMG_32.src,
   imageAlt: IMAGES.IMG_32.alt,

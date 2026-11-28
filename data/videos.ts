@@ -15,10 +15,10 @@ export interface VideoEntry {
 export const VIDEOS: VideoEntry[] = [
   {
     id: 'vid-1',
-    title: 'THE STOPWATCH THAT REFUSED 60',
+    title: 'THE EXTRA SECOND NOBODY ASKED FOR',
     duration: '01:01',
     thumbnail: '/images/img-39-video-thumb-1.webp',
-    alt: '61st Sec non-alcoholic beer video thumbnail showing a stopwatch bent past 60 at 61',
+    alt: '61st Original matte black tallboy can lit against dark smoke for film reel 01',
     href: '#',
   },
   {
@@ -26,15 +26,15 @@ export const VIDEOS: VideoEntry[] = [
     title: 'THE 61ST SECOND SPRINT',
     duration: '00:61',
     thumbnail: '/images/img-40-video-thumb-2.webp',
-    alt: '61st Sec non-alcoholic beer cans racing on a running track',
+    alt: '61st Sec Red, Original, and Frost tallboy cans tilted in high-speed motion blur lighting',
     href: '#',
   },
   {
     id: 'vid-3',
-    title: 'EVERY CLOCK IN THE BAR IS WRONG',
+    title: 'LAST CALL NEVER STOPPED ZERO',
     duration: '02:01',
     thumbnail: '/images/img-41-video-thumb-3.webp',
-    alt: 'Bar counter with wall clocks including one showing the 61st second for 61st Sec non-alcoholic beer',
+    alt: 'Chilled 61st Red tallboy can in deep crimson late-night bar spotlight',
     href: '#',
   },
   {
@@ -42,7 +42,7 @@ export const VIDEOS: VideoEntry[] = [
     title: 'ONE CAN IN A FRIDGE OF WATER',
     duration: '01:15',
     thumbnail: '/images/img-42-video-thumb-4.webp',
-    alt: 'Single 61st Sec non-alcoholic beer can chilling in a fridge full of clear bottles',
+    alt: '61st Frost ice-teal tallboy can surrounded by frost shards and condensation',
     href: '#',
   },
   {
@@ -50,15 +50,15 @@ export const VIDEOS: VideoEntry[] = [
     title: 'ZERO PERCENT. MAX REPS.',
     duration: '00:45',
     thumbnail: '/images/img-43-video-thumb-5.webp',
-    alt: 'Gym stopwatch and giant 61st Sec non-alcoholic beer can being bench-pressed',
+    alt: 'Angled 61st Original tallboy can crashing through gold light spray for film reel 05',
     href: '#',
   },
   {
     id: 'vid-6',
-    title: 'CAMPFIRE UNDER THE 61ST MOON',
+    title: 'CAMPFIRE AT 00:61 AM',
     duration: '01:30',
     thumbnail: '/images/img-44-video-thumb-6.webp',
-    alt: 'Three 61st Sec non-alcoholic beer cans around a campfire under a watch-face moon',
+    alt: 'Three 61st Sec tallboy cans lit by warm amber campfire glow',
     href: '#',
   },
 ];

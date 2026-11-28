@@ -1,7 +1,7 @@
 // ============================================================
 // 61st Sec — Empty Cart Drawer (§1C & §5 Exact Spec)
 // Width 420px (92vw mobile), 300ms ease, dark overlay behind.
-// Always empty at launch; uses static watch-icon.svg + Notify Me.
+// Always empty at launch; uses clean tallboy can + Notify Me.
 // Closes on overlay click, x button, or Esc.
 // ============================================================
 'use client';
@@ -64,12 +64,14 @@ export function CartDrawer() {
             </button>
           </div>
 
-          <div className="px-6 py-12 text-center space-y-5">
-            <img
-              src={IMAGES.WATCH_SVG.src}
-              alt={IMAGES.WATCH_SVG.alt}
-              className="watch-circle w-20 h-20 mx-auto object-contain"
-            />
+          <div className="px-6 py-10 text-center space-y-5">
+            <div className="w-32 h-44 mx-auto bg-[#000000] border-[3px] border-[#000000] overflow-hidden">
+              <img
+                src={IMAGES.IMG_05.src}
+                alt={IMAGES.IMG_05.alt}
+                className="w-full h-full object-cover"
+              />
+            </div>
             <p className="font-display text-[26px] font-black uppercase leading-[1.05] text-[#000000]">
               NOTHING HERE YET.
             </p>

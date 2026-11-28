@@ -54,7 +54,7 @@ export default function TermsPage() {
             </p>
             <h2 className="ld-h3 text-[#000000] pt-2">3. INTELLECTUAL PROPERTY</h2>
             <p>
-              All 61st Sec trademarks, the 61 Watch symbol, copy, and imagery belong to {SITE_CONFIG.legalName}.
+              All 61st Sec trademarks, the 61st Sec wordmark, copy, and imagery belong to {SITE_CONFIG.legalName}.
             </p>
             <h2 className="ld-h3 text-[#000000] pt-2">4. CONTACT</h2>
             <p>

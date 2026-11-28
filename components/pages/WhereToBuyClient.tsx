@@ -114,17 +114,20 @@ export function WhereToBuyClient() {
           )}
         </div>
 
-        <div className="lg:col-span-7 min-h-[380px] bg-[#000000] text-[#ffffff] border-[3px] border-[#000000] flex flex-col items-center justify-center p-8 text-center space-y-4">
-          <img
-            src={IMAGES.WATCH_SVG.src}
-            alt=""
-            aria-hidden="true"
-            className="watch-circle w-28 h-28 opacity-75"
-          />
-          <p className="ld-h3 text-[#c9a227]">STORE MAP · {SITE_CONFIG.country}</p>
-          <p className="text-[15px] text-[#f4f1ea]/75 max-w-sm">
-            Interactive stockist pins go live when our first retail partners receive Batch 1 of 61st Original, 61st Red, and 61st Frost.
-          </p>
+        <div className="lg:col-span-7 min-h-[380px] bg-[#000000] text-[#ffffff] border-[3px] border-[#000000] flex flex-col justify-between overflow-hidden">
+          <div className="relative h-[260px] w-full bg-[#000000] border-b-[3px] border-[#c9a227] overflow-hidden">
+            <img
+              src={IMAGES.IMG_20.src}
+              alt={IMAGES.IMG_20.alt}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="p-6 text-center space-y-2">
+            <p className="ld-h3 text-[#c9a227]">STORE MAP · {SITE_CONFIG.country}</p>
+            <p className="text-[15px] text-[#f4f1ea]/80 max-w-md mx-auto">
+              Interactive stockist pins go live when our first retail partners receive Batch 1 of 61st Original, 61st Red, and 61st Frost.
+            </p>
+          </div>
         </div>
       </div>
     </div>

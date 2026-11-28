@@ -23,22 +23,30 @@ export function ProductCard({
   showDescription?: boolean;
 }) {
   const frontImage = product.gallery[0];
+  const hoverImage = product.gallery[1] || product.gallery[0];
 
   return (
     <article
       id={id}
-      className="flex flex-col bg-[#ffffff] text-[#0a0a0a] border-[3px] border-[#000000] ld-card-hover"
+      className="group flex flex-col bg-[#ffffff] text-[#0a0a0a] border-[3px] border-[#000000] ld-card-hover"
     >
-      {/* Can Image Stage: 340px desktop / 280px mobile */}
+      {/* Can Image Stage: 340px desktop / 280px mobile, object-contain + 3/4 hover swap */}
       <Link
         href={`/products/${product.slug}`}
-        className="relative block h-[280px] md:h-[340px] w-full bg-[#000000] border-b-[3px] border-[#000000] overflow-hidden"
+        className="relative block h-[280px] md:h-[340px] w-full bg-[#090909] border-b-[3px] border-[#000000] overflow-hidden"
       >
         <img
           src={frontImage.src}
           alt={frontImage.alt}
           loading="lazy"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain py-2 transition-opacity duration-200 group-hover:opacity-0"
+        />
+        <img
+          src={hoverImage.src}
+          alt={hoverImage.alt}
+          loading="lazy"
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-contain py-2 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-2">
           <ZeroBadge />
