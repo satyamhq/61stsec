@@ -1,6 +1,6 @@
 // ============================================================
 // 61st Sec — Web App Manifest (/manifest.webmanifest)
-// Complete favicon icon set generated from watch-icon.svg (§1C)
+// Icons derived from typographic 61 monogram (§3C & §14.6)
 // ============================================================
 
 import type { MetadataRoute } from 'next';
@@ -25,11 +25,6 @@ export default function manifest(): MetadataRoute.Manifest {
         src: '/icon-512x512.png',
         sizes: '512x512',
         type: 'image/png',
-      },
-      {
-        src: '/assets/logo/watch-icon.svg',
-        sizes: 'any',
-        type: 'image/svg+xml',
       },
     ],
   };

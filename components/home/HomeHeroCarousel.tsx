@@ -9,7 +9,7 @@
 
 import { useEffect, useState } from 'react';
 import { IMAGES } from '@/data/images';
-import { WatchCounter } from '@/components/brand/WatchCounter';
+import { SecondCounter } from '@/components/brand/SecondCounter';
 import { ZeroBadge, OutOfStockBadge } from '@/components/brand/ZeroBadge';
 
 const SLIDES = [
@@ -20,7 +20,7 @@ const SLIDES = [
     alt: IMAGES.IMG_22.alt,
     kicker: '61ST ORIGINAL · CLASSIC LAGER-STYLE',
     headline: 'MEET THE ORIGINAL 61 SECONDS.',
-    lead: '0.0% alcohol non-alcoholic beer brewed for the extra second a clock says you cannot have.',
+    lead: '0.0% alcohol non-alcoholic beer brewed for the extra second nobody puts on the schedule.',
     ctaHref: '#drink-original',
     showCounter: true,
   },
@@ -106,7 +106,7 @@ export function HomeHeroCarousel() {
 
             {slide.showCounter && (
               <div>
-                <WatchCounter size="hero" />
+                <SecondCounter size="hero" />
               </div>
             )}
 

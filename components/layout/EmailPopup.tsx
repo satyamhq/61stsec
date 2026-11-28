@@ -1,7 +1,7 @@
 // ============================================================
-// 61st Sec — Email Popup Modal (§6 Exact Spec)
+// 61st Sec — Email Popup Modal (§7C & §11 Exact Spec)
 // Max width 520px, black bg, 3px gold border, padding 38px,
-// watch-stacked logo on top, gold CTA, exact decline text.
+// stacked wordmark logo on top (no icon), gold CTA, exact decline text.
 // ============================================================
 'use client';
 
@@ -53,16 +53,16 @@ export function EmailPopup() {
         </div>
 
         <h2 className="ld-h2 text-[#ffffff]">
-          STEAL BATCH 1 FIRST.
+          BAD NEWS: THERE IS NO 61ST SECOND.
         </h2>
 
         <p className="text-[16px] text-[#f4f1ea]/85 leading-[1.55]">
-          All 3 drinks are Out of Stock. Drop your email and be first to know when the 61st second lands.
+          GOOD NEWS: THERE WILL BE BEER FOR IT. Drop your email for first-batch access — all 3 flavours are Out of Stock until Batch 1.
         </p>
 
         <NotifyMeForm
           formType="notify"
-          buttonLabel="NOTIFY ME"
+          buttonLabel="I WANT IN"
           placeholder="you@email.com"
           onSuccessCallback={() => setTimeout(closePopup, 1400)}
         />

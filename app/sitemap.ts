@@ -111,6 +111,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
     },
     {
+      route: '/pages/accessibility',
+      priority: 0.3,
+      changeFrequency: 'monthly',
+    },
+    {
+      route: '/pages/shipping-returns',
+      priority: 0.4,
+      changeFrequency: 'monthly',
+    },
+    {
+      route: '/pages/refund-policy',
+      priority: 0.4,
+      changeFrequency: 'monthly',
+    },
+    {
       route: '/account/login',
       priority: 0.5,
       changeFrequency: 'monthly',

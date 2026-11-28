@@ -6,7 +6,7 @@
 'use client';
 
 import { useState } from 'react';
-import { WatchCounter } from '@/components/brand/WatchCounter';
+import { SecondCounter } from '@/components/brand/SecondCounter';
 
 export function VideoPosterBlock({
   src,
@@ -45,7 +45,7 @@ export function VideoPosterBlock({
           </>
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#000000] space-y-5">
-            <WatchCounter size="md" loop />
+            <SecondCounter size="md" loop />
             <p className="ld-h3 text-[#ffffff]">
               FILM DROPPING WITH BATCH 1.
             </p>

@@ -50,7 +50,7 @@ export const PRODUCTS: Product[] = [
     },
     abv: '0.0%',
     stock: 0,
-    price: null,
+    price: 199,
     pricePlaceholder: '[[PRICE]]',
     heroHeadline: 'MEET THE ORIGINAL 61 SECONDS.',
     description:
@@ -114,7 +114,7 @@ export const PRODUCTS: Product[] = [
     },
     abv: '0.0%',
     stock: 0,
-    price: null,
+    price: 199,
     pricePlaceholder: '[[PRICE]]',
     heroHeadline: 'RED, LIKE THE LAST SECOND SHOULD BE.',
     description:
@@ -178,7 +178,7 @@ export const PRODUCTS: Product[] = [
     },
     abv: '0.0%',
     stock: 0,
-    price: null,
+    price: 199,
     pricePlaceholder: '[[PRICE]]',
     heroHeadline: 'FROST SO COLD IT STOPPED TIME.',
     description:

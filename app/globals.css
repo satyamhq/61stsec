@@ -83,7 +83,7 @@ body {
   }
 }
 
-/* Sharp square edges everywhere except round icons/swatches/play buttons (§2) */
+/* Sharp square edges everywhere except round swatches/spinners/play buttons (§5 & §7C) */
 button,
 input,
 select,
@@ -92,7 +92,7 @@ a {
   border-radius: 0;
 }
 
-.watch-circle,
+.spinner-ring,
 .swatch-circle,
 .video-play-btn {
   border-radius: 9999px !important;
@@ -297,7 +297,18 @@ a {
   animation: glitch-jitter 0.2s steps(2) infinite;
 }
 
-/* §8 Respect Reduced Motion */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 22s linear infinite;
+}
+
+/* §7D & §8 Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -1,6 +1,6 @@
 // ============================================================
-// 61st Sec — Central Site Configuration
-// Single source of truth for brand facts, socials, and placeholders.
+// 61st Sec — Central Site Configuration (§1A, §1.11, §12, §14)
+// Single source of truth for brand facts, socials, pricing & placeholders.
 // ============================================================
 
 export interface SocialLink {
@@ -9,6 +9,12 @@ export interface SocialLink {
   handle: string;
   href: string;
 }
+
+const rawEnvSiteUrl = (process.env.NEXT_PUBLIC_APP_URL || '').trim();
+const resolvedSiteUrl =
+  rawEnvSiteUrl && !/localhost|127\.0\.0\.1/i.test(rawEnvSiteUrl)
+    ? rawEnvSiteUrl.replace(/\/$/, '')
+    : 'https://61stsec.com';
 
 export const SITE_CONFIG = {
   brandName: '61st Sec',
@@ -19,16 +25,15 @@ export const SITE_CONFIG = {
     'One second past possible.',
     'Beer for the minute that isn’t.',
   ],
-  siteUrl: process.env.NEXT_PUBLIC_APP_URL || 'https://61stsec.com',
+  siteUrl: resolvedSiteUrl,
 
-  // Working can size — owner to confirm
+  // Verified live configuration (28 Nov 2026)
   canSize: '500 ml',
-
-  // Launch country & currency placeholders (no country selector UI)
   country: '[[COUNTRY]]',
-  currency: '[[CURRENCY]]',
+  currency: 'INR',
+  currencySymbol: '₹',
 
-  // Contact & legal placeholders
+  // Contact & legal placeholders (listed in Open Items)
   contactEmail: '[[CONTACT EMAIL]]',
   legalName: '[[LEGAL NAME]]',
   legalAddress: '[[ADDRESS]]',
@@ -36,9 +41,9 @@ export const SITE_CONFIG = {
 
   // Feature flags
   giftCards: false,
-  showTestimonials: false, // Hidden until owner supplies real quotes
+  showTestimonials: false, // Hidden until owner supplies real quotes (§1.7)
 
-  // Social links — ONLY Instagram & LinkedIn, real URLs in ONE place (§9)
+  // Social links — ONLY Instagram & LinkedIn, real URLs in ONE place (§1.6 & §12)
   socials: {
     instagram: {
       id: 'instagram',
@@ -54,14 +59,14 @@ export const SITE_CONFIG = {
     },
   } as Record<'instagram' | 'linkedin', SocialLink>,
 
-  // Announcement bar rotating messages (§5)
+  // Announcement bar rotating messages (§7B)
   announcements: [
     '0.0% ALCOHOL. 100% BEER.',
     "THE 61ST SECOND DOESN'T EXIST. WE BREWED IT ANYWAY.",
     'ALL 3 FLAVOURS. CURRENTLY: 0 IN STOCK. JOIN THE LIST.',
   ],
 
-  // Header navigation (6 items, Drinks & Merch open hover dropdowns §5)
+  // Header navigation (6 items, Drinks & Merch open hover dropdowns §7B & §14.3)
   navLinks: [
     { label: 'Drinks', href: '/collections/beverages' },
     { label: 'Merch', href: '/collections/merch-store' },
@@ -71,12 +76,16 @@ export const SITE_CONFIG = {
     { label: 'Timewaster', href: '/pages/timewaster' },
   ],
 
-  // Footer columns (§9)
-  footerInformation: [
+  // Footer columns: SHOP / COMPANY / LEGAL (§14.5)
+  footerShop: [
+    { label: 'Drinks', href: '/collections/beverages' },
+    { label: '61st Original', href: '/products/61st-original' },
+    { label: '61st Red', href: '/products/61st-red' },
+    { label: '61st Frost', href: '/products/61st-frost' },
+    { label: 'Merch', href: '/collections/merch-store' },
     { label: 'Where to Buy', href: '/pages/where-to-buy' },
     { label: 'Join the Club', href: '/pages/61st-club' },
-    { label: 'Contact Us', href: '/pages/contact' },
-    { label: 'FAQ', href: '/pages/faq' },
+    { label: 'Account', href: '/account/login' },
   ],
 
   footerCompany: [
@@ -85,8 +94,16 @@ export const SITE_CONFIG = {
     { label: 'Timewaster', href: '/pages/timewaster' },
     { label: 'Careers', href: '/pages/careers' },
     { label: 'Sell 61st Sec', href: '/pages/sell-61st-sec' },
-    { label: 'Drinks', href: '/collections/beverages' },
-    { label: 'Merch', href: '/collections/merch-store' },
-    { label: 'Account', href: '/account/login' },
+    { label: 'FAQ', href: '/pages/faq' },
+    { label: 'Contact Us', href: '/pages/contact' },
+  ],
+
+  footerLegal: [
+    { label: 'Accessibility', href: '/pages/accessibility' },
+    { label: 'Shipping & Returns', href: '/pages/shipping-returns' },
+    { label: 'Refund Policy', href: '/pages/refund-policy' },
+    { label: 'Privacy Policy', href: '/pages/privacy-policy' },
+    { label: 'Terms & Conditions', href: '/pages/terms-and-conditions' },
+    { label: 'Legal', href: '/pages/legal' },
   ],
 } as const;

@@ -4,6 +4,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { SITE_CONFIG } from '@/lib/site-config';
 
 export function PdpPurchaseOptionsStub() {
@@ -68,14 +69,18 @@ export function PdpAccordions({
     },
     {
       id: 'shipping',
-      title: 'SHIPPING & BATCH 1 ACCESS',
+      title: 'SHIPPING & RETURNS',
       content: (
         <div className="space-y-2 text-[15px] text-[#151515]">
           <p>
-            Launching in <strong>{SITE_CONFIG.country}</strong> first ({SITE_CONFIG.currency}).
+            Launching in <strong>{SITE_CONFIG.country}</strong> first (all prices in <strong>{SITE_CONFIG.currency}</strong>).
           </p>
           <p>
-            All 3 drinks are Out of Stock. Join the Notify Me list above to hear the exact second Batch 1 ships.
+            All 3 drinks are currently Out of Stock. Join Notify Me above to hear when Batch 1 ships, or view our{' '}
+            <Link href="/pages/shipping-returns" className="underline font-bold hover:text-[#c9a227]">
+              Shipping &amp; Returns policy
+            </Link>
+            .
           </p>
         </div>
       ),

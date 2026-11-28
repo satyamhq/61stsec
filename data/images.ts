@@ -1,6 +1,6 @@
 // ============================================================
 // 61st Sec — Image Manifest (IMG-01 through IMG-50)
-// Photorealistic 500 ml tallboy renders & campaign photography.
+// Wordmark-only brand SVGs & photorealistic 500 ml tallboy assets.
 // ============================================================
 
 export interface ImageAsset {
@@ -34,12 +34,7 @@ export const IMAGES = {
   LOGO_STACKED: {
     id: 'LOGO-STACKED',
     src: '/assets/logo/logo-stacked.svg',
-    alt: '61st Sec stacked 61 crest and gothic wordmark logo',
-  },
-  WATCH_SVG: {
-    id: 'CREST-SVG',
-    src: '/assets/logo/watch-icon.svg',
-    alt: '61st Sec 61 crest emblem',
+    alt: '61st Sec stacked two-line gothic wordmark logo',
   },
   WORDMARK_SVG: {
     id: 'WORDMARK-SVG',
@@ -48,13 +43,13 @@ export const IMAGES = {
   },
   IMG_02: {
     id: 'IMG-02',
-    src: '/images/img-02-watch-hero.webp',
-    alt: 'All three 61st Sec 0.0% non-alcoholic beer cans on a dark studio stage',
+    src: '/images/img-02-wordmark-black.webp',
+    alt: '61st Sec gothic gold wordmark centered on black background for non-alcoholic beer',
   },
   IMG_03: {
     id: 'IMG-03',
-    src: '/assets/logo/watch-icon.svg',
-    alt: '61st Sec 61 crest emblem',
+    src: '/images/img-03-monogram-61.webp',
+    alt: '61st Sec typographic gold 61 monogram in a black octagonal seal',
   },
   IMG_04: {
     id: 'IMG-04',
@@ -84,7 +79,7 @@ export const IMAGES = {
   IMG_21: {
     id: 'IMG-21',
     src: '/images/img-21-all-cans-lifestyle.webp',
-    alt: '61st Sec Original, Red, and Frost chilled tallboy cans under warm night lights',
+    alt: '61st Sec Original, Red, and Frost chilled non-alcoholic beer cans under warm night lights',
   },
   IMG_22: {
     id: 'IMG-22',
@@ -95,7 +90,7 @@ export const IMAGES = {
   IMG_23: {
     id: 'IMG-23',
     src: '/images/img-23-hero-red.webp',
-    alt: '61st Red 0.0% non-alcoholic beer crimson tallboy can framed by shattered crystal ice',
+    alt: '61st Red 0.0% non-alcoholic beer crimson tallboy can framed by cracked ice',
   },
   IMG_24: {
     id: 'IMG-24',
@@ -105,7 +100,7 @@ export const IMAGES = {
   IMG_25: {
     id: 'IMG-25',
     src: '/images/img-25-statement-lifestyle.webp',
-    alt: 'Chilled 61st Original and 61st Red tallboy cans lit on dark basalt',
+    alt: 'Chilled 61st Original and 61st Red non-alcoholic beer cans lit on dark basalt',
   },
   IMG_26: {
     id: 'IMG-26',
@@ -115,7 +110,7 @@ export const IMAGES = {
   IMG_27: {
     id: 'IMG-27',
     src: '/images/img-27-join-club-signup.webp',
-    alt: 'Ice-cold trio of 61st Sec tallboy cans amidst bokeh stage glow',
+    alt: 'Ice-cold trio of 61st Sec non-alcoholic beer cans amidst bokeh stage glow',
   },
   IMG_28: {
     id: 'IMG-28',
@@ -135,52 +130,52 @@ export const IMAGES = {
   IMG_31: {
     id: 'IMG-31',
     src: '/images/img-31-sustainability-banner.webp',
-    alt: 'Recyclable aluminium 61st Sec tallboy cans in dark industrial lighting',
+    alt: 'Recyclable aluminium 61st Sec non-alcoholic beer tallboy cans in dark industrial lighting',
   },
   IMG_32: {
     id: 'IMG-32',
     src: '/images/img-32-merch-hero.webp',
-    alt: 'Heavyweight matte-black 61st Sec apparel tee alongside a chilled 61st Original tallboy can',
+    alt: 'Heavyweight matte-black 61st Sec apparel tee alongside a chilled 61st Original non-alcoholic beer can',
   },
   IMG_33: {
     id: 'IMG-33',
     src: '/images/img-33-about-hero.webp',
-    alt: '61st Sec Red, Original, and Frost tallboy lineup under gold manifesto spotlight',
+    alt: '61st Sec Red, Original, and Frost non-alcoholic beer tallboy lineup under gold manifesto spotlight',
   },
   IMG_34: {
     id: 'IMG-34',
     src: '/images/img-34-about-story.webp',
-    alt: 'Close-up profile of a 61st Original 500 ml aluminium tallboy can',
+    alt: 'Close-up profile of a 61st Original 500 ml aluminium non-alcoholic beer can',
   },
   IMG_35: {
     id: 'IMG-35',
     src: '/images/img-35-kill-plastic-hero.webp',
-    alt: 'Aluminium 61st Sec tallboy cans representing the Kill Plastic sustainability mission',
+    alt: 'Aluminium 61st Sec non-alcoholic beer tallboy cans representing the Kill Plastic mission',
   },
   IMG_36: {
     id: 'IMG-36',
     src: '/images/img-36-recycling-conveyor.webp',
-    alt: '61st Original and 61st Frost aluminium cans in brushed steel studio light',
+    alt: '61st Original and 61st Frost aluminium non-alcoholic beer cans in brushed steel light',
   },
   IMG_37: {
     id: 'IMG-37',
     src: '/images/img-37-club-bg.webp',
-    alt: 'Dark VIP lounge spotlight with chilled 61st Sec cans for The 61st Club',
+    alt: 'Dark VIP lounge spotlight with neon 61ST SEC sign and chilled non-alcoholic beer cans for The 61st Club',
   },
   IMG_38: {
     id: 'IMG-38',
     src: '/images/img-38-timewaster-hero.webp',
-    alt: '61st Original and 61st Red tallboy cans lit for the Timewaster film archive',
+    alt: '61st Original and 61st Red non-alcoholic beer cans lit for the Timewaster archive',
   },
   IMG_45: {
     id: 'IMG-45',
     src: '/images/img-45-careers-hero.webp',
-    alt: 'All three 61st Sec 0.0% cans arranged for the Careers studio banner',
+    alt: 'All three 61st Sec 0.0% non-alcoholic beer cans arranged for the Careers studio banner',
   },
   IMG_46: {
     id: 'IMG-46',
     src: '/images/img-46-wholesale-banner.webp',
-    alt: '61st Sec Original, Red, and Frost tallboy cans lined across a dark bar surface',
+    alt: '61st Sec Original, Red, and Frost non-alcoholic beer cans lined across a dark bar surface',
   },
   IMG_47: {
     id: 'IMG-47',
@@ -190,7 +185,7 @@ export const IMAGES = {
   IMG_48: {
     id: 'IMG-48',
     src: '/images/img-48-404-spilled-can.webp',
-    alt: 'Knocked-over 61st Original tallboy can on dark obsidian concrete for 404 page',
+    alt: 'Tipped 61st Original 0.0% non-alcoholic beer can on obsidian concrete for 404 page',
   },
   IMG_49: {
     id: 'IMG-49',
@@ -200,6 +195,6 @@ export const IMAGES = {
   IMG_50: {
     id: 'IMG-50',
     src: '/images/img-50-launch-sold-out.webp',
-    alt: 'All three 61st Sec non-alcoholic beer cans displayed for Batch 1 Out of Stock alert',
+    alt: 'All three 61st Sec non-alcoholic beer cans behind a velvet barrier for Batch 1 Out of Stock alert',
   },
 } as const;

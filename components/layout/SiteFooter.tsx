@@ -1,8 +1,9 @@
 // ============================================================
-// 61st Sec — Global Footer (§1B, §1C, §3 & §9 Exact Spec)
-// Footer logo 56px (logo-gold-on-black.svg).
-// ONLY 2 social links: Instagram (@61stsec) & LinkedIn (61st Sec).
-// Zero TikTok/YouTube/X anywhere on site.
+// 61st Sec — Global Footer (§1B, §12, §14.2, §14.5 Exact Spec)
+// Footer logo 56px (wordmark-only logo-gold-on-black.svg).
+// Social block: Instagram (@61stsec) & LinkedIn (61st Sec) only.
+// Columns: SHOP / COMPANY / LEGAL (incl. Cookie Preferences)
+// Legal bar: © 2026 61st Sec + All prices in INR. + Back to top
 // ============================================================
 'use client';
 
@@ -38,7 +39,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-[#000000] text-[#ffffff] border-t-[3px] border-[#c9a227]">
       <div className="ld-container pt-[64px] pb-[30px]">
-        {/* §9.1–9.3 Pre-Footer Social Block + Email Signup */}
+        {/* Pre-Footer Social Strip + Email Signup (§12 & §14.2) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-[#2a2a2a]">
           <div className="lg:col-span-6 space-y-5">
             <p className="text-[12.5px] font-black uppercase leading-[1.3] tracking-[0.28em] text-[#c9a227]">
@@ -74,28 +75,28 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* §9.4 Footer Columns */}
-        <div className="py-12 grid grid-cols-1 md:grid-cols-12 gap-10 border-b border-[#2a2a2a]">
-          <div className="md:col-span-5 space-y-4">
+        {/* Footer Columns: Brand + SHOP / COMPANY / LEGAL (§14.5) */}
+        <div className="py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 border-b border-[#2a2a2a]">
+          <div className="sm:col-span-2 lg:col-span-4 space-y-4">
             <img
               src={IMAGES.LOGO_GOLD_BLACK.src}
               alt={IMAGES.LOGO_GOLD_BLACK.alt}
               className="h-[56px] w-auto min-w-[110px] object-contain"
             />
             <p className="text-[15.5px] text-[#f4f1ea]/80 leading-[1.55] max-w-sm">
-              0.0% alcohol non-alcoholic beer brewed for the extra second you steal for yourself. Zero alcohol, 500 ml aluminium tallboy cans.
+              0.0% alcohol non-alcoholic beer brewed for the extra second you steal for yourself. Zero alcohol, {SITE_CONFIG.canSize} aluminium tallboy cans.
             </p>
             <div>
               <ZeroBadge />
             </div>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="lg:col-span-3">
             <h3 className="text-[15px] font-black leading-[1.3] tracking-[0.12em] uppercase text-[#c9a227] mb-4">
-              INFORMATION
+              SHOP
             </h3>
             <ul className="space-y-2">
-              {SITE_CONFIG.footerInformation.map((link) => (
+              {SITE_CONFIG.footerShop.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -108,11 +109,11 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="md:col-span-4">
+          <div className="lg:col-span-3">
             <h3 className="text-[15px] font-black leading-[1.3] tracking-[0.12em] uppercase text-[#c9a227] mb-4">
               COMPANY
             </h3>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-2">
+            <ul className="space-y-2">
               {SITE_CONFIG.footerCompany.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -125,13 +126,41 @@ export function SiteFooter() {
               ))}
             </ul>
           </div>
+
+          <div className="lg:col-span-2">
+            <h3 className="text-[15px] font-black leading-[1.3] tracking-[0.12em] uppercase text-[#c9a227] mb-4">
+              LEGAL
+            </h3>
+            <ul className="space-y-2">
+              {SITE_CONFIG.footerLegal.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-[15.5px] font-normal leading-[1.5] text-[#f4f1ea] hover:text-[#c9a227] transition-colors duration-150"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookieSettings}
+                  className="text-[15.5px] font-normal leading-[1.5] text-[#f4f1ea] hover:text-[#c9a227] transition-colors duration-150 text-left cursor-pointer"
+                >
+                  Cookie Preferences
+                </button>
+              </li>
+            </ul>
+          </div>
         </div>
 
-        {/* §9.5 Bottom Legal Line */}
+        {/* Bottom Legal Line (§14.5) */}
         <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[13.5px] font-semibold leading-[1.45] tracking-[0.02em] text-[#f4f1ea]/80">
-          <p>
-            © 2026 61st Sec. 61st Sec is a non-alcoholic beer. 0.0% alcohol.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <p>© 2026 61st Sec. 61st Sec is a non-alcoholic beer. 0.0% alcohol.</p>
+            <span className="text-[#c9a227]">All prices in {SITE_CONFIG.currency}.</span>
+          </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link href="/pages/privacy-policy" className="hover:text-[#c9a227] transition-colors duration-150">
@@ -143,13 +172,12 @@ export function SiteFooter() {
             <Link href="/pages/legal" className="hover:text-[#c9a227] transition-colors duration-150">
               Legal
             </Link>
-            <button
-              type="button"
-              onClick={openCookieSettings}
-              className="hover:text-[#c9a227] transition-colors duration-150 underline underline-offset-4 cursor-pointer"
+            <a
+              href="#top"
+              className="text-[#c9a227] hover:text-[#ffffff] transition-colors duration-150 underline underline-offset-4 uppercase tracking-[0.06em]"
             >
-              Cookie Settings
-            </button>
+              Back to top ↑
+            </a>
           </div>
         </div>
       </div>

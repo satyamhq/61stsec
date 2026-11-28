@@ -79,7 +79,7 @@ export default function ManifestoPage() {
               <p className="ld-kicker text-[#8a6d35]">01 · CONCEPT</p>
               <h3 className="ld-h3 text-[#000000]">WHY A 61ST SECOND</h3>
               <p className="text-[16px] text-[#151515] leading-[1.55]">
-                Every calendar and every clock tells you when the minute ends. The 61st second is the extra beat you steal for yourself.
+                Every calendar and every timer ends at 60. The 61st second is the extra beat you steal for yourself.
               </p>
             </div>
             <div className="p-6 bg-[#ffffff] text-[#0a0a0a] border-[3px] border-[#c9a227] space-y-2.5">

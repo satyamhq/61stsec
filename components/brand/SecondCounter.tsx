@@ -1,23 +1,23 @@
 // ============================================================
-// 61st Sec — Signature 54 -> 59 -> 61 Glitch Counter & Spinner (§6 & §8)
-// Counts 54->59 then glitches to 61 and stops once hero enters viewport.
-// Respects prefers-reduced-motion. Zero watch icons.
+// 61st Sec — Signature 54 -> 59 -> 61 Digital Seconds Counter & Gold Ring Spinner
+// Counts 54->59 then glitches to 61 once Slide 1 enters viewport.
+// Numerals only — pure typography display counter. Respects prefers-reduced-motion.
 // ============================================================
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
 
-interface WatchCounterProps {
+interface SecondCounterProps {
   className?: string;
   size?: 'hero' | 'md';
   loop?: boolean;
 }
 
-export function WatchCounter({
+export function SecondCounter({
   className = '',
   size = 'hero',
   loop = false,
-}: WatchCounterProps) {
+}: SecondCounterProps) {
   const [tick, setTick] = useState<54 | 55 | 56 | 57 | 58 | 59 | 61>(54);
   const [isGlitching, setIsGlitching] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
@@ -106,12 +106,12 @@ export function WatchCounter({
   );
 }
 
-export function WatchSpinner({ label = '58… 59… 61' }: { label?: string }) {
+export function LoadingSpinner({ label = '58… 59… 61' }: { label?: string }) {
   return (
     <span className="inline-flex items-center gap-2" role="status" aria-live="polite">
       <span
         aria-hidden="true"
-        className="inline-block w-3.5 h-3.5 border-2 border-[#c9a227] border-t-transparent animate-spin shrink-0"
+        className="spinner-ring inline-block w-4 h-4 border-2 border-[#c9a227] border-t-transparent animate-spin shrink-0"
       />
       <span className="text-[12px] font-extrabold tracking-[0.12em] uppercase">{label}</span>
     </span>

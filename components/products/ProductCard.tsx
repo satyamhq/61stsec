@@ -67,7 +67,7 @@ export function ProductCard({
 
           {product.price !== null && (
             <p className="mt-2 font-display text-[22px] font-black text-[#0a0a0a]">
-              {SITE_CONFIG.currency} {product.price}
+              {SITE_CONFIG.currencySymbol}{product.price.toFixed(2)}
             </p>
           )}
 

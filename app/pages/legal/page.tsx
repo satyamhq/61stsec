@@ -65,6 +65,15 @@ export default function LegalPage() {
             <Link href="/pages/terms-and-conditions" className="text-[#000000] hover:text-[#c9a227] underline decoration-2">
               Terms &amp; Conditions →
             </Link>
+            <Link href="/pages/accessibility" className="text-[#000000] hover:text-[#c9a227] underline decoration-2">
+              Accessibility →
+            </Link>
+            <Link href="/pages/shipping-returns" className="text-[#000000] hover:text-[#c9a227] underline decoration-2">
+              Shipping &amp; Returns →
+            </Link>
+            <Link href="/pages/refund-policy" className="text-[#000000] hover:text-[#c9a227] underline decoration-2">
+              Refund Policy →
+            </Link>
           </div>
         </div>
       </div>

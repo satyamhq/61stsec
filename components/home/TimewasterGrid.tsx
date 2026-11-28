@@ -7,7 +7,7 @@
 
 import { useState } from 'react';
 import { VIDEOS, type VideoEntry } from '@/data/videos';
-import { WatchCounter } from '@/components/brand/WatchCounter';
+import { SecondCounter } from '@/components/brand/SecondCounter';
 
 export function TimewasterGrid() {
   const [activeVideo, setActiveVideo] = useState<VideoEntry | null>(null);
@@ -29,7 +29,7 @@ export function TimewasterGrid() {
             </button>
           </div>
           <div className="py-6 space-y-4">
-            <WatchCounter size="md" loop />
+            <SecondCounter size="md" loop />
             <h2 className="ld-h2 text-[#ffffff]">{activeVideo.title}</h2>
             <p className="text-[16px] text-[#f4f1ea]/80 max-w-lg mx-auto">
               Full film upload drops alongside Batch 1. Zero alcohol, 100% worth the extra second.

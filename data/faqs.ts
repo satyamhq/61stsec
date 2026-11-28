@@ -39,12 +39,6 @@ export const HOMEPAGE_FAQS: FaqItem[] = [
     answer:
       'Yes. Head to our Sell 61st Sec wholesale page (/pages/sell-61st-sec) and submit your venue details. 0.0% alcohol fits every fridge.',
   },
-  {
-    id: 'hp-faq-5',
-    question: 'Is there caffeine or added sugar in it?',
-    answer:
-      'Full nutrition and ingredient details (including caffeine/sugar figures) will be published with the first batch: [[NUTRITION / INGREDIENTS DETAILS]].',
-  },
 ];
 
 export const FAQ_GROUPS: FaqGroup[] = [
@@ -90,9 +84,9 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         id: 'ord-2',
-        question: 'How much does a pack cost?',
+        question: 'How much does a drink cost?',
         answer:
-          'Launch pricing is not announced yet ([[PRICE]]). Subscribers on the Notify Me list will see pricing first.',
+          'Each 500 ml tallboy can is listed at ₹199.00 INR ahead of launch. All inventory is currently Out of Stock until Batch 1 drops.',
       },
     ],
   },
@@ -104,7 +98,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 'pay-1',
         question: 'What payment methods will you accept?',
         answer:
-          'Checkout is disabled until Batch 1 launches in [[COUNTRY]] ([[CURRENCY]]). Accepted payment methods will be listed at launch.',
+          'Checkout is disabled until Batch 1 launches in [[COUNTRY]] (INR). Accepted payment methods will be listed at launch.',
       },
     ],
   },

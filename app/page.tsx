@@ -67,7 +67,20 @@ export default function HomePage() {
       {/* 1. Hero Carousel */}
       <HomeHeroCarousel />
 
-      {/* 2. Gold Proof Strip (§7 padding 26px, H2 clamp(26px,4vw,44px), watch-icon bullets) */}
+      {/* 2. Gold Marquee + 3 Pillar Proof Strip (§14.2 live order) */}
+      <div
+        className="w-full overflow-hidden bg-[#c9a227] text-[#000000] border-b-[3px] border-[#000000] py-3 select-none"
+        aria-hidden="true"
+      >
+        <div className="animate-marquee font-display text-[clamp(22px,3vw,32px)] font-black uppercase leading-none tracking-[0.04em] whitespace-nowrap">
+          {Array.from({ length: 8 }).map((_, idx) => (
+            <span key={idx} className="mx-6">
+              0.0% ALCOHOL. ALL THE BEER. ◆
+            </span>
+          ))}
+        </div>
+      </div>
+
       <section className="bg-[#c9a227] text-[#000000] py-[26px] border-b-[3px] border-[#000000]">
         <div className="ld-container space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -133,13 +146,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Black Statement Section (2-col split, gap 44px, image 480px tall) */}
+      {/* 4. Black Statement Section (2-col split, 3-can lineup visual §14.2) */}
       <section className="bg-[#000000] text-[#ffffff] ld-section border-b-[3px] border-[#000000]">
         <div className="ld-container grid grid-cols-1 lg:grid-cols-2 gap-[44px] items-center">
           <div className="border-[3px] border-[#ffffff] bg-[#0a0a0a] overflow-hidden">
             <img
-              src={IMAGES.IMG_25.src}
-              alt={IMAGES.IMG_25.alt}
+              src={IMAGES.IMG_20.src}
+              alt={IMAGES.IMG_20.alt}
               loading="lazy"
               className="w-full h-[360px] md:h-[480px] object-cover"
             />
@@ -181,7 +194,7 @@ export default function HomePage() {
               THE 61ST SECOND ON FILM
             </h2>
             <p className="ld-lead text-[#151515]">
-              Brand films, fake commercials, and stopwatch madness brewed in the second that does not exist.
+              Brand films, campaign shorts, and 61st-second madness brewed in the extra second that does not exist.
             </p>
             <div className="pt-2 flex flex-wrap gap-4">
               <Link href="/pages/timewaster" className="btn-primary">

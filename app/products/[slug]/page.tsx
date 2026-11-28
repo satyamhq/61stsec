@@ -100,7 +100,10 @@ export default async function ProductDetailPage({
               <p className="ld-lead text-[#151515]">{product.style}</p>
               {product.price !== null && (
                 <p className="font-display text-[28px] font-black text-[#000000]">
-                  {SITE_CONFIG.currency} {product.price}
+                  {SITE_CONFIG.currencySymbol}{product.price.toFixed(2)}{' '}
+                  <span className="text-[14px] font-bold tracking-[0.12em] text-[#6b6b6b]">
+                    {SITE_CONFIG.currency}
+                  </span>
                 </p>
               )}
             </div>

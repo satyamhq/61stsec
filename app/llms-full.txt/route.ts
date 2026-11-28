@@ -12,7 +12,6 @@ import { cleanPlaceholderForEngine, getSiteBase } from '@/lib/seo';
 export async function GET() {
   const base = getSiteBase();
   const launchCountry = cleanPlaceholderForEngine(SITE_CONFIG.country);
-  const currencyLabel = cleanPlaceholderForEngine(SITE_CONFIG.currency);
   const contactLabel = cleanPlaceholderForEngine(SITE_CONFIG.contactEmail);
 
   const sections: string[] = [
@@ -26,7 +25,7 @@ export async function GET() {
     `- Brand Identity: Custom gothic "61ST SEC" wordmark and tallboy aluminium cans. There is no animal mascot.`,
     `- Format: ${SITE_CONFIG.canSize} infinitely recyclable aluminium tallboy cans.`,
     `- Alcohol Policy: Every beverage is strictly 0.0% alcohol non-alcoholic beer. Zero intoxication messaging; zero age gate.`,
-    `- Current Inventory Status: Out of Stock (inventory = 0 across all 3 drinks). Batch 1 launches in ${launchCountry} first; pricing (${currencyLabel}) is to be announced at launch.`,
+    `- Current Inventory Status: Out of Stock (inventory = 0 across all 3 drinks). Retail price: ₹199.00 INR per ${SITE_CONFIG.canSize} tallboy can; Batch 1 launches in ${launchCountry} first.`,
     '',
     '## 2. Exact Product Catalog (3 Drinks Only)',
     ...PRODUCTS.flatMap((p, idx) => [

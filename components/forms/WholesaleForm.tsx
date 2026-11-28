@@ -6,7 +6,7 @@
 
 import { useState } from 'react';
 import { validateEmail } from '@/lib/validators';
-import { WatchSpinner } from '@/components/brand/WatchCounter';
+import { LoadingSpinner } from '@/components/brand/SecondCounter';
 
 export function WholesaleForm() {
   const [form, setForm] = useState({
@@ -180,7 +180,7 @@ export function WholesaleForm() {
       )}
 
       <button type="submit" disabled={status === 'loading'} className="btn-primary w-full mt-2">
-        {status === 'loading' ? <WatchSpinner label="SENDING" /> : 'SUBMIT WHOLESALE INQUIRY'}
+        {status === 'loading' ? <LoadingSpinner label="SENDING" /> : 'SUBMIT WHOLESALE INQUIRY'}
       </button>
     </form>
   );

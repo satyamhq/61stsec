@@ -7,7 +7,7 @@
 
 import { useState } from 'react';
 import { validateEmail } from '@/lib/validators';
-import { WatchSpinner } from '@/components/brand/WatchCounter';
+import { LoadingSpinner } from '@/components/brand/SecondCounter';
 
 interface NotifyMeFormProps {
   formType?: 'notify' | 'join' | 'club' | 'merch' | 'account';
@@ -172,7 +172,7 @@ export function NotifyMeForm({
               : 'bg-[#c9a227] text-[#000000] border-[#c9a227] hover:bg-[#ffffff] hover:border-[#ffffff]'
           }`}
         >
-          {status === 'loading' ? <WatchSpinner label="SAVING" /> : buttonLabel}
+          {status === 'loading' ? <LoadingSpinner label="SAVING" /> : buttonLabel}
         </button>
       </div>
 

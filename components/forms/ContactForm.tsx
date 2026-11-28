@@ -6,7 +6,7 @@
 
 import { useState } from 'react';
 import { validateEmail } from '@/lib/validators';
-import { WatchSpinner } from '@/components/brand/WatchCounter';
+import { LoadingSpinner } from '@/components/brand/SecondCounter';
 
 export function ContactForm() {
   const [form, setForm] = useState({
@@ -137,7 +137,7 @@ export function ContactForm() {
       )}
 
       <button type="submit" disabled={status === 'loading'} className="btn-primary w-full mt-2">
-        {status === 'loading' ? <WatchSpinner label="SENDING" /> : 'SEND MESSAGE'}
+        {status === 'loading' ? <LoadingSpinner label="SENDING" /> : 'SEND MESSAGE'}
       </button>
     </form>
   );

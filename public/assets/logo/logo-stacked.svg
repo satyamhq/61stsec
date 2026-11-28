@@ -1,31 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" width="460" height="330" role="img" aria-label="61st Sec Stacked Logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 368" width="440" height="368" role="img" aria-label="61st Sec Stacked Wordmark Logo">
   
-    <polygon points="201.4,18.0 258.6,18.0 298.0,57.4 298.0,114.6 258.6,154.0 201.4,154.0 162.0,114.6 162.0,57.4" fill="#000000" stroke="#c9a227" stroke-width="7.48"/>
-    <polygon points="206.0,28.9 254.0,28.9 287.1,62.0 287.1,110.0 254.0,143.1 206.0,143.1 172.9,110.0 172.9,62.0" fill="none" stroke="#e8c85a" stroke-width="2.45" opacity="0.85"/>
-    <g transform="translate(195.07, 43.84) scale(0.602)" fill="#c9a227" fill-rule="evenodd">
-      <path d="M28 10 L58 28 L46 40 L28 28 L20 36 L20 64 L38 52 L58 68 L58 116 L28 134 L2 116 L2 30 Z M20 76 L20 110 L28 117 L40 109 L40 72 L28 64 Z"/>
-      <path d="M74 26 L98 10 L106 20 L106 116 L116 122 L94 134 L82 122 L82 34 L70 42 Z"/>
-    </g>
-  
-  <g transform="translate(14, 174)">
-    
     <g fill="#c9a227" fill-rule="evenodd">
-      <!-- '6' heavy condensed gothic glyph with diamond spur -->
-      <path d="M28 4 L58 22 L46 34 L28 22 L20 30 L20 58 L38 46 L58 62 L58 118 L28 136 L2 118 L2 24 Z M20 72 L20 112 L28 119 L40 111 L40 68 L28 60 Z"/>
-      <!-- '1' heavy condensed gothic numeral -->
-      <path d="M72 20 L98 4 L106 14 L106 118 L118 124 L94 136 L82 124 L82 28 L70 36 Z"/>
-      <!-- Superscript 'ST' raised mark -->
-      <path d="M126 16 L144 4 L164 16 L154 25 L144 18 L138 23 L138 30 L164 44 L164 64 L144 76 L124 64 L133 55 L144 62 L151 57 L151 49 L126 34 Z"/>
-      <path d="M172 8 L210 8 L204 20 L195 20 L195 66 L202 72 L187 80 L179 72 L179 20 L170 20 Z"/>
-      <!-- Sharp divider diamond beneath ST -->
-      <polygon points="168,94 186,104 168,114 150,104" fill="#ffffff"/>
-      <!-- 'S' -->
-      <path d="M224 22 L254 4 L284 22 L270 36 L254 24 L242 32 L242 52 L284 76 L284 118 L254 136 L222 118 L236 104 L254 116 L266 108 L266 84 L224 60 Z"/>
-      <!-- 'E' -->
-      <path d="M298 10 L356 10 L346 28 L318 28 L318 60 L348 60 L340 76 L318 76 L318 114 L352 114 L358 130 L318 136 L298 120 Z"/>
-      <!-- 'C' -->
-      <path d="M370 22 L400 4 L428 22 L418 44 L400 24 L388 32 L388 108 L400 116 L420 96 L428 118 L400 136 L370 118 Z"/>
+      <!-- TOP ROW: "61ST" centered -->
+      <g transform="translate(88, 12) scale(1.22)">
+        <path d="M28 4 L58 22 L46 34 L28 22 L20 30 L20 58 L38 46 L58 62 L58 118 L28 136 L2 118 L2 24 Z M20 72 L20 112 L28 119 L40 111 L40 68 L28 60 Z"/>
+        <path d="M72 20 L98 4 L106 14 L106 118 L118 124 L94 136 L82 124 L82 28 L70 36 Z"/>
+        <path d="M126 16 L144 4 L164 16 L154 25 L144 18 L138 23 L138 30 L164 44 L164 64 L144 76 L124 64 L133 55 L144 62 L151 57 L151 49 L126 34 Z"/>
+        <path d="M172 8 L210 8 L204 20 L195 20 L195 66 L202 72 L187 80 L179 72 L179 20 L170 20 Z"/>
+        <polygon points="168,94 186,104 168,114 150,104" fill="#ffffff"/>
+      </g>
+      <!-- Subtle horizontal hairline bar between lines -->
+      <rect x="64" y="182" width="312" height="4" fill="#ffffff"/>
+      <!-- BOTTOM ROW: "SEC" centered -->
+      <g transform="translate(14, 194) scale(1.18)">
+        <path d="M24 22 L54 4 L84 22 L70 36 L54 24 L42 32 L42 52 L84 76 L84 118 L54 136 L22 118 L36 104 L54 116 L66 108 L66 84 L24 60 Z"/>
+        <path d="M110 10 L168 10 L158 28 L130 28 L130 60 L160 60 L152 76 L130 76 L130 114 L164 114 L170 130 L130 136 L110 120 Z"/>
+        <path d="M192 22 L222 4 L250 22 L240 44 L222 24 L210 32 L210 108 L222 116 L242 96 L250 118 L222 136 L192 118 Z"/>
+      </g>
     </g>
   
-  </g>
 </svg>
