@@ -23,7 +23,7 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSubmenu, setMobileSubmenu] = useState<'beverages' | 'merch' | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const justOpenedByHover = useRef<boolean>(false);
+  const justOpenedByHover = useRef<'beverages' | 'merch' | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -46,9 +46,11 @@ export function SiteHeader() {
   const handleEnter = (menu: 'beverages' | 'merch') => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     if (activeMenu !== menu) {
-      justOpenedByHover.current = true;
+      justOpenedByHover.current = menu;
       setTimeout(() => {
-        justOpenedByHover.current = false;
+        if (justOpenedByHover.current === menu) {
+          justOpenedByHover.current = null;
+        }
       }, 350);
     }
     setActiveMenu(menu);
@@ -168,8 +170,8 @@ export function SiteHeader() {
                     aria-label={`Toggle ${item.label} submenu`}
                     aria-expanded={Boolean(isDropdownOpen)}
                     onClick={() => {
-                      if (justOpenedByHover.current && activeMenu === item.dropdown) {
-                        justOpenedByHover.current = false;
+                      if (justOpenedByHover.current === item.dropdown) {
+                        justOpenedByHover.current = null;
                         return;
                       }
                       setActiveMenu((prev) =>
