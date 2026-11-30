@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+/* ============================================================
+   61st Sec — Exact Theme, Fonts, CSS Tokens & Sizing System (§5–§7, §15.H)
+   ============================================================ */
+
+:root {
+  --black: #000000;
+  --ink: #0a0a0a;
+  --paper: #ffffff;
+  --paper-2: #f4f1ea;
+  --gold: #c9a227;
+  --gold-2: #e8c85a;
+  --gold-muted: #8a6d35;
+  --grey-text: #151515;
+  --grey: #6b6b6b;
+  --line: #e5e0d3;
+  --line-dark: #2a2a2a;
+  --error: #b00020;
+  --success: #1d7a2f;
+
+  /* Flavour Accents (used ONLY with their own flavour) */
+  --blood: #e2231a;
+  --tropical: #2456c8;
+  --tropical-sky: #57b6e5;
+  --lime: #3fae2a;
+  --lime-dark: #14532d;
+  --orange: #f58220;
+  --orange-navy: #1b2a6b;
+
+  /* Exact Spacing & Border Tokens */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 80px;
+  --space-10: 110px;
+
+  --container: 1440px;
+  --container-pad: 40px;
+  --section-pad: 96px;
+  --section-pad-tight: 56px;
+  --border: 3px solid #000000;
+
+  /* Font Stacks (§6) */
+  --font-display: "Acumin Pro Condensed", var(--font-anton), var(--font-archivo-black), "Anton", "Archivo Black", "Bebas Neue", Impact, sans-serif;
+  --font-body: "Acumin Pro", "Roboto", var(--font-archivo), "Archivo", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --container-pad: 20px;
+    --section-pad: 56px;
+  }
+}
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+  overflow-x: hidden;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 17px;
+  }
+}
+
+/* Sharp square edges everywhere except round swatch dots (§5 & §15.H) */
+button,
+input,
+select,
+textarea,
+a {
+  border-radius: 0;
+}
+
+.swatch-dot {
+  border-radius: 9999px !important;
+}
+
+.ld-container {
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-pad);
+  padding-right: var(--container-pad);
+}
+
+.ld-section {
+  padding-top: var(--section-pad);
+  padding-bottom: var(--section-pad);
+}
+
+.ld-section-tight {
+  padding-top: var(--section-pad-tight);
+  padding-bottom: var(--section-pad-tight);
+}
+
+/* Typography Scale (§6) */
+.font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-synthesis-weight: none;
+}
+
+.ld-h1-hero {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 7.5vw, 110px);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  font-synthesis-weight: none;
+}
+
+.ld-h1-page {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6vw, 84px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  font-synthesis-weight: none;
+}
+
+.ld-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  font-synthesis-weight: none;
+}
+
+.ld-h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  font-synthesis-weight: none;
+}
+
+@media (min-width: 768px) {
+  .ld-h3 {
+    font-size: 26px;
+  }
+}
+
+.ld-kicker {
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #72561e; /* >= 5.1:1 WCAG contrast on #ffffff and #f4f1ea */
+}
+
+.bg-\[\#000000\] .ld-kicker,
+.bg-\[\#1b2a6b\] .ld-kicker {
+  color: var(--gold);
+}
+
+/* Buttons (§7 & §15.H) */
+.ld-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 32px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ld-btn:disabled {
+  background-color: #d4d4d4 !important;
+  color: #6b6b6b !important;
+  border-color: #d4d4d4 !important;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.ld-btn-black {
+  background-color: var(--black);
+  color: var(--paper);
+  border: 2px solid var(--black);
+}
+.ld-btn-black:hover {
+  background-color: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+}
+
+.ld-btn-gold {
+  background-color: var(--gold);
+  color: var(--black);
+  border: 2px solid var(--gold);
+}
+.ld-btn-gold:hover {
+  background-color: var(--gold-2);
+  border-color: var(--gold-2);
+}
+
+.ld-btn-outline {
+  background-color: transparent;
+  color: var(--black);
+  border: 1.5px solid var(--black);
+}
+.ld-btn-outline:hover {
+  background-color: var(--black);
+  color: var(--paper);
+}
+
+.ld-btn-outline-white {
+  background-color: transparent;
+  color: var(--paper);
+  border: 1.5px solid var(--paper);
+}
+.ld-btn-outline-white:hover {
+  background-color: var(--paper);
+  color: var(--black);
+}
+
+/* Inputs (§7) */
+.ld-input {
+  height: 52px;
+  border: 3px solid var(--black);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  padding: 0 16px;
+  width: 100%;
+  border-radius: 0;
+}
+
+.ld-input::placeholder {
+  color: var(--grey);
+}
+
+/* Hard Offset Shadow (§5) */
+.ld-hard-shadow {
+  box-shadow: 6px 6px 0 var(--black);
+}
+
+::selection {
+  background-color: var(--gold);
+  color: var(--black);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold) !important;
+  outline-offset: 2px;
+}
+
+/* Footer Social Marquee (§15.F & §16.3) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
