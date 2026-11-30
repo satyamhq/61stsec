@@ -7,19 +7,20 @@ import Link from 'next/link';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { PRODUCTS } from '@/data/products';
 import { buildPageMetadata } from '@/lib/seo';
+import { FourCanBanner } from '@/components/shared/FourCanBanner';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'About | 61st Sec — Sparkling Energy',
   description:
     'The 61st Sec manifesto: Death to Drowsy. Why we made the easy-drinking energy drink with 5 calories, zero sugar, and 100mg unextreme caffeine.',
   path: '/pages/manifesto',
-  image: '/og-image.png',
+  image: '/og-image.jpg',
 });
 
 export default function ManifestoPage() {
   return (
     <>
-      {/* Full-screen dark hero (§15.G) */}
+      {/* Full-screen dark hero (§15.G & F6 4-can composite) */}
       <section className="bg-[#000000] text-[#ffffff] py-20 lg:py-28 border-b-[3px] border-[#000000]">
         <div className="ld-container space-y-8 text-center">
           <picture>
@@ -29,7 +30,7 @@ export default function ManifestoPage() {
               alt="61st Sec white wordmark"
               width={300}
               height={92}
-              className="h-[56px] w-auto min-w-[110px] mx-auto object-contain"
+              className="h-[40px] w-auto mx-auto object-contain"
             />
           </picture>
           <p className="ld-kicker">THE 61ST SEC MANIFESTO</p>
@@ -38,20 +39,7 @@ export default function ManifestoPage() {
             Energy drinks didn&apos;t need another neon chemical jolt. They needed an easy-drinking sparkling energy drink built for the days you want more than one.
           </p>
           <div className="pt-4">
-            <picture>
-              <source
-                srcSet="/images/hero-cover-390.webp 390w, /images/hero-cover-768.webp 768w, /images/hero-cover-1440.webp 1440w"
-                sizes="100vw"
-                type="image/webp"
-              />
-              <img
-                src="/images/hero-cover-1440.webp"
-                alt="61st Sec Sparkling Energy banner"
-                width={2320}
-                height={464}
-                className="w-full h-auto border-[3px] border-[#ffffff]"
-              />
-            </picture>
+            <FourCanBanner />
           </div>
         </div>
       </section>

@@ -8,6 +8,7 @@ import { SITE_CONFIG } from '@/lib/site-config';
 import { buildPageMetadata } from '@/lib/seo';
 import { BeverageCarousel } from '@/components/home/HomeCarousels';
 import { SustainabilityBanner } from '@/components/shared/SustainabilityBanner';
+import { FourCanBanner } from '@/components/shared/FourCanBanner';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Beverages | 61st Sec — Sparkling Energy',
@@ -38,20 +39,7 @@ export default function BeveragesCollectionPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <picture>
-              <source
-                srcSet="/images/hero-cover-390.webp 390w, /images/hero-cover-768.webp 768w, /images/hero-cover-1440.webp 1440w"
-                sizes="(max-width: 1023px) 100vw, 50vw"
-                type="image/webp"
-              />
-              <img
-                src="/images/hero-cover-1440.webp"
-                alt="61st Sec Sparkling Energy banner"
-                width={2320}
-                height={464}
-                className="w-full h-auto border-[3px] border-[#ffffff]"
-              />
-            </picture>
+            <FourCanBanner />
           </div>
         </div>
       </section>

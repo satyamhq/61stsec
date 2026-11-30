@@ -17,7 +17,7 @@ export default function NotFound() {
             alt="61st Sec white wordmark"
             width={300}
             height={92}
-            className="h-[56px] w-auto min-w-[110px] mx-auto object-contain"
+            className="h-[40px] w-auto mx-auto object-contain"
           />
         </picture>
         <p className="ld-kicker">ERROR 404</p>

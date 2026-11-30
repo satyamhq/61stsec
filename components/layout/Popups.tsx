@@ -148,8 +148,12 @@ export function EmailPopup() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
+  // F7: Never show on PDPs, cart, account, or checkout routes
   const blockedRoute =
-    pathname.startsWith('/account') || pathname.startsWith('/cart') || pathname.startsWith('/checkout');
+    pathname.startsWith('/products') ||
+    pathname.startsWith('/account') ||
+    pathname.startsWith('/cart') ||
+    pathname.startsWith('/checkout');
 
   useEffect(() => {
     if (blockedRoute) return;
@@ -159,9 +163,29 @@ export function EmailPopup() {
       return;
     }
 
-    const trigger = () => {
+    const mountedAt = Date.now();
+    let lastInteractionAt = 0;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+
+    const noteActivity = () => {
+      lastInteractionAt = Date.now();
+    };
+
+    const tryTrigger = () => {
       try {
         if (sessionStorage.getItem('61stsec_email_popup_shown')) return;
+      } catch {
+        return;
+      }
+      const now = Date.now();
+      // Never within first 10s, and never interrupt active clicking/scrolling/typing
+      if (now - mountedAt < 10000) return;
+      const idleSince = now - lastInteractionAt;
+      if (lastInteractionAt > 0 && idleSince < 3500) {
+        timer = setTimeout(tryTrigger, 3500 - idleSince + 100);
+        return;
+      }
+      try {
         sessionStorage.setItem('61stsec_email_popup_shown', '1');
       } catch {
         // Ignore
@@ -169,13 +193,19 @@ export function EmailPopup() {
       setOpen(true);
     };
 
-    const timer = setTimeout(trigger, 12000);
+    timer = setTimeout(tryTrigger, 12000);
+    window.addEventListener('pointerdown', noteActivity, { passive: true });
+    window.addEventListener('keydown', noteActivity, { passive: true });
+    window.addEventListener('scroll', noteActivity, { passive: true });
     const onMouseLeave = (e: MouseEvent) => {
-      if (e.clientY <= 4) trigger();
+      if (e.clientY <= 4 && Date.now() - mountedAt >= 10000) tryTrigger();
     };
     document.addEventListener('mouseleave', onMouseLeave);
     return () => {
-      clearTimeout(timer);
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('pointerdown', noteActivity);
+      window.removeEventListener('keydown', noteActivity);
+      window.removeEventListener('scroll', noteActivity);
       document.removeEventListener('mouseleave', onMouseLeave);
     };
   }, [blockedRoute]);
@@ -196,8 +226,12 @@ export function EmailPopup() {
       role="dialog"
       aria-modal="true"
       aria-label="Join the Country Club email popup"
+      onClick={() => setOpen(false)}
     >
-      <div className="bg-[#000000] text-[#ffffff] border-[3px] border-[#c9a227] max-w-[540px] w-full p-8 sm:p-10 relative space-y-5">
+      <div
+        className="bg-[#000000] text-[#ffffff] border-[3px] border-[#c9a227] max-w-[540px] w-full p-8 sm:p-10 relative space-y-5"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button
           type="button"
           onClick={() => setOpen(false)}
@@ -213,7 +247,7 @@ export function EmailPopup() {
             alt="61st Sec white wordmark"
             width={300}
             height={92}
-            className="h-[44px] w-auto min-w-[110px] object-contain"
+            className="h-[36px] w-auto object-contain"
           />
         </picture>
         <p className="ld-kicker">DEATH TO DROWSY</p>

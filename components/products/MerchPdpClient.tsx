@@ -8,6 +8,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import type { MerchCategoryItem } from '@/data/merch';
 import { useSite } from '@/components/providers/SiteProvider';
+import { MerchCategoryGraphic } from '@/components/shared/MerchCategoryGraphic';
 
 export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
   const { openNotifyModal } = useSite();
@@ -39,7 +40,7 @@ export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
       </div>
 
       <div className="ld-container py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* Left: Vertical Thumbnail Strip + Large Image with Zoom Icon */}
+        {/* Left: Vertical Thumbnail Strip + Category Graphic Preview with Zoom Icon (§8A & F9) */}
         <div className="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-4">
           <div className="flex sm:flex-col gap-3">
             {(['dark', 'light'] as const).map((variant) => (
@@ -47,68 +48,41 @@ export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
                 key={variant}
                 type="button"
                 onClick={() => setActiveThumb(variant)}
-                aria-label={`Preview ${variant} finish`}
-                className={`w-20 h-24 p-2 flex items-center justify-center cursor-pointer ${
-                  variant === 'dark' ? 'bg-[#000000]' : 'bg-[#f4f1ea]'
-                } ${
+                aria-label={`Preview ${variant} finish for ${item.name}`}
+                className={`w-20 h-24 overflow-hidden cursor-pointer ${
                   activeThumb === variant
                     ? 'border-[3px] border-[#c9a227]'
                     : 'border border-[#000000]'
                 }`}
               >
-                <picture>
-                  <source
-                    srcSet={variant === 'dark' ? '/images/logo-white-300.webp' : '/images/logo-black-300.webp'}
-                    type="image/webp"
-                  />
-                  <img
-                    src={variant === 'dark' ? '/images/logo-white.png' : '/images/logo-black.png'}
-                    alt=""
-                    width={300}
-                    height={90}
-                    className="w-full h-auto object-contain"
-                  />
-                </picture>
+                <MerchCategoryGraphic item={item} dark={variant === 'dark'} size="thumb" />
               </button>
             ))}
           </div>
 
           <div
-            className={`relative flex-1 min-h-[380px] sm:min-h-[540px] border-[3px] border-[#000000] flex flex-col items-center justify-center p-10 ${
-              previewDark ? 'bg-[#000000] text-[#ffffff]' : 'bg-[#f4f1ea] text-[#000000]'
-            }`}
+            role="img"
+            aria-label={`${item.name} category visual preview — Batch 1 Coming Soon`}
+            className="relative flex-1 min-h-[380px] sm:min-h-[540px] border-[3px] border-[#000000] overflow-hidden flex flex-col"
           >
-            <span className="absolute top-4 left-4 bg-[#c9a227] text-[#000000] px-3 py-1 text-[11px] font-black uppercase tracking-[0.12em]">
+            <span className="absolute top-4 left-4 z-10 bg-[#c9a227] text-[#000000] px-3 py-1 text-[11px] font-black uppercase tracking-[0.12em]">
               {item.status}
             </span>
             <button
               type="button"
               onClick={() => setZoomOpen(true)}
-              aria-label="Zoom merch preview"
-              className="absolute top-4 right-4 w-11 h-11 bg-[#ffffff] text-[#000000] border-2 border-[#000000] flex items-center justify-center hover:bg-[#c9a227] cursor-pointer"
+              aria-label={`Zoom ${item.name} preview`}
+              className="absolute top-4 right-4 z-10 w-11 h-11 bg-[#ffffff] text-[#000000] border-2 border-[#000000] flex items-center justify-center hover:bg-[#c9a227] cursor-pointer"
             >
               ⊕
             </button>
-            <picture>
-              <source
-                srcSet={previewDark ? '/images/logo-white-300.webp' : '/images/logo-black-300.webp'}
-                type="image/webp"
-              />
-              <img
-                src={previewDark ? '/images/logo-white.png' : '/images/logo-black.png'}
-                alt={`61st Sec ${item.name}`}
-                width={300}
-                height={90}
-                className="h-[72px] w-auto min-w-[110px] object-contain"
-              />
-            </picture>
-            <p className="mt-4 text-[13px] font-black uppercase tracking-[0.18em] opacity-75">
-              Batch 1 Merch Preview — Coming Soon
-            </p>
+            <div className="flex-1">
+              <MerchCategoryGraphic item={item} dark={previewDark} size="pdp" />
+            </div>
           </div>
         </div>
 
-        {/* Right: Name, Status (F1: no price element when null), Size Selector, NOTIFY ME, Tabs */}
+        {/* Right: Name, Status (F1: no price element when null), Size Selector, active NOTIFY ME (F9), Tabs */}
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-2">
             <p className="ld-kicker">61ST SEC MERCH · COMING SOON</p>
@@ -145,15 +119,8 @@ export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
             </div>
           </div>
 
-          {/* Honest Coming Soon CTA + NOTIFY ME */}
+          {/* F9: Active NOTIFY ME button matching cards (zero disabled Add to Cart anywhere) */}
           <div className="space-y-3 pt-2">
-            <button
-              type="button"
-              disabled
-              className="ld-btn ld-btn-outline w-full"
-            >
-              COMING SOON
-            </button>
             <button
               type="button"
               onClick={() =>
@@ -225,16 +192,9 @@ export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
             >
               ✕
             </button>
-            <picture>
-              <source srcSet="/images/logo-white.webp" type="image/webp" />
-              <img
-                src="/images/logo-white.png"
-                alt={`61st Sec ${item.name} zoomed preview`}
-                width={900}
-                height={277}
-                className="max-h-[160px] w-auto mx-auto object-contain"
-              />
-            </picture>
+            <div className="h-[260px] border-2 border-[#ffffff] overflow-hidden">
+              <MerchCategoryGraphic item={item} dark={previewDark} size="pdp" />
+            </div>
             <p className="text-[14px] uppercase tracking-[0.14em] text-[#f4f1ea]">
               {item.name} — Coming Soon
             </p>

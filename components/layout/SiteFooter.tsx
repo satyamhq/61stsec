@@ -109,31 +109,17 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Main Footer Grid: Newsletter + Wordmark + INFORMATION & COMPANY Columns */}
+      {/* Main Footer Grid: Compact Newsletter (§10) + INFORMATION & COMPANY Columns */}
       <div className="ld-container py-14 grid grid-cols-1 lg:grid-cols-12 gap-12 border-b border-[#e5e0d3]">
-        {/* Left: Black Wordmark + Newsletter Sign-Up */}
-        <div className="lg:col-span-6 space-y-6">
-          <Link href="/" aria-label="61st Sec Home" className="inline-flex items-center min-h-[44px] py-1">
-            <picture>
-              <source srcSet="/images/logo-black-300.webp" type="image/webp" />
-              <img
-                src="/images/logo-black.png"
-                alt="61st Sec black wordmark"
-                width={300}
-                height={88}
-                loading="lazy"
-                className="h-[56px] w-auto min-w-[110px] object-contain"
-              />
-            </picture>
-          </Link>
-
-          <div className="max-w-[520px] space-y-4">
-            <h3 className="font-display text-[32px] leading-none uppercase text-[#000000]">
+        {/* Left: Compact Newsletter Sign-Up (NO footer wordmark to match LD §10) */}
+        <div className="lg:col-span-6 space-y-5">
+          <div className="max-w-[360px] space-y-3.5">
+            <h3 className="font-display text-[24px] leading-none uppercase text-[#000000]">
               SIGN UP FOR EMAILS
             </h3>
 
             <form onSubmit={handleSubmit} className="space-y-3" noValidate>
-              <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex items-center gap-2">
                 <label htmlFor="footer-email" className="sr-only">
                   Email address
                 </label>
@@ -142,16 +128,17 @@ export function SiteFooter() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
+                  placeholder="Enter Email"
                   required
-                  className="ld-input flex-1"
+                  className="h-[44px] flex-1 min-w-0 border border-[#000000] bg-[#ffffff] text-[#0a0a0a] placeholder:text-[#6b6b6b] px-3.5 text-[16px] rounded-none"
                 />
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="ld-btn ld-btn-black h-[52px] shrink-0"
+                  aria-label="Submit email signup"
+                  className="w-[48px] h-[44px] shrink-0 border border-[#000000] bg-[#ffffff] text-[#000000] hover:bg-[#000000] hover:text-[#ffffff] flex items-center justify-center font-bold text-[18px] transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  {status === 'submitting' ? 'SENDING...' : 'SUBMIT'}
+                  {status === 'submitting' ? '…' : '→'}
                 </button>
               </div>
 

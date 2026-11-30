@@ -29,7 +29,7 @@ export function AccountLoginClient({ mode = 'login' }: { mode?: 'login' | 'regis
             alt="61st Sec wordmark"
             width={300}
             height={88}
-            className="h-[44px] w-auto min-w-[110px] mx-auto object-contain"
+            className="h-[32px] w-auto mx-auto object-contain"
           />
         </picture>
         <h1 className="ld-h3">SIGNED IN AS {accountSession.email}</h1>
@@ -97,7 +97,7 @@ export function AccountLoginClient({ mode = 'login' }: { mode?: 'login' | 'regis
             alt="61st Sec wordmark"
             width={300}
             height={88}
-            className="h-[44px] w-auto min-w-[110px] mx-auto object-contain"
+            className="h-[32px] w-auto mx-auto object-contain"
           />
         </picture>
         <h1 className="ld-h2 text-[38px]">

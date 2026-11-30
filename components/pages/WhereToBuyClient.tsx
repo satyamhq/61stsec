@@ -152,7 +152,7 @@ export function WhereToBuyClient() {
                 alt="61st Sec wordmark"
                 width={300}
                 height={88}
-                className="h-[42px] w-auto min-w-[110px] mx-auto object-contain"
+                className="h-[32px] w-auto mx-auto object-contain"
               />
             </picture>
             <h3 className="ld-h3">RETAIL LAUNCHING SOON</h3>

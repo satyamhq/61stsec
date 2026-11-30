@@ -53,8 +53,8 @@ export function HomeHeroCarousel() {
     >
       {/* Slide 1: Supplied Hero Cover (responsive 390w/768w/1440w/2320w WebP, uncropped) */}
       {active === 0 && (
-        <div className="min-h-[540px] lg:min-h-[680px] flex flex-col justify-between pt-[84px] lg:pt-[110px] pb-16 bg-[#000000]">
-          <div className="ld-container w-full mb-4 lg:mb-6">
+        <div className="min-h-[520px] lg:min-h-[660px] flex flex-col justify-between pt-[76px] lg:pt-[84px] pb-14 bg-[#000000]">
+          <div className="ld-container w-full mb-3 lg:mb-5">
             <h1 className="ld-h1-hero text-[#ffffff]">DEATH TO DROWSY</h1>
           </div>
 
@@ -95,7 +95,7 @@ export function HomeHeroCarousel() {
         const product = PRODUCTS[active - 1];
         return (
           <div
-            className="min-h-[540px] lg:min-h-[680px] flex items-center pt-[88px] lg:pt-[110px] pb-16"
+            className="min-h-[520px] lg:min-h-[660px] flex items-center pt-[80px] lg:pt-[88px] pb-14"
             style={{ backgroundColor: product.colors.surface }}
           >
             <div className="ld-container w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

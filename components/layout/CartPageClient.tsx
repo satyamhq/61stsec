@@ -34,7 +34,7 @@ export function CartPageClient() {
                 alt="61st Sec wordmark"
                 width={300}
                 height={88}
-                className="h-[48px] w-auto min-w-[110px] mx-auto object-contain"
+                className="h-[34px] w-auto mx-auto object-contain"
               />
             </picture>
             <h2 className="ld-h3">Your cart is dead empty.</h2>

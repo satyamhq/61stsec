@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { MERCH_ITEMS } from '@/data/merch';
 import { useSite } from '@/components/providers/SiteProvider';
+import { MerchCategoryGraphic } from '@/components/shared/MerchCategoryGraphic';
 
 export function MerchStoreClient() {
   const router = useRouter();
@@ -216,30 +217,12 @@ export function MerchStoreClient() {
                   >
                     <Link
                       href={`/products/${item.slug}`}
-                      className={`relative h-[300px] flex flex-col items-center justify-center p-8 border-b-[3px] border-[#000000] ${
-                        dark ? 'bg-[#000000] text-[#ffffff]' : 'bg-[#f4f1ea] text-[#000000]'
-                      }`}
+                      className="relative h-[280px] overflow-hidden border-b-[3px] border-[#000000] block"
                     >
-                      <span className="absolute top-3 left-3 bg-[#c9a227] text-[#000000] px-2.5 py-1 text-[11px] font-black tracking-[0.09em] uppercase">
+                      <span className="absolute top-3 left-3 z-10 bg-[#c9a227] text-[#000000] px-2.5 py-1 text-[11px] font-black tracking-[0.09em] uppercase">
                         {item.status}
                       </span>
-                      <picture>
-                        <source
-                          srcSet={dark ? '/images/logo-white-300.webp' : '/images/logo-black-300.webp'}
-                          type="image/webp"
-                        />
-                        <img
-                          src={dark ? '/images/logo-white.png' : '/images/logo-black.png'}
-                          alt={`61st Sec ${item.name}`}
-                          width={300}
-                          height={90}
-                          loading="lazy"
-                          className="h-[52px] w-auto min-w-[110px] object-contain"
-                        />
-                      </picture>
-                      <span className="mt-4 text-[12px] font-black uppercase tracking-[0.2em] opacity-75">
-                        {item.category}
-                      </span>
+                      <MerchCategoryGraphic item={item} dark={dark} size="card" />
                     </Link>
 
                     <div className="p-6 space-y-4">

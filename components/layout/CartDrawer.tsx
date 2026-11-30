@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { MERCH_ITEMS } from '@/data/merch';
 import { useSite } from '@/components/providers/SiteProvider';
+import { MerchCategoryGraphic } from '@/components/shared/MerchCategoryGraphic';
 
 export function CartDrawer() {
   const {
@@ -78,7 +79,7 @@ export function CartDrawer() {
                   alt="61st Sec wordmark"
                   width={300}
                   height={88}
-                  className="h-[44px] w-auto min-w-[110px] mx-auto object-contain"
+                  className="h-[32px] w-auto mx-auto object-contain"
                 />
               </picture>
               <p className="font-display text-[28px] leading-none uppercase text-[#000000]">
@@ -175,17 +176,8 @@ export function CartDrawer() {
                   className="w-[175px] shrink-0 bg-[#ffffff] border-2 border-[#000000] p-3 flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-2">
-                    <div className="h-[88px] bg-[#000000] flex items-center justify-center p-3">
-                      <picture>
-                        <source srcSet="/images/logo-white-300.webp" type="image/webp" />
-                        <img
-                          src="/images/logo-white.png"
-                          alt={`61st Sec ${merch.name}`}
-                          width={300}
-                          height={92}
-                          className="h-[24px] w-auto object-contain"
-                        />
-                      </picture>
+                    <div className="h-[88px] overflow-hidden border border-[#000000]">
+                      <MerchCategoryGraphic item={merch} dark size="upsell" />
                     </div>
                     <p className="font-display text-[16px] leading-tight uppercase">
                       {merch.name}

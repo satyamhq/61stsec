@@ -18,19 +18,10 @@ export function SiteHeader() {
   const isHome = pathname === '/';
   const { totalItems, openCart, accountSession } = useSite();
 
-  const [scrolled, setScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState<'beverages' | 'merch' | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSubmenu, setMobileSubmenu] = useState<'beverages' | 'merch' | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const justOpenedByHover = useRef<'beverages' | 'merch' | null>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -45,14 +36,6 @@ export function SiteHeader() {
 
   const handleEnter = (menu: 'beverages' | 'merch') => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
-    if (activeMenu !== menu) {
-      justOpenedByHover.current = menu;
-      setTimeout(() => {
-        if (justOpenedByHover.current === menu) {
-          justOpenedByHover.current = null;
-        }
-      }, 350);
-    }
     setActiveMenu(menu);
   };
 
@@ -60,11 +43,15 @@ export function SiteHeader() {
     closeTimer.current = setTimeout(() => setActiveMenu(null), 130);
   };
 
-  const isTransparent = isHome && !scrolled && !activeMenu && !mobileOpen;
-  const headerPositionClass = isHome ? 'fixed top-0 left-0 right-0' : 'sticky top-0';
+  const isTransparent = isHome && !activeMenu && !mobileOpen;
+  const headerPositionClass = mobileOpen
+    ? 'fixed top-0 left-0 right-0 z-50'
+    : isHome
+      ? 'absolute top-0 left-0 right-0 z-40'
+      : 'relative z-40';
   const headerThemeClass = isTransparent
     ? 'bg-transparent text-[#ffffff] border-b border-transparent'
-    : 'bg-[#ffffff] text-[#0a0a0a] border-b-[3px] border-[#000000]';
+    : 'bg-[#ffffff] text-[#0a0a0a] border-b-[2px] border-[#000000]';
 
   const logoWebp = isTransparent
     ? '/images/logo-white-300.webp'
@@ -73,10 +60,10 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`${headerPositionClass} z-40 w-full transition-colors duration-200 ${headerThemeClass}`}
+      className={`${headerPositionClass} w-full transition-colors duration-200 ${headerThemeClass}`}
       onMouseLeave={handleLeave}
     >
-      <div className="ld-container h-[64px] min-[1025px]:h-[88px] flex items-center justify-between gap-4">
+      <div className="ld-container h-[64px] flex items-center justify-between gap-4">
         {/* Mobile Left: Hamburger (<=1024px) */}
         <div className="flex items-center min-[1025px]:hidden">
           <button
@@ -84,10 +71,10 @@ export function SiteHeader() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className={`w-[44px] h-[44px] flex items-center justify-center border-2 transition-colors cursor-pointer ${
+            className={`w-[44px] h-[44px] flex items-center justify-center border border-current transition-colors cursor-pointer ${
               isTransparent
-                ? 'border-[#ffffff] text-[#ffffff] hover:bg-[#ffffff] hover:text-[#000000]'
-                : 'border-[#000000] text-[#000000] hover:bg-[#c9a227]'
+                ? 'text-[#ffffff] hover:bg-[#ffffff] hover:text-[#000000]'
+                : 'text-[#000000] hover:bg-[#c9a227]'
             }`}
           >
             {mobileOpen ? (
@@ -102,7 +89,7 @@ export function SiteHeader() {
           </button>
         </div>
 
-        {/* Desktop Left / Mobile Centred: Supplied Wordmark Logo (§2 & §15.A) */}
+        {/* Desktop Left / Mobile Centred: Supplied Wordmark Logo matched to LD 24/64px ratio (§8C) */}
         <div className="flex items-center justify-center min-[1025px]:justify-start shrink-0">
           <Link
             href="/"
@@ -120,15 +107,15 @@ export function SiteHeader() {
                 alt="61st Sec wordmark"
                 width={300}
                 height={90}
-                className="h-[34px] min-[1025px]:h-[44px] w-auto min-w-[110px] object-contain"
+                className="h-[24px] w-auto object-contain"
               />
             </picture>
           </Link>
         </div>
 
-        {/* Desktop Centred Navigation (6 exact links per §15.A & §16.3, collapses <=1024px) */}
+        {/* Desktop Centred Navigation (6 exact links per §15.A, 24px gap, no chevrons per §10) */}
         <nav
-          className="hidden min-[1025px]:flex items-center justify-center gap-6 xl:gap-8 flex-1"
+          className="hidden min-[1025px]:flex items-center justify-center gap-6 flex-1"
           aria-label="Primary navigation"
         >
           {SITE_CONFIG.navLinks.map((item) => {
@@ -143,7 +130,7 @@ export function SiteHeader() {
             return (
               <div
                 key={item.href}
-                className="relative flex items-center gap-0.5"
+                className="relative flex items-center"
                 onMouseEnter={() => {
                   if (item.dropdown) handleEnter(item.dropdown);
                   else setActiveMenu(null);
@@ -151,6 +138,10 @@ export function SiteHeader() {
               >
                 <Link
                   href={item.href}
+                  onFocus={() => {
+                    if (item.dropdown) handleEnter(item.dropdown);
+                    else setActiveMenu(null);
+                  }}
                   onClick={() => setActiveMenu(null)}
                   className={`text-[14px] font-extrabold leading-none tracking-[0.06em] uppercase whitespace-nowrap py-3 transition-colors duration-150 inline-flex items-center ${
                     isActive || isDropdownOpen
@@ -164,40 +155,13 @@ export function SiteHeader() {
                 >
                   {item.label}
                 </Link>
-                {item.dropdown && (
-                  <button
-                    type="button"
-                    aria-label={`Toggle ${item.label} submenu`}
-                    aria-expanded={Boolean(isDropdownOpen)}
-                    onClick={() => {
-                      if (justOpenedByHover.current === item.dropdown) {
-                        justOpenedByHover.current = null;
-                        return;
-                      }
-                      setActiveMenu((prev) =>
-                        prev === item.dropdown ? null : (item.dropdown as 'beverages' | 'merch')
-                      );
-                    }}
-                    className={`w-7 h-7 flex items-center justify-center text-[11px] leading-none cursor-pointer transition-colors ${
-                      isActive || isDropdownOpen
-                        ? isTransparent
-                          ? 'text-[#c9a227]'
-                          : 'text-[#72561e]'
-                        : isTransparent
-                          ? 'text-[#ffffff] hover:text-[#c9a227]'
-                          : 'text-[#0a0a0a] hover:text-[#72561e]'
-                    }`}
-                  >
-                    ▾
-                  </button>
-                )}
               </div>
             );
           })}
         </nav>
 
-        {/* Far Right Icons: Account + Cart Bag (NO search icon per §15.A & §16.3) */}
-        <div className="flex items-center justify-end gap-2 lg:gap-3 shrink-0">
+        {/* Far Right Icons: Account + Cart Bag (NO count badge when empty per §10) */}
+        <div className="flex items-center justify-end gap-2 shrink-0">
           <Link
             href={accountSession ? '/account' : '/account/login'}
             onClick={() => {
@@ -206,10 +170,10 @@ export function SiteHeader() {
             }}
             aria-label={accountSession ? 'Account dashboard' : 'Account sign in'}
             className={`hidden sm:inline-flex w-[44px] h-[44px] items-center justify-center transition-colors ${
-              isTransparent ? 'text-[#ffffff] hover:text-[#c9a227]' : 'text-[#0a0a0a] hover:text-[#c9a227]'
+              isTransparent ? 'text-[#ffffff] hover:text-[#c9a227]' : 'text-[#0a0a0a] hover:text-[#72561e]'
             }`}
           >
-            <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="8" r="4" />
               <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
             </svg>
@@ -225,7 +189,7 @@ export function SiteHeader() {
             <span className="sr-only">Open cart (</span>
             <svg
               aria-hidden="true"
-              className="w-6 h-6"
+              className="w-5 h-5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -234,20 +198,20 @@ export function SiteHeader() {
               <path d="M6 7h12l1 13H5L6 7z" />
               <path d="M9 7V6a3 3 0 0 1 6 0v1" />
             </svg>
-            <span
-              className="absolute -top-0.5 -right-0.5 min-w-[20px] h-[20px] px-1 bg-[#c9a227] text-[#000000] text-[11px] font-black leading-none flex items-center justify-center border border-[#000000]"
-            >
-              {totalItems}
-            </span>
-            <span className="sr-only"> items)</span>
+            {totalItems > 0 && (
+              <span className="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] px-1 bg-[#c9a227] text-[#000000] text-[10.5px] font-black leading-none flex items-center justify-center border border-[#000000]">
+                {totalItems}
+              </span>
+            )}
+            <span className="sr-only">{totalItems} items)</span>
           </button>
         </div>
       </div>
 
-      {/* §15.A & §16.3: Plain White Second-Row Dropdown Bar (Centred Black Condensed Caps, NO Images) */}
+      {/* §15.A & §16.3: Plain White Second-Row Dropdown Bar Overlay */}
       {activeMenu === 'beverages' && (
         <div
-          className="hidden min-[1025px]:block w-full bg-[#ffffff] text-[#000000] border-t border-[#e5e0d3] border-b-[3px] border-b-[#000000]"
+          className="hidden min-[1025px]:block absolute left-0 right-0 top-full z-50 w-full bg-[#ffffff] text-[#000000] border-t border-[#e5e0d3] border-b-[2px] border-b-[#000000]"
           onMouseEnter={() => handleEnter('beverages')}
         >
           <div className="ld-container py-4 flex items-center justify-center gap-8 flex-wrap">
@@ -256,7 +220,7 @@ export function SiteHeader() {
                 key={product.slug}
                 href={`/products/${product.slug}`}
                 onClick={() => setActiveMenu(null)}
-                className="font-display text-[17px] tracking-[0.06em] uppercase text-[#0a0a0a] hover:text-[#c9a227] transition-colors"
+                className="font-display text-[17px] tracking-[0.06em] uppercase text-[#0a0a0a] hover:text-[#72561e] transition-colors"
               >
                 {product.name}
               </Link>
@@ -274,7 +238,7 @@ export function SiteHeader() {
 
       {activeMenu === 'merch' && (
         <div
-          className="hidden min-[1025px]:block w-full bg-[#ffffff] text-[#000000] border-t border-[#e5e0d3] border-b-[3px] border-b-[#000000]"
+          className="hidden min-[1025px]:block absolute left-0 right-0 top-full z-50 w-full bg-[#ffffff] text-[#000000] border-t border-[#e5e0d3] border-b-[2px] border-b-[#000000]"
           onMouseEnter={() => handleEnter('merch')}
         >
           <div className="ld-container py-4 flex items-center justify-center gap-6 flex-wrap">

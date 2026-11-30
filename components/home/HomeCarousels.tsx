@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { PRODUCTS } from '@/data/products';
 import { MERCH_ITEMS } from '@/data/merch';
 import { useSite } from '@/components/providers/SiteProvider';
+import { MerchCategoryGraphic } from '@/components/shared/MerchCategoryGraphic';
 
 export function BeverageCarousel({ showShopAllButton = true }: { showShopAllButton?: boolean }) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -58,14 +59,11 @@ export function BeverageCarousel({ showShopAllButton = true }: { showShopAllButt
             <Link
               key={product.id}
               href={`/products/${product.slug}`}
-              className="group w-[280px] sm:w-[300px] lg:w-auto shrink-0 snap-start border-[3px] border-[#000000] bg-[#ffffff] flex flex-col justify-between transition-transform duration-150 hover:-translate-y-1"
+              className="group w-[260px] sm:w-[275px] lg:w-full max-w-[290px] mx-auto shrink-0 snap-start bg-[#ffffff] flex flex-col justify-between transition-transform duration-150 hover:-translate-y-1"
             >
-              <div
-                className="relative h-[340px] flex items-center justify-center p-6 border-b-[3px] border-[#000000]"
-                style={{ backgroundColor: '#f4f1ea' }}
-              >
+              <div className="relative h-[300px] flex items-center justify-center p-4 bg-[#ffffff]">
                 {product.badge && (
-                  <span className="absolute top-3 left-3 bg-[#e2231a] text-[#ffffff] px-2.5 py-1 text-[11px] font-black tracking-[0.09em] uppercase">
+                  <span className="absolute top-2 left-2 bg-[#e2231a] text-[#ffffff] px-2.5 py-1 text-[11px] font-black tracking-[0.09em] uppercase">
                     {product.badge}
                   </span>
                 )}
@@ -77,19 +75,19 @@ export function BeverageCarousel({ showShopAllButton = true }: { showShopAllButt
                     width={260}
                     height={336}
                     loading="lazy"
-                    className="h-[265px] w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+                    className="h-[275px] w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                   />
                 </picture>
               </div>
 
-              <div className="p-5 space-y-1.5">
-                <h3 className="ld-h3 text-[#000000] group-hover:text-[#8a6d35] transition-colors">
+              <div className="pt-3 pb-2 px-2 text-center space-y-1">
+                <h3 className="ld-h3 text-[#000000] group-hover:text-[#72561e] transition-colors">
                   {product.name}
                 </h3>
-                <p className="text-[12px] font-black tracking-[0.14em] uppercase text-[#72561e]">
+                <p className="text-[11.5px] font-black tracking-[0.14em] uppercase text-[#72561e]">
                   ENERGY
                 </p>
-                <p className="text-[13.5px] font-semibold text-[#151515] uppercase tracking-[0.04em]">
+                <p className="text-[13px] font-semibold text-[#151515] uppercase tracking-[0.04em]">
                   5 CALORIES PER 12 OZ CAN
                 </p>
               </div>
@@ -159,30 +157,12 @@ export function MerchCarousel() {
               >
                 <Link
                   href={`/products/${item.slug}`}
-                  className={`relative h-[280px] flex flex-col items-center justify-center p-6 border-b-[3px] border-[#000000] ${
-                    darkTile ? 'bg-[#000000] text-[#ffffff]' : 'bg-[#ffffff] text-[#000000]'
-                  }`}
+                  className="relative h-[260px] overflow-hidden border-b-[3px] border-[#000000] block"
                 >
-                  <span className="absolute top-3 left-3 bg-[#c9a227] text-[#000000] px-2.5 py-1 text-[11px] font-black tracking-[0.09em] uppercase">
+                  <span className="absolute top-3 left-3 z-10 bg-[#c9a227] text-[#000000] px-2.5 py-1 text-[11px] font-black tracking-[0.09em] uppercase">
                     {item.status}
                   </span>
-                  <picture>
-                    <source
-                      srcSet={darkTile ? '/images/logo-white-300.webp' : '/images/logo-black-300.webp'}
-                      type="image/webp"
-                    />
-                    <img
-                      src={darkTile ? '/images/logo-white.png' : '/images/logo-black.png'}
-                      alt={`61st Sec ${item.name}`}
-                      width={300}
-                      height={90}
-                      loading="lazy"
-                      className="h-[46px] w-auto min-w-[110px] object-contain"
-                    />
-                  </picture>
-                  <span className="mt-4 text-[12px] font-black uppercase tracking-[0.18em] opacity-75">
-                    {item.category}
-                  </span>
+                  <MerchCategoryGraphic item={item} dark={darkTile} size="card" />
                 </Link>
 
                 <div className="p-5 space-y-4">
