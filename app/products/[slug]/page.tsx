@@ -1,6 +1,7 @@
 // ============================================================
 // 61st Sec — Product Page Router (/products/[slug])
 // Renders the 4 Sparkling Energy flavours (§15.C / §16.2) OR Merch PDP template (§15.D).
+// When BEVERAGE_ONSITE_SALES is false, BeverageOnsitePurchase is not imported or bundled.
 // ============================================================
 
 import type { Metadata } from 'next';
@@ -71,15 +72,22 @@ export default async function ProductPage({
       { name: beverage.name, path: `/products/${beverage.slug}` },
     ]);
 
+    if (SITE_CONFIG.BEVERAGE_ONSITE_SALES) {
+      return (
+        <>
+          <JsonLd data={getProductSchema(beverage)} />
+          <JsonLd data={breadcrumb} />
+          <BeverageOnsitePurchase product={beverage} />
+          <SustainabilityBanner />
+        </>
+      );
+    }
+
     return (
       <>
         <JsonLd data={getProductSchema(beverage)} />
         <JsonLd data={breadcrumb} />
-        {SITE_CONFIG.BEVERAGE_ONSITE_SALES ? (
-          <BeverageOnsitePurchase product={beverage} />
-        ) : (
-          <BeveragePdpClient product={beverage} />
-        )}
+        <BeveragePdpClient product={beverage} />
         <SustainabilityBanner />
       </>
     );

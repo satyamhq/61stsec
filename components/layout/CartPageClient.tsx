@@ -27,11 +27,16 @@ export function CartPageClient() {
 
         {cartItems.length === 0 ? (
           <div className="border-[3px] border-[#000000] bg-[#f4f1ea] p-12 text-center space-y-5">
-            <img
-              src="/images/logo-black.png"
-              alt="61st Sec wordmark"
-              className="h-[48px] w-auto min-w-[110px] mx-auto object-contain"
-            />
+            <picture>
+              <source srcSet="/images/logo-black-300.webp" type="image/webp" />
+              <img
+                src="/images/logo-black.png"
+                alt="61st Sec wordmark"
+                width={300}
+                height={88}
+                className="h-[48px] w-auto min-w-[110px] mx-auto object-contain"
+              />
+            </picture>
             <h2 className="ld-h3">Your cart is dead empty.</h2>
             <p className="text-[16px] text-[#6b6b6b] max-w-[460px] mx-auto">
               Explore our four Sparkling Energy flavours or join the Merch waitlist for Batch 1 apparel drops.

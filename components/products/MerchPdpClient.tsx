@@ -1,11 +1,10 @@
 // ============================================================
-// 61st Sec — Reusable Merch Product Template (§8.3 & §15.D)
-// Breadcrumb Home > Merch > [Name], left vertical thumbnail strip + zoom modal,
-// right: name, price placeholder, size selector, full-width outlined ADD TO CART (Coming Soon), DESCRIPTION/DETAILS tabs.
+// 61st Sec — Reusable Merch Product Template (§8.3, §15.D, F1, §7 Mobile)
+// Zero [[PRICE]] tokens rendered; Coming Soon state with Notify Me + Zoom modal.
 // ============================================================
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import type { MerchCategoryItem } from '@/data/merch';
 import { useSite } from '@/components/providers/SiteProvider';
@@ -19,6 +18,15 @@ export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
   const [activeTab, setActiveTab] = useState<'description' | 'details'>('description');
   const [zoomOpen, setZoomOpen] = useState(false);
 
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomOpen]);
+
   const previewDark = activeThumb === 'dark';
 
   return (
@@ -30,7 +38,7 @@ export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
         <span className="text-[#000000]">{item.name}</span>
       </div>
 
-      <div className="ld-container py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div className="ld-container py-10 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
         {/* Left: Vertical Thumbnail Strip + Large Image with Zoom Icon */}
         <div className="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-4">
           <div className="flex sm:flex-col gap-3">
@@ -48,17 +56,25 @@ export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
                     : 'border border-[#000000]'
                 }`}
               >
-                <img
-                  src={variant === 'dark' ? '/images/logo-white.png' : '/images/logo-black.png'}
-                  alt=""
-                  className="w-full h-auto object-contain"
-                />
+                <picture>
+                  <source
+                    srcSet={variant === 'dark' ? '/images/logo-white-300.webp' : '/images/logo-black-300.webp'}
+                    type="image/webp"
+                  />
+                  <img
+                    src={variant === 'dark' ? '/images/logo-white.png' : '/images/logo-black.png'}
+                    alt=""
+                    width={300}
+                    height={90}
+                    className="w-full h-auto object-contain"
+                  />
+                </picture>
               </button>
             ))}
           </div>
 
           <div
-            className={`relative flex-1 min-h-[420px] sm:min-h-[540px] border-[3px] border-[#000000] flex flex-col items-center justify-center p-10 ${
+            className={`relative flex-1 min-h-[380px] sm:min-h-[540px] border-[3px] border-[#000000] flex flex-col items-center justify-center p-10 ${
               previewDark ? 'bg-[#000000] text-[#ffffff]' : 'bg-[#f4f1ea] text-[#000000]'
             }`}
           >
@@ -69,29 +85,41 @@ export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
               type="button"
               onClick={() => setZoomOpen(true)}
               aria-label="Zoom merch preview"
-              className="absolute top-4 right-4 w-10 h-10 bg-[#ffffff] text-[#000000] border-2 border-[#000000] flex items-center justify-center hover:bg-[#c9a227] cursor-pointer"
+              className="absolute top-4 right-4 w-11 h-11 bg-[#ffffff] text-[#000000] border-2 border-[#000000] flex items-center justify-center hover:bg-[#c9a227] cursor-pointer"
             >
               ⊕
             </button>
-            <img
-              src={previewDark ? '/images/logo-white.png' : '/images/logo-black.png'}
-              alt={`61st Sec ${item.name}`}
-              className="h-[72px] w-auto min-w-[110px] object-contain"
-            />
+            <picture>
+              <source
+                srcSet={previewDark ? '/images/logo-white-300.webp' : '/images/logo-black-300.webp'}
+                type="image/webp"
+              />
+              <img
+                src={previewDark ? '/images/logo-white.png' : '/images/logo-black.png'}
+                alt={`61st Sec ${item.name}`}
+                width={300}
+                height={90}
+                className="h-[72px] w-auto min-w-[110px] object-contain"
+              />
+            </picture>
             <p className="mt-4 text-[13px] font-black uppercase tracking-[0.18em] opacity-75">
               Batch 1 Merch Preview — Coming Soon
             </p>
           </div>
         </div>
 
-        {/* Right: Name, Price, Size Selector (sold-out struck through), ADD TO CART, Tabs (§15.D) */}
+        {/* Right: Name, Status (F1: no price element when null), Size Selector, NOTIFY ME, Tabs */}
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-2">
             <p className="ld-kicker">61ST SEC MERCH · COMING SOON</p>
             <h1 className="ld-h1-page text-[44px]">{item.name}</h1>
-            <p className="font-display text-[26px] text-[#000000]">
-              {item.priceLabel} <span className="text-[14px] font-sans font-bold text-[#6b6b6b]">(Announced at launch)</span>
-            </p>
+            {item.price !== null ? (
+              <p className="font-display text-[26px] text-[#000000]">${item.price.toFixed(2)}</p>
+            ) : (
+              <p className="text-[14.5px] font-bold uppercase tracking-[0.08em] text-[#6b6b6b]">
+                Coming Soon — Join waitlist for drop alert
+              </p>
+            )}
           </div>
 
           {/* Size Selector (Coming Soon / struck-through state per §15.D) */}
@@ -105,7 +133,7 @@ export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
                   key={size}
                   type="button"
                   onClick={() => setSelectedSize(size)}
-                  className={`min-w-[56px] h-[44px] px-3 border text-[13px] font-bold uppercase line-through cursor-pointer ${
+                  className={`min-w-[56px] min-h-[44px] px-3 border text-[13px] font-bold uppercase line-through cursor-pointer ${
                     selectedSize === size
                       ? 'border-[#000000] bg-[#f4f1ea] text-[#000000]'
                       : 'border-[#e5e0d3] text-[#6b6b6b]'
@@ -117,14 +145,14 @@ export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
             </div>
           </div>
 
-          {/* Full-width outlined ADD TO CART (honest Coming Soon) + NOTIFY ME */}
+          {/* Honest Coming Soon CTA + NOTIFY ME */}
           <div className="space-y-3 pt-2">
             <button
               type="button"
               disabled
               className="ld-btn ld-btn-outline w-full"
             >
-              COMING SOON — ADD TO CART DISABLED
+              COMING SOON
             </button>
             <button
               type="button"
@@ -150,7 +178,7 @@ export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`pb-3 font-display text-[18px] uppercase tracking-[0.06em] border-b-[3px] transition-colors cursor-pointer ${
+                  className={`pb-3 min-h-[44px] font-display text-[18px] uppercase tracking-[0.06em] border-b-[3px] transition-colors cursor-pointer ${
                     activeTab === tab
                       ? 'border-[#000000] text-[#000000]'
                       : 'border-transparent text-[#6b6b6b]'
@@ -183,21 +211,30 @@ export function MerchPdpClient({ item }: { item: MerchCategoryItem }) {
           role="dialog"
           aria-modal="true"
           aria-label="Zoomed merch preview"
+          onClick={() => setZoomOpen(false)}
         >
-          <div className="relative max-w-[780px] w-full bg-[#000000] border-[3px] border-[#ffffff] p-12 text-center space-y-6">
+          <div
+            className="relative max-w-[780px] w-full bg-[#000000] border-[3px] border-[#ffffff] p-12 text-center space-y-6"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               type="button"
               onClick={() => setZoomOpen(false)}
               aria-label="Close zoom preview"
-              className="absolute top-4 right-4 w-10 h-10 bg-[#ffffff] text-[#000000] flex items-center justify-center font-bold cursor-pointer"
+              className="absolute top-4 right-4 w-11 h-11 bg-[#ffffff] text-[#000000] flex items-center justify-center font-bold cursor-pointer hover:bg-[#c9a227]"
             >
               ✕
             </button>
-            <img
-              src="/images/logo-white.png"
-              alt={`61st Sec ${item.name} zoomed preview`}
-              className="max-h-[160px] w-auto mx-auto object-contain"
-            />
+            <picture>
+              <source srcSet="/images/logo-white.webp" type="image/webp" />
+              <img
+                src="/images/logo-white.png"
+                alt={`61st Sec ${item.name} zoomed preview`}
+                width={900}
+                height={277}
+                className="max-h-[160px] w-auto mx-auto object-contain"
+              />
+            </picture>
             <p className="text-[14px] uppercase tracking-[0.14em] text-[#f4f1ea]">
               {item.name} — Coming Soon
             </p>

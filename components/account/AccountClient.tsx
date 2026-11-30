@@ -22,11 +22,16 @@ export function AccountLoginClient({ mode = 'login' }: { mode?: 'login' | 'regis
   if (accountSession) {
     return (
       <div className="max-w-[460px] mx-auto border-[3px] border-[#000000] bg-[#ffffff] p-8 sm:p-10 text-center space-y-5 ld-hard-shadow">
-        <img
-          src="/images/logo-black.png"
-          alt="61st Sec wordmark"
-          className="h-[44px] w-auto min-w-[110px] mx-auto object-contain"
-        />
+        <picture>
+          <source srcSet="/images/logo-black-300.webp" type="image/webp" />
+          <img
+            src="/images/logo-black.png"
+            alt="61st Sec wordmark"
+            width={300}
+            height={88}
+            className="h-[44px] w-auto min-w-[110px] mx-auto object-contain"
+          />
+        </picture>
         <h1 className="ld-h3">SIGNED IN AS {accountSession.email}</h1>
         <p className="text-[14.5px] text-[#6b6b6b]">
           Account preview active. Customer accounts go fully live at store launch.
@@ -85,11 +90,16 @@ export function AccountLoginClient({ mode = 'login' }: { mode?: 'login' | 'regis
   return (
     <div className="max-w-[460px] mx-auto border-[3px] border-[#000000] bg-[#ffffff] p-8 sm:p-10 space-y-6 ld-hard-shadow">
       <div className="text-center space-y-3">
-        <img
-          src="/images/logo-black.png"
-          alt="61st Sec wordmark"
-          className="h-[44px] w-auto min-w-[110px] mx-auto object-contain"
-        />
+        <picture>
+          <source srcSet="/images/logo-black-300.webp" type="image/webp" />
+          <img
+            src="/images/logo-black.png"
+            alt="61st Sec wordmark"
+            width={300}
+            height={88}
+            className="h-[44px] w-auto min-w-[110px] mx-auto object-contain"
+          />
+        </picture>
         <h1 className="ld-h2 text-[38px]">
           {mode === 'login' ? 'SIGN IN' : 'CREATE ACCOUNT'}
         </h1>

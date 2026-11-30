@@ -46,7 +46,17 @@ export default function DeathToPlasticPage() {
                 key={p.slug}
                 className="border-[3px] border-[#000000] bg-[#f4f1ea] p-4 flex items-center justify-center"
               >
-                <img src={p.image} alt={p.alt} className="h-[220px] w-auto object-contain" />
+                <picture>
+                  <source srcSet={p.cardWebp} type="image/webp" />
+                  <img
+                    src={p.image}
+                    alt={p.alt}
+                    width={260}
+                    height={336}
+                    loading="lazy"
+                    className="h-[220px] w-auto object-contain"
+                  />
+                </picture>
               </div>
             ))}
           </div>

@@ -10,11 +10,16 @@ export default function NotFound() {
   return (
     <section className="bg-[#000000] text-[#ffffff] py-20 lg:py-28">
       <div className="ld-container text-center space-y-8">
-        <img
-          src="/images/logo-white.png"
-          alt="61st Sec white wordmark"
-          className="h-[56px] w-auto min-w-[110px] mx-auto object-contain"
-        />
+        <picture>
+          <source srcSet="/images/logo-white-300.webp" type="image/webp" />
+          <img
+            src="/images/logo-white.png"
+            alt="61st Sec white wordmark"
+            width={300}
+            height={92}
+            className="h-[56px] w-auto min-w-[110px] mx-auto object-contain"
+          />
+        </picture>
         <p className="ld-kicker">ERROR 404</p>
         <h1 className="ld-h1-hero text-[#ffffff]">THIS PAGE IS DEAD.</h1>
         <p className="text-[18px] text-[#f4f1ea] max-w-[560px] mx-auto">
@@ -28,11 +33,16 @@ export default function NotFound() {
               href={`/products/${p.slug}`}
               className="border-2 border-[#ffffff]/40 hover:border-[#c9a227] p-4 bg-[#0a0a0a] transition-colors"
             >
-              <img
-                src={p.image}
-                alt={p.alt}
-                className="h-[170px] w-auto mx-auto object-contain"
-              />
+              <picture>
+                <source srcSet={p.cardWebp} type="image/webp" />
+                <img
+                  src={p.image}
+                  alt={p.alt}
+                  width={260}
+                  height={336}
+                  className="h-[170px] w-auto mx-auto object-contain"
+                />
+              </picture>
               <p className="font-display text-[18px] uppercase text-[#ffffff] mt-2">
                 {p.name}
               </p>

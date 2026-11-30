@@ -1,6 +1,7 @@
 // ============================================================
 // 61st Sec — Central Site Configuration (§1, §15, §16)
-// Single source of truth for brand facts, socials, flags & placeholders.
+// Single source of truth for brand facts, socials & flags.
+// Zero placeholder tokens ([[...]]) ever shipped to client payloads.
 // ============================================================
 
 export interface SocialLink {
@@ -22,14 +23,6 @@ const resolvedSiteUrl =
     ? rawEnvSiteUrl.replace(/\/$/, '')
     : 'https://61stsec.com';
 
-export const PLACEHOLDERS = {
-  PRICE: '[[PRICE]]',
-  SUBSCRIBE_DISCOUNT: '[[SUBSCRIBE_DISCOUNT]]',
-  NUTRITION: '[[NUTRITION]]',
-  AMAZON_URL: '[[AMAZON_URL]]',
-  FREE_SHIPPING_THRESHOLD: '[[FREE_SHIPPING_THRESHOLD]]',
-} as const;
-
 export const SITE_CONFIG = {
   brandName: '61st Sec',
   brandSlug: '61stsec',
@@ -43,7 +36,7 @@ export const SITE_CONFIG = {
 
   // §16.2: Toggle to true to switch Beverage PDPs from Amazon/Store Locator (§15.C)
   // to on-site pack/subscribe/Add-to-Cart (§9). Default is false (§15.C).
-  BEVERAGE_ONSITE_SALES: false,
+  BEVERAGE_ONSITE_SALES: false as boolean,
 
   // §15.H & §16.3: Inter-section marquee ticker stays OFF by default.
   SHOW_INTERSECTION_MARQUEE: false,

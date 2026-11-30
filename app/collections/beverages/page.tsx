@@ -14,7 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Shop all 4 flavours of 61st Sec Sparkling Energy: Blood Zero, Tropical Terror, Subliminal Lime, and Orange Horror. 5 calories, zero sugar, 100mg caffeine.',
   path: '/collections/beverages',
-  image: '/og-image.png',
+  image: '/og-image.jpg',
   imageAlt: '61st Sec Sparkling Energy Beverages Lineup',
 });
 
@@ -39,9 +39,13 @@ export default function BeveragesCollectionPage() {
 
           <div className="lg:col-span-6">
             <picture>
-              <source srcSet="/images/hero-cover.webp" type="image/webp" />
+              <source
+                srcSet="/images/hero-cover-390.webp 390w, /images/hero-cover-768.webp 768w, /images/hero-cover-1440.webp 1440w"
+                sizes="(max-width: 1023px) 100vw, 50vw"
+                type="image/webp"
+              />
               <img
-                src="/images/hero-cover.png"
+                src="/images/hero-cover-1440.webp"
                 alt="61st Sec Sparkling Energy banner"
                 width={2320}
                 height={464}

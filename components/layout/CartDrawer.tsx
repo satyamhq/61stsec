@@ -1,7 +1,6 @@
 // ============================================================
-// 61st Sec — Slide-Over Cart Drawer (§10 & §15.D)
-// 420px wide (full-width mobile), Esc/overlay close, "YOUR CART" header,
-// free-shipping bar omitted when threshold null, grey "BUT WAIT, THERE'S MORE!" upsell.
+// 61st Sec — Slide-Over Cart Drawer (§10, §15.D, F1, §7.6 Mobile)
+// Zero [[PRICE]] tokens rendered; >=44px tap targets; full-width mobile + safe-area padding.
 // ============================================================
 'use client';
 
@@ -43,9 +42,9 @@ export function CartDrawer() {
         aria-hidden="true"
       />
 
-      <aside className="relative z-10 w-full sm:w-[420px] max-w-full bg-[#ffffff] text-[#0a0a0a] h-full flex flex-col border-l-[3px] border-[#000000]">
+      <aside className="relative z-10 w-full sm:w-[420px] max-w-full bg-[#ffffff] text-[#0a0a0a] h-full flex flex-col border-l-[3px] border-[#000000] pb-[env(safe-area-inset-bottom)]">
         {/* Header */}
-        <div className="px-6 py-5 border-b-[3px] border-[#000000] flex items-center justify-between">
+        <div className="px-6 py-4 border-b-[3px] border-[#000000] flex items-center justify-between">
           <h2 className="font-display text-[28px] leading-none uppercase text-[#000000]">
             YOUR CART ({totalItems})
           </h2>
@@ -53,7 +52,7 @@ export function CartDrawer() {
             type="button"
             onClick={closeCart}
             aria-label="Close cart"
-            className="w-10 h-10 border-2 border-[#000000] flex items-center justify-center text-[#000000] hover:bg-[#c9a227] transition-colors cursor-pointer"
+            className="w-11 h-11 border-2 border-[#000000] flex items-center justify-center text-[#000000] hover:bg-[#c9a227] transition-colors cursor-pointer"
           >
             ✕
           </button>
@@ -69,14 +68,19 @@ export function CartDrawer() {
         )}
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto flex flex-col justify-between">
+        <div className="flex-1 overflow-y-auto overscroll-contain flex flex-col justify-between">
           {cartItems.length === 0 ? (
             <div className="p-8 text-center space-y-5 my-auto">
-              <img
-                src="/images/logo-black.png"
-                alt="61st Sec wordmark"
-                className="h-[44px] w-auto min-w-[110px] mx-auto object-contain"
-              />
+              <picture>
+                <source srcSet="/images/logo-black-300.webp" type="image/webp" />
+                <img
+                  src="/images/logo-black.png"
+                  alt="61st Sec wordmark"
+                  width={300}
+                  height={88}
+                  className="h-[44px] w-auto min-w-[110px] mx-auto object-contain"
+                />
+              </picture>
               <p className="font-display text-[28px] leading-none uppercase text-[#000000]">
                 Your cart is dead empty.
               </p>
@@ -107,6 +111,8 @@ export function CartDrawer() {
                     <img
                       src={item.image}
                       alt={item.name}
+                      width={260}
+                      height={336}
                       className="h-full w-auto object-contain"
                     />
                   </div>
@@ -120,22 +126,22 @@ export function CartDrawer() {
                         type="button"
                         onClick={() => removeItem(item.id, item.variant)}
                         aria-label={`Remove ${item.name}`}
-                        className="text-[12px] font-bold uppercase text-[#6b6b6b] hover:text-[#b00020] cursor-pointer"
+                        className="min-h-[44px] px-2 text-[12px] font-bold uppercase text-[#6b6b6b] hover:text-[#b00020] cursor-pointer"
                       >
                         Remove
                       </button>
                     </div>
                     <p className="text-[13px] text-[#6b6b6b] mt-0.5">{item.variant}</p>
-                    <p className="text-[14px] font-bold mt-1">
-                      {item.price !== null ? `$${item.price.toFixed(2)}` : 'Price announced at launch'}
-                    </p>
+                    {item.price !== null && (
+                      <p className="text-[14px] font-bold mt-1">${item.price.toFixed(2)}</p>
+                    )}
 
                     <div className="mt-3 inline-flex items-center border-2 border-[#000000]">
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, item.variant, item.quantity - 1)}
                         aria-label="Decrease quantity"
-                        className="w-9 h-9 flex items-center justify-center font-bold hover:bg-[#f4f1ea] cursor-pointer"
+                        className="w-11 h-11 flex items-center justify-center font-bold hover:bg-[#f4f1ea] cursor-pointer"
                       >
                         −
                       </button>
@@ -146,7 +152,7 @@ export function CartDrawer() {
                         type="button"
                         onClick={() => updateQuantity(item.id, item.variant, item.quantity + 1)}
                         aria-label="Increase quantity"
-                        className="w-9 h-9 flex items-center justify-center font-bold hover:bg-[#f4f1ea] cursor-pointer"
+                        className="w-11 h-11 flex items-center justify-center font-bold hover:bg-[#f4f1ea] cursor-pointer"
                       >
                         +
                       </button>
@@ -157,7 +163,7 @@ export function CartDrawer() {
             </div>
           )}
 
-          {/* §15.D: Bottom Grey "BUT WAIT, THERE'S MORE!" Upsell Carousel */}
+          {/* §15.D: Bottom Grey "BUT WAIT, THERE'S MORE!" Upsell Carousel (F1: no [[PRICE]]) */}
           <div className="bg-[#f4f1ea] border-t border-[#e5e0d3] p-6 space-y-4">
             <p className="font-display text-[22px] leading-none uppercase text-[#000000]">
               BUT WAIT, THERE&apos;S MORE!
@@ -170,17 +176,22 @@ export function CartDrawer() {
                 >
                   <div className="space-y-2">
                     <div className="h-[88px] bg-[#000000] flex items-center justify-center p-3">
-                      <img
-                        src="/images/logo-white.png"
-                        alt={`61st Sec ${merch.name}`}
-                        className="h-[24px] w-auto object-contain"
-                      />
+                      <picture>
+                        <source srcSet="/images/logo-white-300.webp" type="image/webp" />
+                        <img
+                          src="/images/logo-white.png"
+                          alt={`61st Sec ${merch.name}`}
+                          width={300}
+                          height={92}
+                          className="h-[24px] w-auto object-contain"
+                        />
+                      </picture>
                     </div>
                     <p className="font-display text-[16px] leading-tight uppercase">
                       {merch.name}
                     </p>
-                    <p className="text-[11px] font-black uppercase tracking-[0.08em] text-[#8a6d35]">
-                      COMING SOON · {merch.priceLabel}
+                    <p className="text-[11px] font-black uppercase tracking-[0.08em] text-[#72561e]">
+                      COMING SOON
                     </p>
                   </div>
                   <button
@@ -193,7 +204,7 @@ export function CartDrawer() {
                         productSlug: merch.slug,
                       })
                     }
-                    className="w-full h-[38px] border border-[#000000] font-display text-[13px] tracking-[0.06em] uppercase hover:bg-[#000000] hover:text-[#ffffff] transition-colors cursor-pointer"
+                    className="w-full min-h-[44px] border border-[#000000] font-display text-[13px] tracking-[0.06em] uppercase hover:bg-[#000000] hover:text-[#ffffff] transition-colors cursor-pointer"
                   >
                     NOTIFY ME
                   </button>
@@ -208,7 +219,7 @@ export function CartDrawer() {
           <div className="p-6 border-t-[3px] border-[#000000] bg-[#ffffff] space-y-3">
             <div className="flex items-center justify-between text-[15px] font-bold">
               <span className="uppercase tracking-[0.06em]">Subtotal</span>
-              <span>{subtotal !== null ? `$${subtotal.toFixed(2)}` : 'Price announced at launch'}</span>
+              <span>{subtotal !== null ? `$${subtotal.toFixed(2)}` : 'Announced at launch'}</span>
             </div>
             <button
               type="button"
@@ -221,14 +232,14 @@ export function CartDrawer() {
               <Link
                 href="/cart"
                 onClick={closeCart}
-                className="underline font-semibold hover:text-[#c9a227]"
+                className="min-h-[44px] inline-flex items-center underline font-semibold hover:text-[#c9a227]"
               >
                 View full cart
               </Link>
               <button
                 type="button"
                 onClick={closeCart}
-                className="underline font-semibold hover:text-[#c9a227] cursor-pointer"
+                className="min-h-[44px] inline-flex items-center underline font-semibold hover:text-[#c9a227] cursor-pointer"
               >
                 or continue shopping
               </button>

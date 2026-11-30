@@ -1,7 +1,6 @@
 // ============================================================
-// 61st Sec — Merch Collection Client (§1, §8.3, §15.D)
-// Hero carousel, category tabs, OPEN FILTER -> right-side Filter Drawer,
-// Sort dropdown, Coming Soon merch category tiles (no invented merch photos or prices).
+// 61st Sec — Merch Collection Client (§1, §8.3, §15.D, F1, §7 Mobile)
+// Zero [[PRICE]] tokens rendered; honest Coming Soon + Notify Me state.
 // ============================================================
 'use client';
 
@@ -17,6 +16,11 @@ export function MerchStoreClient() {
   const { openNotifyModal } = useSite();
 
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [sortBy, setSortBy] = useState<'featured' | 'az' | 'za'>('featured');
+  const [filterOpen, setFilterOpen] = useState(false);
+  const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
+  const [selectedColors, setSelectedColors] = useState<string[]>([]);
+  const [heroIdx, setHeroIdx] = useState(0);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
@@ -25,12 +29,15 @@ export function MerchStoreClient() {
     });
     return () => cancelAnimationFrame(id);
   }, []);
-  const [sortBy, setSortBy] = useState<'featured' | 'az' | 'za'>('featured');
-  const [filterOpen, setFilterOpen] = useState(false);
-  const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
-  const [selectedColors, setSelectedColors] = useState<string[]>([]);
-  const [priceCap, setPriceCap] = useState(100);
-  const [heroIdx, setHeroIdx] = useState(0);
+
+  useEffect(() => {
+    if (!filterOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFilterOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [filterOpen]);
 
   const heroSlides = [
     {
@@ -41,7 +48,7 @@ export function MerchStoreClient() {
     {
       kicker: 'DEATH TO DROWSY',
       title: 'SIGN UP FOR MERCH DROPS',
-      sub: 'No fake stock or placeholder drops. Join the waitlist and get notified the second Batch 1 opens.',
+      sub: 'Join the waitlist and get notified the second Batch 1 opens.',
     },
   ];
 
@@ -81,7 +88,7 @@ export function MerchStoreClient() {
     <>
       {/* Merch Hero Carousel (§15.D) */}
       <section className="relative bg-[#000000] text-[#ffffff] border-b-[3px] border-[#000000]">
-        <div className="ld-container py-16 sm:py-24 flex flex-col items-start justify-between gap-6 min-h-[340px]">
+        <div className="ld-container py-14 sm:py-24 flex flex-col items-start justify-between gap-6 min-h-[320px]">
           <div className="space-y-4 max-w-[740px]">
             <p className="ld-kicker">{heroSlides[heroIdx].kicker}</p>
             <h1 className="ld-h1-page text-[#ffffff]">{heroSlides[heroIdx].title}</h1>
@@ -101,26 +108,30 @@ export function MerchStoreClient() {
             >
               NOTIFY ME AT LAUNCH
             </button>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               {heroSlides.map((_, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setHeroIdx(idx)}
                   aria-label={`Merch banner slide ${idx + 1}`}
-                  className={`w-8 h-2 border border-[#ffffff] cursor-pointer ${
-                    heroIdx === idx ? 'bg-[#c9a227] border-[#c9a227]' : 'bg-transparent'
-                  }`}
-                />
+                  className="w-11 h-11 flex items-center justify-center cursor-pointer"
+                >
+                  <span
+                    className={`w-8 h-2.5 border border-[#ffffff] block ${
+                      heroIdx === idx ? 'bg-[#c9a227] border-[#c9a227]' : 'bg-transparent'
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Category Tab Row (§15.D) */}
+      {/* Category Tab Row (§15.D & >=44px touch targets) */}
       <div className="bg-[#ffffff] border-b border-[#e5e0d3]">
-        <div className="ld-container py-4 flex items-center gap-4 overflow-x-auto">
+        <div className="ld-container py-3 flex items-center gap-2.5 overflow-x-auto">
           {SITE_CONFIG.merchCategories.map((cat) => {
             const active = selectedCategory === cat.slug;
             return (
@@ -128,7 +139,7 @@ export function MerchStoreClient() {
                 key={cat.slug}
                 type="button"
                 onClick={() => handleCategoryChange(cat.slug)}
-                className={`font-display text-[16px] uppercase tracking-[0.06em] whitespace-nowrap px-3 py-1.5 border transition-colors cursor-pointer ${
+                className={`font-display text-[15px] uppercase tracking-[0.06em] whitespace-nowrap px-4 min-h-[44px] border transition-colors cursor-pointer ${
                   active
                     ? 'bg-[#000000] text-[#ffffff] border-[#000000]'
                     : 'bg-[#ffffff] text-[#0a0a0a] border-[#e5e0d3] hover:border-[#000000]'
@@ -166,7 +177,7 @@ export function MerchStoreClient() {
                 id="merch-sort"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as 'featured' | 'az' | 'za')}
-                className="h-[44px] border-2 border-[#000000] bg-[#ffffff] px-3 text-[14px] font-bold"
+                className="h-[44px] border-2 border-[#000000] bg-[#ffffff] px-3 text-[16px] font-bold"
               >
                 <option value="featured">Featured</option>
                 <option value="az">Alphabetically, A–Z</option>
@@ -175,7 +186,7 @@ export function MerchStoreClient() {
             </div>
           </div>
 
-          {/* Grid of Merch Category Tiles (§1 & §8.3: Coming Soon, no invented products/photos) */}
+          {/* Grid of Merch Category Tiles (F1: Coming Soon only, NO price element) */}
           {filteredItems.length === 0 ? (
             <div className="border-[3px] border-[#000000] bg-[#f4f1ea] p-12 text-center space-y-4">
               <h2 className="ld-h3">NO MERCH DROPS IN THIS FILTER YET</h2>
@@ -212,11 +223,20 @@ export function MerchStoreClient() {
                       <span className="absolute top-3 left-3 bg-[#c9a227] text-[#000000] px-2.5 py-1 text-[11px] font-black tracking-[0.09em] uppercase">
                         {item.status}
                       </span>
-                      <img
-                        src={dark ? '/images/logo-white.png' : '/images/logo-black.png'}
-                        alt={`61st Sec ${item.name}`}
-                        className="h-[52px] w-auto min-w-[110px] object-contain"
-                      />
+                      <picture>
+                        <source
+                          srcSet={dark ? '/images/logo-white-300.webp' : '/images/logo-black-300.webp'}
+                          type="image/webp"
+                        />
+                        <img
+                          src={dark ? '/images/logo-white.png' : '/images/logo-black.png'}
+                          alt={`61st Sec ${item.name}`}
+                          width={300}
+                          height={90}
+                          loading="lazy"
+                          className="h-[52px] w-auto min-w-[110px] object-contain"
+                        />
+                      </picture>
                       <span className="mt-4 text-[12px] font-black uppercase tracking-[0.2em] opacity-75">
                         {item.category}
                       </span>
@@ -224,11 +244,12 @@ export function MerchStoreClient() {
 
                     <div className="p-6 space-y-4">
                       <div className="space-y-1">
-                        <Link href={`/products/${item.slug}`} className="hover:text-[#c9a227]">
+                        <Link href={`/products/${item.slug}`} className="hover:text-[#72561e] block py-1">
                           <h2 className="ld-h3">{item.name}</h2>
                         </Link>
+                        {/* F1: No price token displayed */}
                         <p className="text-[14px] font-bold text-[#6b6b6b]">
-                          {item.priceLabel} · Announced at launch
+                          Coming Soon
                         </p>
                       </div>
 
@@ -261,7 +282,7 @@ export function MerchStoreClient() {
                         </button>
                         <Link
                           href={`/products/${item.slug}`}
-                          className="text-center text-[12.5px] font-bold uppercase tracking-[0.08em] underline hover:text-[#c9a227]"
+                          className="min-h-[44px] flex items-center justify-center text-[12.5px] font-bold uppercase tracking-[0.08em] underline hover:text-[#72561e]"
                         >
                           VIEW TEMPLATE DETAILS
                         </Link>
@@ -275,7 +296,7 @@ export function MerchStoreClient() {
         </div>
       </section>
 
-      {/* Right-Side Filter Drawer (§15.D) */}
+      {/* Right-Side Filter Drawer (§15.D, full width on mobile, Esc closes) */}
       {filterOpen && (
         <div
           className="fixed inset-0 z-50 flex justify-end"
@@ -288,7 +309,7 @@ export function MerchStoreClient() {
             onClick={() => setFilterOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-full sm:w-[390px] bg-[#ffffff] text-[#0a0a0a] h-full border-l-[3px] border-[#000000] flex flex-col justify-between overflow-y-auto">
+          <aside className="relative z-10 w-full sm:w-[390px] bg-[#ffffff] text-[#0a0a0a] h-full border-l-[3px] border-[#000000] flex flex-col justify-between overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]">
             <div className="p-6 space-y-7">
               <div className="flex items-center justify-between border-b-[3px] border-[#000000] pb-4">
                 <h2 className="font-display text-[28px] leading-none uppercase">FILTER</h2>
@@ -296,49 +317,40 @@ export function MerchStoreClient() {
                   type="button"
                   onClick={() => setFilterOpen(false)}
                   aria-label="Close filter drawer"
-                  className="w-10 h-10 border-2 border-[#000000] flex items-center justify-center cursor-pointer"
+                  className="w-11 h-11 border-2 border-[#000000] flex items-center justify-center cursor-pointer hover:bg-[#c9a227]"
                 >
                   ✕
                 </button>
               </div>
 
               {/* Sort By Radios */}
-              <div className="space-y-2.5">
-                <p className="text-[12.5px] font-black uppercase tracking-[0.14em]">SORT BY</p>
+              <div className="space-y-1">
+                <p className="text-[12.5px] font-black uppercase tracking-[0.14em] pb-1">SORT BY</p>
                 {[
                   { val: 'featured' as const, label: 'Featured' },
                   { val: 'az' as const, label: 'Alphabetically, A–Z' },
                   { val: 'za' as const, label: 'Alphabetically, Z–A' },
                 ].map((opt) => (
-                  <label key={opt.val} className="flex items-center gap-3 text-[14.5px] cursor-pointer">
+                  <label key={opt.val} className="flex items-center gap-3 min-h-[44px] text-[15px] cursor-pointer">
                     <input
                       type="radio"
                       name="drawer-sort"
                       checked={sortBy === opt.val}
                       onChange={() => setSortBy(opt.val)}
-                      className="accent-[#000000]"
+                      className="w-4 h-4 accent-[#000000]"
                     />
                     <span>{opt.label}</span>
                   </label>
                 ))}
               </div>
 
-              {/* Shop by Price Slider (Placeholder) */}
-              <div className="space-y-2">
+              {/* Shop by Price (F1: no [[PRICE]] token) */}
+              <div className="space-y-2 border-t border-[#e5e0d3] pt-4">
                 <p className="text-[12.5px] font-black uppercase tracking-[0.14em]">
-                  SHOP BY PRICE ([[PRICE]])
+                  SHOP BY PRICE
                 </p>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={priceCap}
-                  onChange={(e) => setPriceCap(Number(e.target.value))}
-                  aria-label="Price filter range"
-                  className="w-full accent-[#000000]"
-                />
-                <p className="text-[12.5px] text-[#6b6b6b]">
-                  Prices announced at merch launch.
+                <p className="text-[13.5px] text-[#6b6b6b]">
+                  Pricing will be announced when Batch 1 merch launches.
                 </p>
               </div>
 
@@ -353,7 +365,7 @@ export function MerchStoreClient() {
                         key={size}
                         type="button"
                         onClick={() => toggleArr(selectedSizes, size, setSelectedSizes)}
-                        className={`px-3 py-2 border text-[13px] font-bold uppercase cursor-pointer ${
+                        className={`px-4 min-h-[44px] border text-[13px] font-bold uppercase cursor-pointer ${
                           active
                             ? 'bg-[#000000] text-[#ffffff] border-[#000000]'
                             : 'bg-[#ffffff] text-[#000000] border-[#000000]'
@@ -377,7 +389,7 @@ export function MerchStoreClient() {
                         key={col}
                         type="button"
                         onClick={() => toggleArr(selectedColors, col, setSelectedColors)}
-                        className={`px-3 py-2 border text-[13px] font-bold uppercase cursor-pointer ${
+                        className={`px-4 min-h-[44px] border text-[13px] font-bold uppercase cursor-pointer ${
                           active
                             ? 'bg-[#000000] text-[#ffffff] border-[#000000]'
                             : 'bg-[#ffffff] text-[#000000] border-[#000000]'

@@ -1,11 +1,11 @@
 // ============================================================
-// 61st Sec — Homepage Full-Bleed Hero Carousel (§2 & §15.B.1)
-// Slide 1 uses supplied hero-cover.png (2320x464) uncropped & unstretched.
-// Slides 2-5 feature each of the 4 supplied cans on its flavour colour.
+// 61st Sec — Homepage Full-Bleed Hero Carousel (§2, §15.B.1, F4, §7.3)
+// Slide 1 serves responsive 390w/768w/1440w/2320w WebP hero-cover derivatives.
+// Touch swipe supported + auto-rotate pauses on hover or touch.
 // ============================================================
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { PRODUCTS } from '@/data/products';
 
@@ -13,6 +13,7 @@ export function HomeHeroCarousel() {
   const totalSlides = 1 + PRODUCTS.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     if (paused) return;
@@ -25,29 +26,52 @@ export function HomeHeroCarousel() {
   const goPrev = () => setActive((prev) => (prev - 1 + totalSlides) % totalSlides);
   const goNext = () => setActive((prev) => (prev + 1) % totalSlides);
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setPaused(true);
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    const delta = endX - touchStartX.current;
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) goPrev();
+      else goNext();
+    }
+    touchStartX.current = null;
+  };
+
   return (
     <section
       aria-label="Featured 61st Sec Sparkling Energy"
       className="relative w-full bg-[#000000] text-[#ffffff] overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
-      {/* Slide 1: Supplied Hero Cover (cover.png 2320x464, 5:1 full-bleed uncropped) */}
+      {/* Slide 1: Supplied Hero Cover (responsive 390w/768w/1440w/2320w WebP, uncropped) */}
       {active === 0 && (
-        <div className="min-h-[540px] lg:min-h-[680px] flex flex-col justify-between pt-[84px] lg:pt-[110px] pb-14 bg-[#000000]">
+        <div className="min-h-[540px] lg:min-h-[680px] flex flex-col justify-between pt-[84px] lg:pt-[110px] pb-16 bg-[#000000]">
           <div className="ld-container w-full mb-4 lg:mb-6">
             <h1 className="ld-h1-hero text-[#ffffff]">DEATH TO DROWSY</h1>
           </div>
 
-          {/* Full-bleed 5:1 banner showing all cover artwork uncropped on desktop and mobile */}
           <div className="w-full overflow-hidden my-auto">
             <picture>
-              <source srcSet="/images/hero-cover.webp" type="image/webp" />
+              <source
+                srcSet="/images/hero-cover-390.webp 390w, /images/hero-cover-768.webp 768w, /images/hero-cover-1440.webp 1440w, /images/hero-cover-2320.webp 2320w"
+                sizes="100vw"
+                type="image/webp"
+              />
               <img
-                src="/images/hero-cover.png"
+                src="/images/hero-cover-1440.webp"
                 alt="61st Sec Sparkling Energy hero lineup banner — Death to Drowsy"
                 width={2320}
                 height={464}
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full h-auto block object-contain"
               />
             </picture>
@@ -103,7 +127,8 @@ export function HomeHeroCarousel() {
                     alt={product.alt}
                     width={439}
                     height={568}
-                    className="h-[310px] sm:h-[390px] lg:h-[440px] w-auto object-contain"
+                    loading="lazy"
+                    className="h-[290px] sm:h-[390px] lg:h-[440px] w-auto object-contain"
                   />
                 </picture>
               </div>
@@ -112,12 +137,12 @@ export function HomeHeroCarousel() {
         );
       })()}
 
-      {/* Carousel Controls: Prev / Next Square Arrows + Dots */}
+      {/* Carousel Controls: >= 44x44px Touch Targets */}
       <button
         type="button"
         onClick={goPrev}
         aria-label="Previous hero slide"
-        className="absolute left-3 sm:left-6 bottom-3 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 bg-[#000000]/80 text-[#ffffff] border border-[#ffffff] flex items-center justify-center hover:bg-[#c9a227] hover:text-[#000000] hover:border-[#c9a227] transition-colors cursor-pointer z-20"
+        className="absolute left-3 sm:left-6 bottom-2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 w-11 h-11 bg-[#000000]/80 text-[#ffffff] border border-[#ffffff] flex items-center justify-center hover:bg-[#c9a227] hover:text-[#000000] hover:border-[#c9a227] transition-colors cursor-pointer z-20"
       >
         ←
       </button>
@@ -125,12 +150,12 @@ export function HomeHeroCarousel() {
         type="button"
         onClick={goNext}
         aria-label="Next hero slide"
-        className="absolute right-3 sm:right-6 bottom-3 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 bg-[#000000]/80 text-[#ffffff] border border-[#ffffff] flex items-center justify-center hover:bg-[#c9a227] hover:text-[#000000] hover:border-[#c9a227] transition-colors cursor-pointer z-20"
+        className="absolute right-3 sm:right-6 bottom-2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 w-11 h-11 bg-[#000000]/80 text-[#ffffff] border border-[#ffffff] flex items-center justify-center hover:bg-[#c9a227] hover:text-[#000000] hover:border-[#c9a227] transition-colors cursor-pointer z-20"
       >
         →
       </button>
 
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 z-20">
+      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-0 z-20">
         {Array.from({ length: totalSlides }).map((_, idx) => (
           <button
             key={idx}
@@ -138,7 +163,7 @@ export function HomeHeroCarousel() {
             onClick={() => setActive(idx)}
             aria-label={`Go to hero slide ${idx + 1}`}
             aria-current={active === idx ? 'true' : undefined}
-            className="w-7 h-7 flex items-center justify-center cursor-pointer"
+            className="w-11 h-11 flex items-center justify-center cursor-pointer"
           >
             <span
               className={`w-3 h-3 border border-[#ffffff] transition-colors block ${

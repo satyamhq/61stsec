@@ -1,6 +1,6 @@
 // ============================================================
-// 61st Sec — Country Club Waitlist Page (/pages/country-club, §8.6 & §15.G)
-// Hero + How It Works + Perks + Waitlist Form (email + phone + consent + GOLD "HELL YES" button).
+// 61st Sec — Country Club Waitlist Page Form (/pages/country-club, §8.6, §15.G, §2.7)
+// Validates email + optional phone format + consent checkbox -> GOLD "HELL YES" submit.
 // ============================================================
 'use client';
 
@@ -20,6 +20,11 @@ export function CountryClubForm() {
     if (!email.trim()) {
       setStatus('error');
       setMessage('Please enter your email address.');
+      return;
+    }
+    if (phone.trim() && !/^[+\d\s().-]{7,20}$/.test(phone.trim())) {
+      setStatus('error');
+      setMessage('Please enter a valid phone number (7–20 digits) or leave it blank.');
       return;
     }
     if (!consent) {
@@ -99,12 +104,12 @@ export function CountryClubForm() {
         />
       </div>
 
-      <label className="flex items-start gap-3 text-[13px] leading-[1.45] cursor-pointer">
+      <label className="flex items-start gap-3 min-h-[44px] py-1 text-[13.5px] leading-[1.45] cursor-pointer">
         <input
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-0.5 w-4 h-4 accent-[#000000] shrink-0"
+          className="mt-0.5 w-5 h-5 accent-[#000000] shrink-0"
         />
         <span>
           I want to join the 61st Sec Country Club waitlist and agree to the{' '}

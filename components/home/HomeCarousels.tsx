@@ -1,7 +1,7 @@
 // ============================================================
-// 61st Sec — Homepage Beverage & Merch Carousels (§15.B.2 & §15.B.4)
-// Beverage cards: can image + flavour name + "ENERGY" + "5 CALORIES PER 12 OZ CAN" (NO prices, NO add-to-cart).
-// Merch carousel: Coming Soon cards with price placeholder & Notify Me CTA.
+// 61st Sec — Homepage Beverage & Merch Carousels (§15.B.2, §15.B.4, F1, F4)
+// Beverage cards: compact 260w WebP can image + name + "ENERGY" + "5 CALORIES PER 12 OZ CAN".
+// Merch carousel: Coming Soon ONLY (zero [[PRICE]] placeholder text).
 // ============================================================
 'use client';
 
@@ -15,7 +15,7 @@ export function BeverageCarousel({ showShopAllButton = true }: { showShopAllButt
   const trackRef = useRef<HTMLDivElement>(null);
 
   const scrollTrack = (dir: -1 | 1) => {
-    trackRef.current?.scrollBy({ left: dir * 340, behavior: 'smooth' });
+    trackRef.current?.scrollBy({ left: dir * 304, behavior: 'smooth' });
   };
 
   return (
@@ -70,12 +70,12 @@ export function BeverageCarousel({ showShopAllButton = true }: { showShopAllButt
                   </span>
                 )}
                 <picture>
-                  <source srcSet={product.webp} type="image/webp" />
+                  <source srcSet={product.cardWebp} type="image/webp" />
                   <img
                     src={product.image}
                     alt={product.alt}
-                    width={439}
-                    height={568}
+                    width={260}
+                    height={336}
                     loading="lazy"
                     className="h-[265px] w-auto object-contain transition-transform duration-200 group-hover:scale-105"
                   />
@@ -86,7 +86,7 @@ export function BeverageCarousel({ showShopAllButton = true }: { showShopAllButt
                 <h3 className="ld-h3 text-[#000000] group-hover:text-[#8a6d35] transition-colors">
                   {product.name}
                 </h3>
-                <p className="text-[12px] font-black tracking-[0.14em] uppercase text-[#8a6d35]">
+                <p className="text-[12px] font-black tracking-[0.14em] uppercase text-[#72561e]">
                   ENERGY
                 </p>
                 <p className="text-[13.5px] font-semibold text-[#151515] uppercase tracking-[0.04em]">
@@ -114,7 +114,7 @@ export function MerchCarousel() {
   const { openNotifyModal } = useSite();
 
   const scrollTrack = (dir: -1 | 1) => {
-    trackRef.current?.scrollBy({ left: dir * 320, behavior: 'smooth' });
+    trackRef.current?.scrollBy({ left: dir * 314, behavior: 'smooth' });
   };
 
   return (
@@ -166,12 +166,20 @@ export function MerchCarousel() {
                   <span className="absolute top-3 left-3 bg-[#c9a227] text-[#000000] px-2.5 py-1 text-[11px] font-black tracking-[0.09em] uppercase">
                     {item.status}
                   </span>
-                  <img
-                    src={darkTile ? '/images/logo-white.png' : '/images/logo-black.png'}
-                    alt={`61st Sec ${item.name}`}
-                    loading="lazy"
-                    className="h-[46px] w-auto min-w-[110px] object-contain"
-                  />
+                  <picture>
+                    <source
+                      srcSet={darkTile ? '/images/logo-white-300.webp' : '/images/logo-black-300.webp'}
+                      type="image/webp"
+                    />
+                    <img
+                      src={darkTile ? '/images/logo-white.png' : '/images/logo-black.png'}
+                      alt={`61st Sec ${item.name}`}
+                      width={300}
+                      height={90}
+                      loading="lazy"
+                      className="h-[46px] w-auto min-w-[110px] object-contain"
+                    />
+                  </picture>
                   <span className="mt-4 text-[12px] font-black uppercase tracking-[0.18em] opacity-75">
                     {item.category}
                   </span>
@@ -179,11 +187,12 @@ export function MerchCarousel() {
 
                 <div className="p-5 space-y-4">
                   <div>
-                    <Link href={`/products/${item.slug}`} className="hover:text-[#c9a227]">
+                    <Link href={`/products/${item.slug}`} className="hover:text-[#72561e] block py-1">
                       <h3 className="ld-h3">{item.name}</h3>
                     </Link>
+                    {/* F1: No price element rendered while merch is Coming Soon */}
                     <p className="text-[14px] font-bold text-[#6b6b6b] mt-1">
-                      {item.priceLabel} · Coming Soon
+                      Coming Soon
                     </p>
                   </div>
 

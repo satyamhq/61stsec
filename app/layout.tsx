@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Archivo, Archivo_Black, Anton } from 'next/font/google';
 import './globals.css';
 import { SITE_CONFIG } from '@/lib/site-config';
@@ -28,6 +28,13 @@ const anton = Anton({
   subsets: ['latin'],
   weight: '400',
 });
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#000000',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
@@ -65,7 +72,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     images: [
       {
-        url: absUrl('/og-image.png'),
+        url: absUrl('/og-image.jpg'),
         width: 1200,
         height: 630,
         alt: '61st Sec Sparkling Energy — Death to Drowsy hero cover banner',
@@ -77,7 +84,7 @@ export const metadata: Metadata = {
     title: '61st Sec: Sparkling Energy — Death to Drowsy',
     description:
       'The Easy-Drinking Energy Drink — zero sugar, 5 calories, 100mg unextreme caffeine.',
-    images: [absUrl('/og-image.png')],
+    images: [absUrl('/og-image.jpg')],
   },
   icons: {
     icon: [

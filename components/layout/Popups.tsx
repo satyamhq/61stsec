@@ -1,5 +1,6 @@
 // ============================================================
 // 61st Sec — Cookie Banner & Preferences Modal + Email Popup (§7 & §15.F)
+// >=44px tap targets on mobile; WebP logo with explicit dims; safe-area bottom spacing.
 // ============================================================
 'use client';
 
@@ -27,7 +28,7 @@ export function CookieBanner() {
     <>
       {showBanner && (
         <div
-          className="fixed bottom-3 left-3 right-3 md:left-auto md:right-5 md:max-w-[420px] z-40 bg-[#ffffff] text-[#0a0a0a] border-2 border-[#000000] ld-hard-shadow px-4 py-3 space-y-2.5"
+          className="fixed bottom-3 left-3 right-3 md:left-auto md:right-5 md:max-w-[420px] z-40 bg-[#ffffff] text-[#0a0a0a] border-2 border-[#000000] ld-hard-shadow px-4 py-3 mb-[env(safe-area-inset-bottom)] space-y-2.5"
           role="region"
           aria-label="Cookie consent"
         >
@@ -42,21 +43,21 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={() => saveCookieConsent({ analytics: true, marketing: true })}
-              className="ld-btn ld-btn-black h-[34px] px-3 text-[12px]"
+              className="ld-btn ld-btn-black min-h-[44px] h-[44px] px-4 text-[12px]"
             >
               ACCEPT ALL
             </button>
             <button
               type="button"
               onClick={() => saveCookieConsent({ analytics: false, marketing: false })}
-              className="ld-btn ld-btn-outline h-[34px] px-3 text-[12px]"
+              className="ld-btn ld-btn-outline min-h-[44px] h-[44px] px-4 text-[12px]"
             >
               ESSENTIAL
             </button>
             <button
               type="button"
               onClick={openCookieSettings}
-              className="text-[12px] font-bold underline px-1.5 cursor-pointer"
+              className="min-h-[44px] px-2 text-[12.5px] font-bold underline cursor-pointer"
             >
               Settings
             </button>
@@ -76,7 +77,7 @@ export function CookieBanner() {
               type="button"
               onClick={closeCookieSettings}
               aria-label="Close cookie settings"
-              className="absolute top-4 right-4 w-10 h-10 border-2 border-[#000000] flex items-center justify-center hover:bg-[#c9a227] cursor-pointer"
+              className="absolute top-4 right-4 w-11 h-11 border-2 border-[#000000] flex items-center justify-center hover:bg-[#c9a227] cursor-pointer"
             >
               ✕
             </button>
@@ -89,7 +90,7 @@ export function CookieBanner() {
                 </div>
                 <span className="text-[12px] font-black uppercase">ALWAYS ON</span>
               </div>
-              <label className="p-3 border-2 border-[#000000] flex items-center justify-between cursor-pointer">
+              <label className="p-3 border-2 border-[#000000] flex items-center justify-between cursor-pointer min-h-[56px]">
                 <div>
                   <p className="font-bold">Analytics</p>
                   <p className="text-[13px] text-[#6b6b6b]">Helps us improve site speed and experience.</p>
@@ -101,7 +102,7 @@ export function CookieBanner() {
                   className="w-5 h-5 accent-[#000000]"
                 />
               </label>
-              <label className="p-3 border-2 border-[#000000] flex items-center justify-between cursor-pointer">
+              <label className="p-3 border-2 border-[#000000] flex items-center justify-between cursor-pointer min-h-[56px]">
                 <div>
                   <p className="font-bold">Marketing</p>
                   <p className="text-[13px] text-[#6b6b6b]">Used for launch announcements.</p>
@@ -155,7 +156,7 @@ export function EmailPopup() {
       setOpen(true);
     };
 
-    const timer = setTimeout(trigger, 12000); // §7: 12s or exit-intent
+    const timer = setTimeout(trigger, 12000);
     const onMouseLeave = (e: MouseEvent) => {
       if (e.clientY <= 4) trigger();
     };
@@ -188,15 +189,20 @@ export function EmailPopup() {
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close popup"
-          className="absolute top-4 right-4 w-10 h-10 border-2 border-[#ffffff] text-[#ffffff] flex items-center justify-center hover:bg-[#c9a227] hover:text-[#000000] cursor-pointer"
+          className="absolute top-4 right-4 w-11 h-11 border-2 border-[#ffffff] text-[#ffffff] flex items-center justify-center hover:bg-[#c9a227] hover:text-[#000000] cursor-pointer"
         >
           ✕
         </button>
-        <img
-          src="/images/logo-white.png"
-          alt="61st Sec white wordmark"
-          className="h-[44px] w-auto min-w-[110px] object-contain"
-        />
+        <picture>
+          <source srcSet="/images/logo-white-300.webp" type="image/webp" />
+          <img
+            src="/images/logo-white.png"
+            alt="61st Sec white wordmark"
+            width={300}
+            height={92}
+            className="h-[44px] w-auto min-w-[110px] object-contain"
+          />
+        </picture>
         <p className="ld-kicker">DEATH TO DROWSY</p>
         <h2 className="ld-h2 text-[#ffffff]">JOIN THE COUNTRY CLUB</h2>
         <p className="text-[16px] text-[#f4f1ea]/90">

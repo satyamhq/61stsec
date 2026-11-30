@@ -48,7 +48,7 @@ export function buildPageMetadata({
   title,
   description,
   path,
-  image = '/og-default.png',
+  image = '/og-default.jpg',
   imageAlt = '61st Sec — Sparkling Energy Drink, Death to Drowsy',
   keywords = [],
   type = 'website',

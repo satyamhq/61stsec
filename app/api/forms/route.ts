@@ -1,6 +1,6 @@
 // ============================================================
 // 61st Sec — Unified Form Submission API Route
-// Handles Notify Me, Newsletter, Country Club Waitlist, Merch, Wholesale, Contact & Account
+// Validates email, optional phone, wholesale & contact fields; writes to Supabase when configured.
 // ============================================================
 
 import { NextRequest, NextResponse } from 'next/server';
@@ -38,6 +38,7 @@ export async function POST(req: NextRequest) {
     if (body.honeypot) {
       return NextResponse.json({
         success: true,
+        stored: 'filtered',
         message: "You're on the list. Death to Drowsy.",
       });
     }
@@ -52,6 +53,15 @@ export async function POST(req: NextRequest) {
     }
 
     const type: FormType = body.type || 'notify';
+
+    if (body.phone && body.phone.trim()) {
+      if (!/^[+\d\s().-]{7,20}$/.test(body.phone.trim())) {
+        return NextResponse.json(
+          { success: false, error: 'Please enter a valid phone number or leave it blank.' },
+          { status: 400 }
+        );
+      }
+    }
 
     if (type === 'wholesale') {
       if (!body.name?.trim() || !body.business?.trim() || !body.city?.trim()) {
@@ -77,10 +87,12 @@ export async function POST(req: NextRequest) {
       process.env.SUPABASE_PUBLISHABLE_KEY ||
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
+    let stored: 'supabase' | 'launch-preview' = 'launch-preview';
+
     if (supabaseUrl && supabaseKey && !supabaseKey.includes('your_supabase')) {
       try {
         const supabase = createClient(supabaseUrl, supabaseKey);
-        await supabase.from('waitlist').insert([
+        const { error: dbError } = await supabase.from('waitlist').insert([
           {
             email,
             first_name: sanitizeInput(body.name || '61st Sec Member'),
@@ -88,6 +100,9 @@ export async function POST(req: NextRequest) {
             created_at: new Date().toISOString(),
           },
         ]);
+        if (!dbError) {
+          stored = 'supabase';
+        }
       } catch {
         // Non-blocking fallback when Supabase table/env isn't initialized yet
       }
@@ -105,6 +120,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
+      stored,
       message: messages[type] || messages.notify,
     });
   } catch {

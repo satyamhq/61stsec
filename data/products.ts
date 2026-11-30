@@ -1,9 +1,10 @@
 // ============================================================
 // 61st Sec — The Exact 4 Sparkling Energy Flavours (§1A, §2, §16.5)
 // Single source of truth for names, flavour notes, colours, images & claims.
+// Null values indicate unconfirmed owner inputs — never shipped as [[...]] tokens.
 // ============================================================
 
-import { PLACEHOLDERS, SITE_CONFIG } from '@/lib/site-config';
+import { SITE_CONFIG } from '@/lib/site-config';
 
 export interface BeverageProduct {
   id: string;
@@ -15,6 +16,9 @@ export interface BeverageProduct {
   canBadges: string[];
   image: string;
   webp: string;
+  avif: string;
+  cardWebp: string;
+  cardAvif: string;
   alt: string;
   colors: {
     primary: string;
@@ -25,8 +29,8 @@ export interface BeverageProduct {
   price: number | null;
   packPrice: number | null;
   subscribeDiscount: string | null;
-  amazonUrl: string;
-  nutrition: string;
+  amazonUrl: string | null;
+  nutrition: string | null;
 }
 
 export const PRODUCTS: BeverageProduct[] = [
@@ -40,6 +44,9 @@ export const PRODUCTS: BeverageProduct[] = [
     canBadges: [],
     image: '/images/blood-zero.png',
     webp: '/images/blood-zero.webp',
+    avif: '/images/blood-zero.avif',
+    cardWebp: '/images/blood-zero-260.webp',
+    cardAvif: '/images/blood-zero-260.avif',
     alt: '61st Sec Blood Zero — Sparkling Energy, Raspberry Cream, 12 fl oz can',
     colors: {
       primary: '#e2231a',
@@ -50,8 +57,8 @@ export const PRODUCTS: BeverageProduct[] = [
     price: null,
     packPrice: null,
     subscribeDiscount: null,
-    amazonUrl: PLACEHOLDERS.AMAZON_URL,
-    nutrition: PLACEHOLDERS.NUTRITION,
+    amazonUrl: null, // Set real https://www.amazon.com/... URL once live
+    nutrition: null,
   },
   {
     id: 'tropical-terror',
@@ -63,6 +70,9 @@ export const PRODUCTS: BeverageProduct[] = [
     canBadges: ['NOW MORE DELICIOUS', '0 SUGAR'],
     image: '/images/tropical-terror.png',
     webp: '/images/tropical-terror.webp',
+    avif: '/images/tropical-terror.avif',
+    cardWebp: '/images/tropical-terror-260.webp',
+    cardAvif: '/images/tropical-terror-260.avif',
     alt: '61st Sec Tropical Terror — Sparkling Energy, Clean-Tasting Piña Colada Flavor, 12 fl oz can',
     colors: {
       primary: '#2456c8',
@@ -73,8 +83,8 @@ export const PRODUCTS: BeverageProduct[] = [
     price: null,
     packPrice: null,
     subscribeDiscount: null,
-    amazonUrl: PLACEHOLDERS.AMAZON_URL,
-    nutrition: PLACEHOLDERS.NUTRITION,
+    amazonUrl: null,
+    nutrition: null,
   },
   {
     id: 'subliminal-lime',
@@ -86,6 +96,9 @@ export const PRODUCTS: BeverageProduct[] = [
     canBadges: [],
     image: '/images/subliminal-lime.png',
     webp: '/images/subliminal-lime.webp',
+    avif: '/images/subliminal-lime.avif',
+    cardWebp: '/images/subliminal-lime-260.webp',
+    cardAvif: '/images/subliminal-lime-260.avif',
     alt: '61st Sec Subliminal Lime — Sparkling Energy, Lemon Lime Flavors, 12 fl oz can',
     colors: {
       primary: '#3fae2a',
@@ -96,8 +109,8 @@ export const PRODUCTS: BeverageProduct[] = [
     price: null,
     packPrice: null,
     subscribeDiscount: null,
-    amazonUrl: PLACEHOLDERS.AMAZON_URL,
-    nutrition: PLACEHOLDERS.NUTRITION,
+    amazonUrl: null,
+    nutrition: null,
   },
   {
     id: 'orange-horror',
@@ -109,6 +122,9 @@ export const PRODUCTS: BeverageProduct[] = [
     canBadges: ['NOW MORE DELICIOUS', '0 SUGAR'],
     image: '/images/orange-horror.png',
     webp: '/images/orange-horror.webp',
+    avif: '/images/orange-horror.avif',
+    cardWebp: '/images/orange-horror-260.webp',
+    cardAvif: '/images/orange-horror-260.avif',
     alt: '61st Sec Orange Horror — Sparkling Energy, Orange Flavor with a Hint of Orange Cream, 12 fl oz can',
     colors: {
       primary: '#f58220',
@@ -119,8 +135,8 @@ export const PRODUCTS: BeverageProduct[] = [
     price: null,
     packPrice: null,
     subscribeDiscount: null,
-    amazonUrl: PLACEHOLDERS.AMAZON_URL,
-    nutrition: PLACEHOLDERS.NUTRITION,
+    amazonUrl: null,
+    nutrition: null,
   },
 ];
 
@@ -133,8 +149,4 @@ export function getProductClaims(product: BeverageProduct): string[] {
     `${product.flavourNote} (${product.canSubLine})`,
     ...SITE_CONFIG.sharedClaims,
   ];
-}
-
-export function formatPriceToken(price: number | null): string {
-  return price !== null ? `$${price.toFixed(2)}` : PLACEHOLDERS.PRICE;
 }

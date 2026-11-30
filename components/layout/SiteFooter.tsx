@@ -1,9 +1,7 @@
 // ============================================================
-// 61st Sec — Global White Footer (§15.F & §16.3)
-// WHITE bg, BLACK text, BLACK wordmark.
-// Order: "BUT WAIT THERE'S MORE..." -> "FOR A GOOD TIME CALL:" marquee links
-// -> "SIGN UP FOR EMAILS" with UNCHECKED consent checkbox -> INFORMATION & COMPANY columns
-// -> Cookie Settings / Your Privacy Choices / Accessibility / Caffeine Note / Copyright.
+// 61st Sec — Global White Footer (§15.F, §16.3, F4, §7.8 Mobile)
+// WHITE bg, BLACK text, BLACK wordmark (WebP + explicit width/height).
+// Mobile links & buttons enforce >=44px tap targets + safe-area padding.
 // ============================================================
 'use client';
 
@@ -15,7 +13,7 @@ import { useSite } from '@/components/providers/SiteProvider';
 export function SiteFooter() {
   const { openCookieSettings } = useSite();
   const [email, setEmail] = useState('');
-  const [consent, setConsent] = useState(false); // Must start UNCHECKED (§15.F)
+  const [consent, setConsent] = useState(false); // Starts UNCHECKED (§15.F)
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
 
@@ -87,7 +85,7 @@ export function SiteFooter() {
       {/* Social Marquee Block (§15.F & §16.3) */}
       <div className="border-b-[3px] border-[#000000] py-8 overflow-hidden">
         <div className="ld-container mb-4">
-          <p className="text-[12.5px] font-black uppercase tracking-[0.24em] text-[#8a6d35]">
+          <p className="text-[12.5px] font-black uppercase tracking-[0.24em] text-[#72561e]">
             FOR A GOOD TIME CALL:
           </p>
         </div>
@@ -101,7 +99,7 @@ export function SiteFooter() {
                   href={item.href}
                   target={item.external ? '_blank' : undefined}
                   rel={item.external ? 'noopener noreferrer' : undefined}
-                  className="font-display text-[36px] sm:text-[52px] leading-none uppercase tracking-[0.02em] text-[#000000] hover:text-[#c9a227] transition-colors whitespace-nowrap px-4"
+                  className="font-display text-[36px] sm:text-[52px] leading-none uppercase tracking-[0.02em] text-[#000000] hover:text-[#c9a227] transition-colors whitespace-nowrap px-4 min-h-[44px] inline-flex items-center"
                 >
                   {item.label} <span className="text-[#c9a227] ml-6">✦</span>
                 </a>
@@ -115,12 +113,18 @@ export function SiteFooter() {
       <div className="ld-container py-14 grid grid-cols-1 lg:grid-cols-12 gap-12 border-b border-[#e5e0d3]">
         {/* Left: Black Wordmark + Newsletter Sign-Up */}
         <div className="lg:col-span-6 space-y-6">
-          <Link href="/" aria-label="61st Sec Home" className="inline-block py-1">
-            <img
-              src="/images/logo-black.png"
-              alt="61st Sec black wordmark"
-              className="h-[56px] w-auto min-w-[110px] object-contain"
-            />
+          <Link href="/" aria-label="61st Sec Home" className="inline-flex items-center min-h-[44px] py-1">
+            <picture>
+              <source srcSet="/images/logo-black-300.webp" type="image/webp" />
+              <img
+                src="/images/logo-black.png"
+                alt="61st Sec black wordmark"
+                width={300}
+                height={88}
+                loading="lazy"
+                className="h-[56px] w-auto min-w-[110px] object-contain"
+              />
+            </picture>
           </Link>
 
           <div className="max-w-[520px] space-y-4">
@@ -151,20 +155,20 @@ export function SiteFooter() {
                 </button>
               </div>
 
-              <label className="flex items-start gap-3 text-[13px] leading-[1.45] text-[#151515] cursor-pointer select-none">
+              <label className="flex items-start gap-3 min-h-[44px] py-1 text-[13.5px] leading-[1.45] text-[#151515] cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 accent-[#000000] shrink-0 cursor-pointer"
+                  className="mt-0.5 w-5 h-5 accent-[#000000] shrink-0 cursor-pointer"
                 />
                 <span>
                   I agree to receive marketing emails from 61st Sec and accept the{' '}
-                  <Link href="/policies/terms-of-service" className="underline hover:text-[#8a6d35]">
+                  <Link href="/policies/terms-of-service" className="underline hover:text-[#72561e]">
                     Terms &amp; Conditions
                   </Link>{' '}
                   and{' '}
-                  <Link href="/policies/privacy-policy" className="underline hover:text-[#8a6d35]">
+                  <Link href="/policies/privacy-policy" className="underline hover:text-[#72561e]">
                     Privacy Policy
                   </Link>
                   .
@@ -185,18 +189,18 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Right: Two Columns — INFORMATION & COMPANY (§15.F) */}
-        <div className="lg:col-span-6 grid grid-cols-2 gap-8">
+        {/* Right: Two Columns — INFORMATION & COMPANY (§15.F & >=44px mobile tap rows) */}
+        <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-8">
           <div>
-            <h4 className="font-display text-[20px] uppercase tracking-[0.04em] text-[#000000] mb-4">
+            <h4 className="font-display text-[20px] uppercase tracking-[0.04em] text-[#000000] mb-3">
               INFORMATION
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1 lg:space-y-2.5">
               {SITE_CONFIG.footerInformation.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[15px] font-medium text-[#151515] hover:text-[#c9a227] transition-colors"
+                    className="min-h-[44px] lg:min-h-0 flex items-center text-[15px] font-medium text-[#151515] hover:text-[#c9a227] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -206,15 +210,15 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h4 className="font-display text-[20px] uppercase tracking-[0.04em] text-[#000000] mb-4">
+            <h4 className="font-display text-[20px] uppercase tracking-[0.04em] text-[#000000] mb-3">
               COMPANY
             </h4>
-            <ul className="space-y-2.5">
+            <ul className="space-y-1 lg:space-y-2.5">
               {SITE_CONFIG.footerCompany.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[15px] font-medium text-[#151515] hover:text-[#c9a227] transition-colors"
+                    className="min-h-[44px] lg:min-h-0 flex items-center text-[15px] font-medium text-[#151515] hover:text-[#c9a227] transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -225,27 +229,27 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Bottom Legal, Cookie & Caffeine Notice Row (§3.5, §15.F) */}
-      <div className="ld-container py-8 space-y-4 text-[13px] leading-[1.5] text-[#6b6b6b]">
+      {/* Bottom Legal, Cookie & Caffeine Notice Row (§3.5, §15.F, §7.8) */}
+      <div className="ld-container py-8 pb-[max(32px,env(safe-area-inset-bottom))] space-y-4 text-[13px] leading-[1.5] text-[#6b6b6b]">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[#0a0a0a] font-semibold">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[#0a0a0a] font-semibold">
             <button
               type="button"
               onClick={openCookieSettings}
-              className="underline underline-offset-4 hover:text-[#c9a227] cursor-pointer"
+              className="min-h-[44px] inline-flex items-center underline underline-offset-4 hover:text-[#c9a227] cursor-pointer"
             >
               Cookie Settings
             </button>
             <button
               type="button"
               onClick={openCookieSettings}
-              className="underline underline-offset-4 hover:text-[#c9a227] cursor-pointer"
+              className="min-h-[44px] inline-flex items-center underline underline-offset-4 hover:text-[#c9a227] cursor-pointer"
             >
               Your Privacy Choices
             </button>
             <Link
               href="/pages/accessibility"
-              className="underline underline-offset-4 hover:text-[#c9a227]"
+              className="min-h-[44px] inline-flex items-center underline underline-offset-4 hover:text-[#c9a227]"
             >
               Accessibility ({SITE_CONFIG.email})
             </Link>

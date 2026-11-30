@@ -1,9 +1,8 @@
 // ============================================================
 // 61st Sec — Merch Category Showcase (Coming Soon Only — §1, §8.3, §15.D)
 // No merch products, prices, or merch photography supplied; honest Coming Soon templates.
+// Zero [[...]] placeholder tokens in runtime payloads.
 // ============================================================
-
-import { PLACEHOLDERS } from '@/lib/site-config';
 
 export interface MerchCategoryItem {
   slug: string;
@@ -15,7 +14,6 @@ export interface MerchCategoryItem {
   swatches: { name: string; hex: string }[];
   sizes: string[];
   price: number | null;
-  priceLabel: string;
   surface: 'black' | 'paper';
   status: 'COMING SOON';
 }
@@ -31,7 +29,7 @@ export const MERCH_ITEMS: MerchCategoryItem[] = [
     details: [
       'Category: Heavyweight Cotton Tees',
       'Status: Coming Soon — Join the waitlist to be notified at launch',
-      `Pricing: ${PLACEHOLDERS.PRICE} (Announced at launch)`,
+      'Pricing: Announced at launch',
     ],
     swatches: [
       { name: 'Black', hex: '#000000' },
@@ -39,7 +37,6 @@ export const MERCH_ITEMS: MerchCategoryItem[] = [
     ],
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     price: null,
-    priceLabel: PLACEHOLDERS.PRICE,
     surface: 'black',
     status: 'COMING SOON',
   },
@@ -53,7 +50,7 @@ export const MERCH_ITEMS: MerchCategoryItem[] = [
     details: [
       'Category: Hoodies & Sweatshirts',
       'Status: Coming Soon — Notify Me when Batch 1 opens',
-      `Pricing: ${PLACEHOLDERS.PRICE} (Announced at launch)`,
+      'Pricing: Announced at launch',
     ],
     swatches: [
       { name: 'Black', hex: '#000000' },
@@ -61,7 +58,6 @@ export const MERCH_ITEMS: MerchCategoryItem[] = [
     ],
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     price: null,
-    priceLabel: PLACEHOLDERS.PRICE,
     surface: 'paper',
     status: 'COMING SOON',
   },
@@ -75,7 +71,7 @@ export const MERCH_ITEMS: MerchCategoryItem[] = [
     details: [
       'Category: Hats & Headwear',
       'Status: Coming Soon — Notify Me when Batch 1 opens',
-      `Pricing: ${PLACEHOLDERS.PRICE} (Announced at launch)`,
+      'Pricing: Announced at launch',
     ],
     swatches: [
       { name: 'Black', hex: '#000000' },
@@ -83,7 +79,6 @@ export const MERCH_ITEMS: MerchCategoryItem[] = [
     ],
     sizes: ['ONE SIZE'],
     price: null,
-    priceLabel: PLACEHOLDERS.PRICE,
     surface: 'black',
     status: 'COMING SOON',
   },
@@ -97,7 +92,7 @@ export const MERCH_ITEMS: MerchCategoryItem[] = [
     details: [
       'Category: Drinkware',
       'Status: Coming Soon — Notify Me when Batch 1 opens',
-      `Pricing: ${PLACEHOLDERS.PRICE} (Announced at launch)`,
+      'Pricing: Announced at launch',
     ],
     swatches: [
       { name: 'Black', hex: '#000000' },
@@ -105,7 +100,6 @@ export const MERCH_ITEMS: MerchCategoryItem[] = [
     ],
     sizes: ['12 OZ'],
     price: null,
-    priceLabel: PLACEHOLDERS.PRICE,
     surface: 'paper',
     status: 'COMING SOON',
   },
@@ -119,7 +113,7 @@ export const MERCH_ITEMS: MerchCategoryItem[] = [
     details: [
       'Category: Accessories & Lifestyle',
       'Status: Coming Soon — Notify Me when Batch 1 opens',
-      `Pricing: ${PLACEHOLDERS.PRICE} (Announced at launch)`,
+      'Pricing: Announced at launch',
     ],
     swatches: [
       { name: 'Black', hex: '#000000' },
@@ -127,7 +121,6 @@ export const MERCH_ITEMS: MerchCategoryItem[] = [
     ],
     sizes: ['ONE SIZE'],
     price: null,
-    priceLabel: PLACEHOLDERS.PRICE,
     surface: 'black',
     status: 'COMING SOON',
   },

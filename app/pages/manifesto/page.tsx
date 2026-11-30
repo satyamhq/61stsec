@@ -22,11 +22,16 @@ export default function ManifestoPage() {
       {/* Full-screen dark hero (§15.G) */}
       <section className="bg-[#000000] text-[#ffffff] py-20 lg:py-28 border-b-[3px] border-[#000000]">
         <div className="ld-container space-y-8 text-center">
-          <img
-            src="/images/logo-white.png"
-            alt="61st Sec white wordmark"
-            className="h-[56px] w-auto min-w-[110px] mx-auto object-contain"
-          />
+          <picture>
+            <source srcSet="/images/logo-white-300.webp" type="image/webp" />
+            <img
+              src="/images/logo-white.png"
+              alt="61st Sec white wordmark"
+              width={300}
+              height={92}
+              className="h-[56px] w-auto min-w-[110px] mx-auto object-contain"
+            />
+          </picture>
           <p className="ld-kicker">THE 61ST SEC MANIFESTO</p>
           <h1 className="ld-h1-hero text-[#ffffff]">DEATH TO DROWSY</h1>
           <p className="text-[19px] text-[#f4f1ea] max-w-[700px] mx-auto">
@@ -34,9 +39,13 @@ export default function ManifestoPage() {
           </p>
           <div className="pt-4">
             <picture>
-              <source srcSet="/images/hero-cover.webp" type="image/webp" />
+              <source
+                srcSet="/images/hero-cover-390.webp 390w, /images/hero-cover-768.webp 768w, /images/hero-cover-1440.webp 1440w"
+                sizes="100vw"
+                type="image/webp"
+              />
               <img
-                src="/images/hero-cover.png"
+                src="/images/hero-cover-1440.webp"
                 alt="61st Sec Sparkling Energy banner"
                 width={2320}
                 height={464}
@@ -94,11 +103,17 @@ export default function ManifestoPage() {
                 href={`/products/${p.slug}`}
                 className="bg-[#ffffff] border-[3px] border-[#000000] p-6 space-y-3 hover:-translate-y-1 transition-transform"
               >
-                <img
-                  src={p.image}
-                  alt={p.alt}
-                  className="h-[240px] w-auto mx-auto object-contain"
-                />
+                <picture>
+                  <source srcSet={p.cardWebp} type="image/webp" />
+                  <img
+                    src={p.image}
+                    alt={p.alt}
+                    width={260}
+                    height={336}
+                    loading="lazy"
+                    className="h-[240px] w-auto mx-auto object-contain"
+                  />
+                </picture>
                 <h3 className="ld-h3">{p.name}</h3>
                 <p className="text-[13px] font-bold text-[#8a6d35]">{p.flavourNote}</p>
               </Link>

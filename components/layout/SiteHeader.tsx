@@ -1,8 +1,8 @@
 // ============================================================
-// 61st Sec — Global Header (§15.A & §16.3)
+// 61st Sec — Global Header (§15.A, §16.3, F4, §7.2 Mobile)
 // Transparent over Home hero (white logo/text), solid white on scroll & all other pages.
 // Logo FAR LEFT (44px desktop / 34px mobile), 6 nav items CENTRED, Account + Cart FAR RIGHT.
-// No announcement bar, no search icon. Plain white second-row dropdown bars (no images).
+// Keyboard-accessible dropdown toggles & full-screen 390px mobile drawer with >=44px targets.
 // ============================================================
 'use client';
 
@@ -57,7 +57,10 @@ export function SiteHeader() {
     ? 'bg-transparent text-[#ffffff] border-b border-transparent'
     : 'bg-[#ffffff] text-[#0a0a0a] border-b-[3px] border-[#000000]';
 
-  const logoSrc = isTransparent ? '/images/logo-white.png' : '/images/logo-black.png';
+  const logoWebp = isTransparent
+    ? '/images/logo-white-300.webp'
+    : '/images/logo-black-300.webp';
+  const logoFallback = isTransparent ? '/images/logo-white.png' : '/images/logo-black.png';
 
   return (
     <header
@@ -99,13 +102,18 @@ export function SiteHeader() {
               setMobileOpen(false);
             }}
             aria-label="61st Sec Home"
-            className="inline-flex items-center py-2 px-1"
+            className="inline-flex items-center py-2 px-1 min-h-[44px]"
           >
-            <img
-              src={logoSrc}
-              alt="61st Sec wordmark"
-              className="h-[34px] lg:h-[44px] w-auto min-w-[110px] object-contain"
-            />
+            <picture>
+              <source srcSet={logoWebp} type="image/webp" />
+              <img
+                src={logoFallback}
+                alt="61st Sec wordmark"
+                width={300}
+                height={90}
+                className="h-[34px] lg:h-[44px] w-auto min-w-[110px] object-contain"
+              />
+            </picture>
           </Link>
         </div>
 
@@ -126,7 +134,7 @@ export function SiteHeader() {
             return (
               <div
                 key={item.href}
-                className="relative flex items-center"
+                className="relative flex items-center gap-0.5"
                 onMouseEnter={() => {
                   if (item.dropdown) handleEnter(item.dropdown);
                   else setActiveMenu(null);
@@ -135,7 +143,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   onClick={() => setActiveMenu(null)}
-                  className={`text-[14px] font-extrabold leading-none tracking-[0.06em] uppercase whitespace-nowrap py-3 transition-colors duration-150 inline-flex items-center gap-1 ${
+                  className={`text-[14px] font-extrabold leading-none tracking-[0.06em] uppercase whitespace-nowrap py-3 transition-colors duration-150 inline-flex items-center ${
                     isActive || isDropdownOpen
                       ? 'text-[#c9a227]'
                       : isTransparent
@@ -144,12 +152,28 @@ export function SiteHeader() {
                   }`}
                 >
                   {item.label}
-                  {item.dropdown && (
-                    <span className="text-[10px]" aria-hidden="true">
-                      ▾
-                    </span>
-                  )}
                 </Link>
+                {item.dropdown && (
+                  <button
+                    type="button"
+                    aria-label={`Toggle ${item.label} submenu`}
+                    aria-expanded={Boolean(isDropdownOpen)}
+                    onClick={() =>
+                      setActiveMenu((prev) =>
+                        prev === item.dropdown ? null : (item.dropdown as 'beverages' | 'merch')
+                      )
+                    }
+                    className={`p-1 text-[11px] leading-none cursor-pointer transition-colors ${
+                      isActive || isDropdownOpen
+                        ? 'text-[#c9a227]'
+                        : isTransparent
+                          ? 'text-[#ffffff] hover:text-[#c9a227]'
+                          : 'text-[#0a0a0a] hover:text-[#c9a227]'
+                    }`}
+                  >
+                    ▾
+                  </button>
+                )}
               </div>
             );
           })}
@@ -216,7 +240,7 @@ export function SiteHeader() {
             <Link
               href="/collections/beverages"
               onClick={() => setActiveMenu(null)}
-              className="font-display text-[17px] tracking-[0.06em] uppercase text-[#8a6d35] underline underline-offset-4 hover:text-[#000000] transition-colors"
+              className="font-display text-[17px] tracking-[0.06em] uppercase text-[#72561e] underline underline-offset-4 hover:text-[#000000] transition-colors"
             >
               Shop All
             </Link>
@@ -251,21 +275,22 @@ export function SiteHeader() {
       {/* Full-Screen Mobile Menu (<=1024px) */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-x-0 top-[64px] bottom-0 bg-[#000000] text-[#ffffff] z-50 overflow-y-auto flex flex-col justify-between p-6"
+          className="lg:hidden fixed inset-x-0 top-[64px] h-[calc(100dvh-64px)] bg-[#000000] text-[#ffffff] z-50 overflow-y-auto overscroll-contain flex flex-col justify-between p-6 pb-[max(24px,env(safe-area-inset-bottom))]"
           role="dialog"
+          aria-modal="true"
           aria-label="Mobile menu"
         >
-          <nav className="space-y-4" aria-label="Mobile navigation">
+          <nav className="space-y-3" aria-label="Mobile navigation">
             {SITE_CONFIG.navLinks.map((item) => {
               if (item.dropdown === 'beverages') {
                 const expanded = mobileSubmenu === 'beverages';
                 return (
                   <div key={item.href} className="border-b border-[#2a2a2a] pb-3">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <Link
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
-                        className="font-display text-[36px] leading-none uppercase text-[#ffffff] hover:text-[#c9a227]"
+                        className="font-display text-[34px] leading-none uppercase text-[#ffffff] hover:text-[#c9a227] min-h-[44px] flex items-center flex-1"
                       >
                         {item.label}
                       </Link>
@@ -273,19 +298,20 @@ export function SiteHeader() {
                         type="button"
                         onClick={() => setMobileSubmenu(expanded ? null : 'beverages')}
                         aria-label="Toggle beverages links"
-                        className="w-10 h-10 border border-[#ffffff] text-[#ffffff] flex items-center justify-center font-bold cursor-pointer"
+                        aria-expanded={expanded}
+                        className="w-11 h-11 border border-[#ffffff] text-[#ffffff] flex items-center justify-center font-bold cursor-pointer shrink-0"
                       >
                         {expanded ? '−' : '+'}
                       </button>
                     </div>
                     {expanded && (
-                      <div className="mt-3 pl-3 space-y-2">
+                      <div className="mt-2 pl-3 space-y-1">
                         {PRODUCTS.map((p) => (
                           <Link
                             key={p.slug}
                             href={`/products/${p.slug}`}
                             onClick={() => setMobileOpen(false)}
-                            className="block text-[16px] font-bold uppercase tracking-[0.06em] text-[#f4f1ea] hover:text-[#c9a227]"
+                            className="min-h-[44px] flex items-center text-[16px] font-bold uppercase tracking-[0.06em] text-[#f4f1ea] hover:text-[#c9a227]"
                           >
                             {p.name}
                           </Link>
@@ -300,11 +326,11 @@ export function SiteHeader() {
                 const expanded = mobileSubmenu === 'merch';
                 return (
                   <div key={item.href} className="border-b border-[#2a2a2a] pb-3">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <Link
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
-                        className="font-display text-[36px] leading-none uppercase text-[#ffffff] hover:text-[#c9a227]"
+                        className="font-display text-[34px] leading-none uppercase text-[#ffffff] hover:text-[#c9a227] min-h-[44px] flex items-center flex-1"
                       >
                         {item.label}
                       </Link>
@@ -312,13 +338,14 @@ export function SiteHeader() {
                         type="button"
                         onClick={() => setMobileSubmenu(expanded ? null : 'merch')}
                         aria-label="Toggle merch categories"
-                        className="w-10 h-10 border border-[#ffffff] text-[#ffffff] flex items-center justify-center font-bold cursor-pointer"
+                        aria-expanded={expanded}
+                        className="w-11 h-11 border border-[#ffffff] text-[#ffffff] flex items-center justify-center font-bold cursor-pointer shrink-0"
                       >
                         {expanded ? '−' : '+'}
                       </button>
                     </div>
                     {expanded && (
-                      <div className="mt-3 pl-3 grid grid-cols-2 gap-2">
+                      <div className="mt-2 pl-3 grid grid-cols-2 gap-1">
                         {SITE_CONFIG.merchCategories.map((cat) => (
                           <Link
                             key={cat.slug}
@@ -328,7 +355,7 @@ export function SiteHeader() {
                                 : `/collections/merch-store?category=${cat.slug}`
                             }
                             onClick={() => setMobileOpen(false)}
-                            className="block text-[14px] font-bold uppercase tracking-[0.05em] text-[#f4f1ea] hover:text-[#c9a227]"
+                            className="min-h-[44px] flex items-center text-[14px] font-bold uppercase tracking-[0.05em] text-[#f4f1ea] hover:text-[#c9a227]"
                           >
                             {cat.label}
                           </Link>
@@ -344,7 +371,7 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="block font-display text-[36px] leading-none uppercase text-[#ffffff] hover:text-[#c9a227]"
+                    className="min-h-[44px] flex items-center font-display text-[34px] leading-none uppercase text-[#ffffff] hover:text-[#c9a227]"
                   >
                     {item.label}
                   </Link>
@@ -352,11 +379,11 @@ export function SiteHeader() {
               );
             })}
 
-            <div className="pt-2">
+            <div className="pt-1">
               <Link
                 href={accountSession ? '/account' : '/account/login'}
                 onClick={() => setMobileOpen(false)}
-                className="inline-block text-[15px] font-extrabold uppercase tracking-[0.08em] text-[#c9a227] hover:underline"
+                className="min-h-[44px] inline-flex items-center text-[15px] font-extrabold uppercase tracking-[0.08em] text-[#c9a227] hover:underline"
               >
                 {accountSession ? 'My Account' : 'Sign In / Account'}
               </Link>
@@ -364,13 +391,13 @@ export function SiteHeader() {
           </nav>
 
           {/* Bottom Socials + Email (§4.4 & §11) */}
-          <div className="pt-8 border-t border-[#2a2a2a] space-y-3">
-            <div className="flex items-center gap-6">
+          <div className="pt-6 border-t border-[#2a2a2a] space-y-2">
+            <div className="flex flex-wrap items-center gap-5">
               <a
                 href={SITE_CONFIG.socials.instagram.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#ffffff] hover:text-[#c9a227]"
+                className="min-h-[44px] inline-flex items-center text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#ffffff] hover:text-[#c9a227]"
               >
                 Instagram {SITE_CONFIG.socials.instagram.handle}
               </a>
@@ -378,14 +405,14 @@ export function SiteHeader() {
                 href={SITE_CONFIG.socials.linkedin.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#ffffff] hover:text-[#c9a227]"
+                className="min-h-[44px] inline-flex items-center text-[14px] font-extrabold uppercase tracking-[0.08em] text-[#ffffff] hover:text-[#c9a227]"
               >
                 LinkedIn {SITE_CONFIG.socials.linkedin.handle}
               </a>
             </div>
             <a
               href={`mailto:${SITE_CONFIG.email}`}
-              className="block text-[14px] font-semibold text-[#c9a227]"
+              className="min-h-[44px] inline-flex items-center text-[14px] font-semibold text-[#c9a227]"
             >
               {SITE_CONFIG.email}
             </a>

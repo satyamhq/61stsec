@@ -145,11 +145,16 @@ export function WhereToBuyClient() {
           }}
         >
           <div className="bg-[#ffffff] border-[3px] border-[#000000] ld-hard-shadow max-w-[460px] p-8 text-center space-y-4">
-            <img
-              src="/images/logo-black.png"
-              alt="61st Sec wordmark"
-              className="h-[42px] w-auto min-w-[110px] mx-auto object-contain"
-            />
+            <picture>
+              <source srcSet="/images/logo-black-300.webp" type="image/webp" />
+              <img
+                src="/images/logo-black.png"
+                alt="61st Sec wordmark"
+                width={300}
+                height={88}
+                className="h-[42px] w-auto min-w-[110px] mx-auto object-contain"
+              />
+            </picture>
             <h3 className="ld-h3">RETAIL LAUNCHING SOON</h3>
             <p className="text-[15px] text-[#151515]">
               Launching soon — join the list to be first to know when 61st Sec Sparkling Energy hits stores.

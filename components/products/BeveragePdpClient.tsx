@@ -1,24 +1,24 @@
 // ============================================================
-// 61st Sec — Beverage PDP (§15.C & §16.2 Default Template)
-// Left column: ENERGY selector button, H1, Product Description + bullets,
-// SELECT FLAVOR thumbnails, SELECT SIZE (?size=), Select Size -> BUY ON AMAZON + SHOP IN STORE.
-// Right column: Large supplied can gallery on flavour colour + prev/next arrows, NO thumb strip.
+// 61st Sec — Beverage PDP (§15.C, F2, §7.5 Mobile Stacking)
+// Desktop: Left column (Title + Description + Flavour + Size + CTA), Right sticky Gallery.
+// Mobile: Title -> Gallery (with touch swipe + 44x44 arrows) -> Description -> SELECT FLAVOR -> SELECT SIZE -> CTA -> SHOP IN STORE + Notify Me.
 // ============================================================
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { SITE_CONFIG } from '@/lib/site-config';
 import { PRODUCTS, getProductClaims, type BeverageProduct } from '@/data/products';
+import { NotifyForm } from '@/components/forms/NotifyModal';
 
 type SizeChoice = '12oz-12pack' | '12oz-single' | null;
 
 export function BeveragePdpClient({ product }: { product: BeverageProduct }) {
   const router = useRouter();
   const [selectedSize, setSelectedSize] = useState<SizeChoice>(null);
-  const [galleryIdx, setGalleryIdx] = useState(0); // 0 = flavour backdrop, 1 = solid black backdrop
-  const [amazonNotice, setAmazonNotice] = useState(false);
+  const [galleryIdx, setGalleryIdx] = useState(0); // 0 = flavour backdrop, 1 = solid black studio
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
@@ -34,44 +34,93 @@ export function BeveragePdpClient({ product }: { product: BeverageProduct }) {
 
   const handleSizeSelect = (size: '12oz-12pack' | '12oz-single') => {
     setSelectedSize(size);
-    setAmazonNotice(false);
     router.replace(`/products/${product.slug}?size=${size}`, { scroll: false });
   };
 
-  const hasLiveAmazonUrl =
-    product.amazonUrl && !product.amazonUrl.includes('[[');
+  const hasLiveAmazonUrl = Boolean(
+    product.amazonUrl && /^https?:\/\//i.test(product.amazonUrl)
+  );
 
-  const galleryBackground =
-    galleryIdx === 0 ? product.colors.surface : '#000000';
+  const galleryBackground = galleryIdx === 0 ? product.colors.surface : '#000000';
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+    if (Math.abs(endX - touchStartX.current) > 40) {
+      setGalleryIdx((prev) => (prev === 0 ? 1 : 0));
+    }
+    touchStartX.current = null;
+  };
 
   return (
     <section className="bg-[#ffffff] text-[#0a0a0a]">
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* LEFT COLUMN (§15.C) */}
-        <div className="lg:col-span-6 px-5 sm:px-10 lg:px-14 py-10 lg:py-14 space-y-7">
-          {/* Category Selector Button */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-start">
+        {/* 1. TITLE & CATEGORY BLOCK (Mobile #1 -> Desktop Top-Left) */}
+        <div className="order-1 lg:col-span-6 lg:col-start-1 px-5 sm:px-10 lg:px-14 pt-8 lg:pt-14 pb-6 space-y-5">
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/collections/beverages"
-              className="inline-block border-2 border-[#000000] bg-[#ffffff] text-[#000000] px-4 py-1.5 text-[12px] font-black tracking-[0.14em] uppercase hover:bg-[#000000] hover:text-[#ffffff] transition-colors"
+              className="inline-flex items-center min-h-[44px] border-2 border-[#000000] bg-[#ffffff] text-[#000000] px-4 text-[12px] font-black tracking-[0.14em] uppercase hover:bg-[#000000] hover:text-[#ffffff] transition-colors"
             >
               ENERGY
             </Link>
             {product.badge && (
-              <span className="inline-block bg-[#e2231a] text-[#ffffff] px-3 py-1.5 text-[11px] font-black tracking-[0.12em] uppercase">
+              <span className="inline-flex items-center min-h-[44px] bg-[#e2231a] text-[#ffffff] px-3 text-[11px] font-black tracking-[0.12em] uppercase">
                 {product.badge}
               </span>
             )}
           </div>
 
-          {/* H1 Flavour Name */}
           <div className="space-y-2">
             <h1 className="ld-h1-page text-[#000000]">{product.name}</h1>
-            <p className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#8a6d35]">
+            <p className="text-[14px] font-bold uppercase tracking-[0.12em] text-[#72561e]">
               {product.flavourNote} · {SITE_CONFIG.canSize}
             </p>
           </div>
+        </div>
 
+        {/* 2. GALLERY BLOCK (Mobile #2 right below title -> Desktop Sticky Right Column) */}
+        <div
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className="order-2 lg:order-none lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-[88px] lg:h-[calc(100vh-88px)] relative min-h-[380px] sm:min-h-[460px] flex items-center justify-center p-8 sm:p-10 border-y-[3px] lg:border-y-0 lg:border-l-[3px] border-[#000000] transition-colors duration-200"
+          style={{ backgroundColor: galleryBackground }}
+        >
+          <picture>
+            <source srcSet={product.webp} type="image/webp" />
+            <img
+              src={product.image}
+              alt={product.alt}
+              width={439}
+              height={568}
+              className="h-[310px] sm:h-[420px] lg:h-[520px] w-auto object-contain"
+            />
+          </picture>
+
+          <button
+            type="button"
+            onClick={() => setGalleryIdx((prev) => (prev === 0 ? 1 : 0))}
+            aria-label="Previous gallery view"
+            className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-[#ffffff] text-[#000000] border-2 border-[#000000] flex items-center justify-center hover:bg-[#c9a227] cursor-pointer"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            onClick={() => setGalleryIdx((prev) => (prev === 0 ? 1 : 0))}
+            aria-label="Next gallery view"
+            className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-[#ffffff] text-[#000000] border-2 border-[#000000] flex items-center justify-center hover:bg-[#c9a227] cursor-pointer"
+          >
+            →
+          </button>
+        </div>
+
+        {/* 3. DESCRIPTION, SELECT FLAVOR, SELECT SIZE & CTA BLOCK (Mobile #3 -> Desktop Bottom-Left) */}
+        <div className="order-3 lg:col-span-6 lg:col-start-1 px-5 sm:px-10 lg:px-14 pt-6 pb-12 lg:pt-0 lg:pb-14 space-y-7">
           {/* Product Description + §1 Claims Bullets */}
           <div className="space-y-3 border-t border-b border-[#e5e0d3] py-5">
             <h2 className="font-display text-[20px] uppercase tracking-[0.04em] text-[#000000]">
@@ -101,7 +150,7 @@ export function BeveragePdpClient({ product }: { product: BeverageProduct }) {
           {/* SELECT FLAVOR — Thumbnail row of the 4 cans */}
           <div className="space-y-3">
             <p className="text-[12.5px] font-black uppercase tracking-[0.16em] text-[#000000]">
-              SELECT FLAVOR: <span className="text-[#8a6d35]">{product.name}</span>
+              SELECT FLAVOR: <span className="text-[#72561e]">{product.name}</span>
             </p>
             <div className="grid grid-cols-4 gap-3 max-w-[360px]">
               {PRODUCTS.map((p) => {
@@ -111,24 +160,29 @@ export function BeveragePdpClient({ product }: { product: BeverageProduct }) {
                     key={p.slug}
                     href={`/products/${p.slug}`}
                     aria-label={`Select ${p.name}`}
-                    className={`p-2 bg-[#f4f1ea] flex items-center justify-center transition-colors ${
+                    className={`p-2 min-h-[76px] bg-[#f4f1ea] flex items-center justify-center transition-colors ${
                       isCurrent
                         ? 'border-[3px] border-[#000000]'
                         : 'border border-[#e5e0d3] hover:border-[#000000]'
                     }`}
                   >
-                    <img
-                      src={p.image}
-                      alt={p.name}
-                      className="h-[72px] w-auto object-contain"
-                    />
+                    <picture>
+                      <source srcSet={p.cardWebp} type="image/webp" />
+                      <img
+                        src={p.image}
+                        alt={p.name}
+                        width={260}
+                        height={336}
+                        className="h-[72px] w-auto object-contain"
+                      />
+                    </picture>
                   </Link>
                 );
               })}
             </div>
           </div>
 
-          {/* SELECT SIZE — Radios syncing ?size= to URL (§15.C) */}
+          {/* SELECT SIZE — Radios syncing ?size= to URL (§15.C & >=48px tap rows) */}
           <div className="space-y-3">
             <p className="text-[12.5px] font-black uppercase tracking-[0.16em] text-[#000000]">
               SELECT SIZE
@@ -142,7 +196,7 @@ export function BeveragePdpClient({ product }: { product: BeverageProduct }) {
                 return (
                   <label
                     key={opt.value}
-                    className={`flex items-center gap-3 px-4 py-3.5 border-2 cursor-pointer transition-colors ${
+                    className={`flex items-center gap-3 px-4 min-h-[52px] border-2 cursor-pointer transition-colors ${
                       active
                         ? 'border-[#000000] bg-[#f4f1ea]'
                         : 'border-[#e5e0d3] bg-[#ffffff] hover:border-[#000000]'
@@ -154,7 +208,7 @@ export function BeveragePdpClient({ product }: { product: BeverageProduct }) {
                       value={opt.value}
                       checked={active}
                       onChange={() => handleSizeSelect(opt.value)}
-                      className="w-4 h-4 accent-[#000000]"
+                      className="w-5 h-5 accent-[#000000]"
                     />
                     <span className="text-[14.5px] font-bold uppercase tracking-[0.04em]">
                       {opt.label}
@@ -165,15 +219,15 @@ export function BeveragePdpClient({ product }: { product: BeverageProduct }) {
             </div>
           </div>
 
-          {/* CTA: "Select Size" (disabled) -> "BUY ON AMAZON" + "SHOP IN STORE" */}
-          <div className="space-y-3 pt-2">
+          {/* CTA: "Select Size" (disabled) -> "BUY ON AMAZON" (if live URL) or honest disabled "BUY ON AMAZON — COMING SOON" (F2) */}
+          <div className="space-y-4 pt-2">
             {!selectedSize ? (
               <button type="button" disabled className="ld-btn w-full">
                 SELECT SIZE
               </button>
             ) : hasLiveAmazonUrl ? (
               <a
-                href={product.amazonUrl}
+                href={product.amazonUrl as string}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ld-btn ld-btn-black w-full"
@@ -181,69 +235,32 @@ export function BeveragePdpClient({ product }: { product: BeverageProduct }) {
                 BUY ON AMAZON
               </a>
             ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setAmazonNotice(true)}
-                  className="ld-btn ld-btn-black w-full"
-                >
-                  BUY ON AMAZON
+              <div className="space-y-4">
+                <button type="button" disabled className="ld-btn w-full">
+                  BUY ON AMAZON — COMING SOON
                 </button>
-                {amazonNotice && (
-                  <p className="text-[13.5px] font-semibold bg-[#f4f1ea] border-2 border-[#000000] p-3">
-                    Amazon listing for {product.name} ({selectedSize}) launches soon ({product.amazonUrl}). Join the{' '}
-                    <Link href="/pages/country-club" className="underline font-bold">
-                      Country Club waitlist
-                    </Link>{' '}
-                    to hear first.
+                <div className="border-2 border-[#000000] bg-[#f4f1ea] p-4 sm:p-5 space-y-3">
+                  <p className="text-[13px] font-black uppercase tracking-[0.12em] text-[#000000]">
+                    NOTIFY ME WHEN {product.name} DROPS
                   </p>
-                )}
-              </>
+                  <NotifyForm
+                    formType="notify"
+                    productSlug={product.slug}
+                    buttonLabel="NOTIFY ME"
+                  />
+                </div>
+              </div>
             )}
 
             <div className="text-center pt-1">
               <Link
                 href="/pages/where-to-buy"
-                className="inline-block text-[13.5px] font-black uppercase tracking-[0.1em] underline underline-offset-4 text-[#000000] hover:text-[#c9a227]"
+                className="inline-flex items-center justify-center min-h-[44px] px-4 text-[13.5px] font-black uppercase tracking-[0.1em] underline underline-offset-4 text-[#000000] hover:text-[#72561e]"
               >
                 SHOP IN STORE
               </Link>
             </div>
           </div>
-        </div>
-
-        {/* RIGHT COLUMN: Large Supplied Can Gallery + Prev/Next Arrows, NO Thumb Strip (§15.C) */}
-        <div
-          className="lg:col-span-6 lg:sticky lg:top-[88px] lg:h-[calc(100vh-88px)] relative min-h-[440px] flex items-center justify-center p-10 border-t-[3px] lg:border-t-0 lg:border-l-[3px] border-[#000000] transition-colors duration-200"
-          style={{ backgroundColor: galleryBackground }}
-        >
-          <picture>
-            <source srcSet={product.webp} type="image/webp" />
-            <img
-              src={product.image}
-              alt={product.alt}
-              width={439}
-              height={568}
-              className="h-[380px] sm:h-[480px] lg:h-[540px] w-auto object-contain"
-            />
-          </picture>
-
-          <button
-            type="button"
-            onClick={() => setGalleryIdx((prev) => (prev === 0 ? 1 : 0))}
-            aria-label="Previous gallery view"
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-[#ffffff] text-[#000000] border-2 border-[#000000] flex items-center justify-center hover:bg-[#c9a227] cursor-pointer"
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            onClick={() => setGalleryIdx((prev) => (prev === 0 ? 1 : 0))}
-            aria-label="Next gallery view"
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 bg-[#ffffff] text-[#000000] border-2 border-[#000000] flex items-center justify-center hover:bg-[#c9a227] cursor-pointer"
-          >
-            →
-          </button>
         </div>
       </div>
     </section>

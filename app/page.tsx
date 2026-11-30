@@ -1,8 +1,5 @@
 // ============================================================
 // 61st Sec — Homepage (§15.B Order & §12 AEO Summary)
-// 1) Hero Carousel -> 2) Beverage Carousel ("DEATH TO DROWSY")
-// 3) AEO Claims Strip -> 4) Sustainability Banner
-// 5) Merch Carousel ("61ST SEC MERCH") -> 6) Join Club / Sell 61st Sec CTAs
 // ============================================================
 
 import type { Metadata } from 'next';
@@ -19,13 +16,22 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     '61st Sec Sparkling Energy is the easy-drinking energy drink: 5 calories, zero sugar, 100mg unextreme caffeine, in four 12 fl oz flavours.',
   path: '/',
-  image: '/og-image.png',
+  image: '/og-image.jpg',
   imageAlt: '61st Sec Sparkling Energy hero banner — Death to Drowsy',
 });
 
 export default function HomePage() {
   return (
     <>
+      {/* Preload ONLY the responsive hero LCP image on Home (F4) */}
+      <link
+        rel="preload"
+        as="image"
+        imageSrcSet="/images/hero-cover-390.webp 390w, /images/hero-cover-768.webp 768w, /images/hero-cover-1440.webp 1440w, /images/hero-cover-2320.webp 2320w"
+        imageSizes="100vw"
+        type="image/webp"
+      />
+
       {/* 1. Full-bleed Hero Carousel (Slide 1 = cover.png, Slides 2-5 = 4 flavours) */}
       <HomeHeroCarousel />
 

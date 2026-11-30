@@ -7,7 +7,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { PLACEHOLDERS, SITE_CONFIG } from '@/lib/site-config';
+import { SITE_CONFIG } from '@/lib/site-config';
 import { PRODUCTS, getProductClaims, type BeverageProduct } from '@/data/products';
 import { useSite } from '@/components/providers/SiteProvider';
 
@@ -42,9 +42,9 @@ export function BeverageOnsitePurchase({ product }: { product: BeverageProduct }
           <p className="ld-kicker">SPARKLING ENERGY — THE EASY-DRINKING ENERGY DRINK</p>
           <h1 className="ld-h1-page">{product.name}</h1>
           <p className="text-[16px] font-bold">{product.flavourNote}</p>
-          <p className="font-display text-[28px]">
-            {unitPrice !== null ? `$${unitPrice.toFixed(2)}` : PLACEHOLDERS.PRICE}
-          </p>
+          {unitPrice !== null && (
+            <p className="font-display text-[28px]">${unitPrice.toFixed(2)}</p>
+          )}
 
           <div className="space-y-3">
             {(['single', '12-pack'] as const).map((option) => (
@@ -63,7 +63,7 @@ export function BeverageOnsitePurchase({ product }: { product: BeverageProduct }
                   />
                   {option === 'single' ? '12oz Single Can' : '12oz — 12 Pack'}
                 </span>
-                <span>{unitPrice !== null ? `$${unitPrice.toFixed(2)}` : PLACEHOLDERS.PRICE}</span>
+                {unitPrice !== null && <span>${unitPrice.toFixed(2)}</span>}
               </label>
             ))}
 
@@ -75,7 +75,9 @@ export function BeverageOnsitePurchase({ product }: { product: BeverageProduct }
                   onChange={(e) => setPurchaseType(e.target.checked ? 'subscribe' : 'one-time')}
                   className="accent-[#000000]"
                 />
-                Subscribe &amp; Save ({product.subscribeDiscount || PLACEHOLDERS.SUBSCRIBE_DISCOUNT})
+                {product.subscribeDiscount
+                  ? `Subscribe & Save (${product.subscribeDiscount})`
+                  : 'Subscribe & Save'}
               </span>
             </label>
           </div>
