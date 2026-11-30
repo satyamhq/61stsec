@@ -294,6 +294,8 @@ a {
 .animate-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
+  contain: layout style;
   animation: marquee-scroll 26s linear infinite;
 }
 

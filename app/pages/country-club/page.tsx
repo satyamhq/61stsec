@@ -52,7 +52,7 @@ export default function CountryClubPage() {
                   key={perk.step}
                   className="border-[3px] border-[#000000] bg-[#f4f1ea] p-6 flex gap-5 items-start"
                 >
-                  <span className="font-display text-[36px] leading-none text-[#c9a227]">
+                  <span className="font-display text-[36px] leading-none text-[#72561e]">
                     {perk.step}
                   </span>
                   <div className="space-y-1">

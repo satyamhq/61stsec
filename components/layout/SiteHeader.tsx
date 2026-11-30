@@ -23,6 +23,7 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSubmenu, setMobileSubmenu] = useState<'beverages' | 'merch' | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const justOpenedByHover = useRef<boolean>(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -44,6 +45,12 @@ export function SiteHeader() {
 
   const handleEnter = (menu: 'beverages' | 'merch') => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
+    if (activeMenu !== menu) {
+      justOpenedByHover.current = true;
+      setTimeout(() => {
+        justOpenedByHover.current = false;
+      }, 350);
+    }
     setActiveMenu(menu);
   };
 
@@ -67,9 +74,9 @@ export function SiteHeader() {
       className={`${headerPositionClass} z-40 w-full transition-colors duration-200 ${headerThemeClass}`}
       onMouseLeave={handleLeave}
     >
-      <div className="ld-container h-[64px] lg:h-[88px] flex items-center justify-between gap-4">
+      <div className="ld-container h-[64px] min-[1025px]:h-[88px] flex items-center justify-between gap-4">
         {/* Mobile Left: Hamburger (<=1024px) */}
-        <div className="flex items-center lg:hidden">
+        <div className="flex items-center min-[1025px]:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -94,7 +101,7 @@ export function SiteHeader() {
         </div>
 
         {/* Desktop Left / Mobile Centred: Supplied Wordmark Logo (§2 & §15.A) */}
-        <div className="flex items-center justify-center lg:justify-start shrink-0">
+        <div className="flex items-center justify-center min-[1025px]:justify-start shrink-0">
           <Link
             href="/"
             onClick={() => {
@@ -111,15 +118,15 @@ export function SiteHeader() {
                 alt="61st Sec wordmark"
                 width={300}
                 height={90}
-                className="h-[34px] lg:h-[44px] w-auto min-w-[110px] object-contain"
+                className="h-[34px] min-[1025px]:h-[44px] w-auto min-w-[110px] object-contain"
               />
             </picture>
           </Link>
         </div>
 
-        {/* Desktop Centred Navigation (6 exact links per §15.A & §16.3) */}
+        {/* Desktop Centred Navigation (6 exact links per §15.A & §16.3, collapses <=1024px) */}
         <nav
-          className="hidden lg:flex items-center justify-center gap-6 xl:gap-8 flex-1"
+          className="hidden min-[1025px]:flex items-center justify-center gap-6 xl:gap-8 flex-1"
           aria-label="Primary navigation"
         >
           {SITE_CONFIG.navLinks.map((item) => {
@@ -145,10 +152,12 @@ export function SiteHeader() {
                   onClick={() => setActiveMenu(null)}
                   className={`text-[14px] font-extrabold leading-none tracking-[0.06em] uppercase whitespace-nowrap py-3 transition-colors duration-150 inline-flex items-center ${
                     isActive || isDropdownOpen
-                      ? 'text-[#c9a227]'
+                      ? isTransparent
+                        ? 'text-[#c9a227]'
+                        : 'text-[#72561e]'
                       : isTransparent
                         ? 'text-[#ffffff] hover:text-[#c9a227]'
-                        : 'text-[#0a0a0a] hover:text-[#c9a227]'
+                        : 'text-[#0a0a0a] hover:text-[#72561e]'
                   }`}
                 >
                   {item.label}
@@ -158,17 +167,23 @@ export function SiteHeader() {
                     type="button"
                     aria-label={`Toggle ${item.label} submenu`}
                     aria-expanded={Boolean(isDropdownOpen)}
-                    onClick={() =>
+                    onClick={() => {
+                      if (justOpenedByHover.current && activeMenu === item.dropdown) {
+                        justOpenedByHover.current = false;
+                        return;
+                      }
                       setActiveMenu((prev) =>
                         prev === item.dropdown ? null : (item.dropdown as 'beverages' | 'merch')
-                      )
-                    }
-                    className={`p-1 text-[11px] leading-none cursor-pointer transition-colors ${
+                      );
+                    }}
+                    className={`w-7 h-7 flex items-center justify-center text-[11px] leading-none cursor-pointer transition-colors ${
                       isActive || isDropdownOpen
-                        ? 'text-[#c9a227]'
+                        ? isTransparent
+                          ? 'text-[#c9a227]'
+                          : 'text-[#72561e]'
                         : isTransparent
                           ? 'text-[#ffffff] hover:text-[#c9a227]'
-                          : 'text-[#0a0a0a] hover:text-[#c9a227]'
+                          : 'text-[#0a0a0a] hover:text-[#72561e]'
                     }`}
                   >
                     ▾
@@ -201,21 +216,28 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={openCart}
-            aria-label={`Open cart (${totalItems} items)`}
             className={`relative w-[44px] h-[44px] inline-flex items-center justify-center transition-colors cursor-pointer ${
-              isTransparent ? 'text-[#ffffff] hover:text-[#c9a227]' : 'text-[#0a0a0a] hover:text-[#c9a227]'
+              isTransparent ? 'text-[#ffffff] hover:text-[#c9a227]' : 'text-[#0a0a0a] hover:text-[#72561e]'
             }`}
           >
-            <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <span className="sr-only">Open cart (</span>
+            <svg
+              aria-hidden="true"
+              className="w-6 h-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M6 7h12l1 13H5L6 7z" />
               <path d="M9 7V6a3 3 0 0 1 6 0v1" />
             </svg>
             <span
-              aria-hidden="true"
               className="absolute -top-0.5 -right-0.5 min-w-[20px] h-[20px] px-1 bg-[#c9a227] text-[#000000] text-[11px] font-black leading-none flex items-center justify-center border border-[#000000]"
             >
               {totalItems}
             </span>
+            <span className="sr-only"> items)</span>
           </button>
         </div>
       </div>
@@ -223,7 +245,7 @@ export function SiteHeader() {
       {/* §15.A & §16.3: Plain White Second-Row Dropdown Bar (Centred Black Condensed Caps, NO Images) */}
       {activeMenu === 'beverages' && (
         <div
-          className="hidden lg:block w-full bg-[#ffffff] text-[#000000] border-t border-[#e5e0d3] border-b-[3px] border-b-[#000000]"
+          className="hidden min-[1025px]:block w-full bg-[#ffffff] text-[#000000] border-t border-[#e5e0d3] border-b-[3px] border-b-[#000000]"
           onMouseEnter={() => handleEnter('beverages')}
         >
           <div className="ld-container py-4 flex items-center justify-center gap-8 flex-wrap">
@@ -250,7 +272,7 @@ export function SiteHeader() {
 
       {activeMenu === 'merch' && (
         <div
-          className="hidden lg:block w-full bg-[#ffffff] text-[#000000] border-t border-[#e5e0d3] border-b-[3px] border-b-[#000000]"
+          className="hidden min-[1025px]:block w-full bg-[#ffffff] text-[#000000] border-t border-[#e5e0d3] border-b-[3px] border-b-[#000000]"
           onMouseEnter={() => handleEnter('merch')}
         >
           <div className="ld-container py-4 flex items-center justify-center gap-6 flex-wrap">
@@ -275,7 +297,7 @@ export function SiteHeader() {
       {/* Full-Screen Mobile Menu (<=1024px) */}
       {mobileOpen && (
         <div
-          className="lg:hidden fixed inset-x-0 top-[64px] h-[calc(100dvh-64px)] bg-[#000000] text-[#ffffff] z-50 overflow-y-auto overscroll-contain flex flex-col justify-between p-6 pb-[max(24px,env(safe-area-inset-bottom))]"
+          className="min-[1025px]:hidden fixed inset-x-0 top-[64px] h-[calc(100dvh-64px)] bg-[#000000] text-[#ffffff] z-50 overflow-y-auto overscroll-contain flex flex-col justify-between p-6 pb-[max(24px,env(safe-area-inset-bottom))]"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile menu"

@@ -61,7 +61,7 @@ export function HomeHeroCarousel() {
           <div className="w-full overflow-hidden my-auto">
             <picture>
               <source
-                srcSet="/images/hero-cover-390.webp 390w, /images/hero-cover-768.webp 768w, /images/hero-cover-1440.webp 1440w, /images/hero-cover-2320.webp 2320w"
+                srcSet="/images/hero-cover-390.webp 390w, /images/hero-cover-820.webp 820w, /images/hero-cover-1440.webp 1440w, /images/hero-cover-2320.webp 2320w"
                 sizes="100vw"
                 type="image/webp"
               />
@@ -105,7 +105,7 @@ export function HomeHeroCarousel() {
                     {product.badge}
                   </span>
                 )}
-                <p className="text-[12.5px] font-black tracking-[0.26em] uppercase text-[#e8c85a]">
+                <p className="text-[12.5px] font-black tracking-[0.26em] uppercase text-[#ffffff]">
                   SPARKLING ENERGY · 12 FL. OZ. (355 ML)
                 </p>
                 <h2 className="ld-h1-hero text-[#ffffff]">{product.name}</h2>

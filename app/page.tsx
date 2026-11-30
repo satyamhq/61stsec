@@ -27,7 +27,7 @@ export default function HomePage() {
       <link
         rel="preload"
         as="image"
-        imageSrcSet="/images/hero-cover-390.webp 390w, /images/hero-cover-768.webp 768w, /images/hero-cover-1440.webp 1440w, /images/hero-cover-2320.webp 2320w"
+        imageSrcSet="/images/hero-cover-390.webp 390w, /images/hero-cover-820.webp 820w, /images/hero-cover-1440.webp 1440w, /images/hero-cover-2320.webp 2320w"
         imageSizes="100vw"
         type="image/webp"
       />

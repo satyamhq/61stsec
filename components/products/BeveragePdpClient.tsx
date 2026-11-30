@@ -97,6 +97,8 @@ export function BeveragePdpClient({ product }: { product: BeverageProduct }) {
               alt={product.alt}
               width={439}
               height={568}
+              fetchPriority="high"
+              decoding="sync"
               className="h-[310px] sm:h-[420px] lg:h-[520px] w-auto object-contain"
             />
           </picture>

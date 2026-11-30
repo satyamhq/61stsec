@@ -22,6 +22,15 @@ export function CookieBanner() {
   const [analytics, setAnalytics] = useState(true);
   const [marketing, setMarketing] = useState(false);
 
+  useEffect(() => {
+    if (!cookieSettingsOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeCookieSettings();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [cookieSettingsOpen, closeCookieSettings]);
+
   const showBanner = cookieConsent === null && !cookieSettingsOpen;
 
   return (
@@ -71,8 +80,12 @@ export function CookieBanner() {
           role="dialog"
           aria-modal="true"
           aria-label="Cookie Settings"
+          onClick={closeCookieSettings}
         >
-          <div className="bg-[#ffffff] text-[#0a0a0a] border-[3px] border-[#000000] ld-hard-shadow max-w-[500px] w-full p-8 space-y-5 relative">
+          <div
+            className="bg-[#ffffff] text-[#0a0a0a] border-[3px] border-[#000000] ld-hard-shadow max-w-[500px] w-full p-8 space-y-5 relative"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
               type="button"
               onClick={closeCookieSettings}
