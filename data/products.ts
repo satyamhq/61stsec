@@ -29,7 +29,6 @@ export interface BeverageProduct {
   price: number | null;
   packPrice: number | null;
   subscribeDiscount: string | null;
-  amazonUrl: string | null;
   nutrition: string | null;
 }
 
@@ -57,7 +56,6 @@ export const PRODUCTS: BeverageProduct[] = [
     price: null,
     packPrice: null,
     subscribeDiscount: null,
-    amazonUrl: null, // Set real https://www.amazon.com/... URL once live
     nutrition: null,
   },
   {
@@ -83,7 +81,6 @@ export const PRODUCTS: BeverageProduct[] = [
     price: null,
     packPrice: null,
     subscribeDiscount: null,
-    amazonUrl: null,
     nutrition: null,
   },
   {
@@ -109,7 +106,6 @@ export const PRODUCTS: BeverageProduct[] = [
     price: null,
     packPrice: null,
     subscribeDiscount: null,
-    amazonUrl: null,
     nutrition: null,
   },
   {
@@ -135,7 +131,6 @@ export const PRODUCTS: BeverageProduct[] = [
     price: null,
     packPrice: null,
     subscribeDiscount: null,
-    amazonUrl: null,
     nutrition: null,
   },
 ];

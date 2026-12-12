@@ -1,7 +1,7 @@
 // ============================================================
 // 61st Sec — Beverage PDP (§15.C, F2, §7.5 Mobile Stacking)
 // Desktop: Left column (Title + Description + Flavour + Size + CTA), Right sticky Gallery.
-// Mobile: Title -> Gallery (with touch swipe + 44x44 arrows) -> Description -> SELECT FLAVOR -> SELECT SIZE -> CTA -> SHOP IN STORE + Notify Me.
+// Mobile: Title -> Gallery (with touch swipe + 44x44 arrows) -> Description -> SELECT FLAVOR -> SELECT SIZE -> BUY NOW -> Sold Out / New Drop Notify -> SHOP IN STORE.
 // ============================================================
 'use client';
 
@@ -17,6 +17,7 @@ type SizeChoice = '12oz-12pack' | '12oz-single' | null;
 export function BeveragePdpClient({ product }: { product: BeverageProduct }) {
   const router = useRouter();
   const [selectedSize, setSelectedSize] = useState<SizeChoice>(null);
+  const [buyNowClicked, setBuyNowClicked] = useState(false);
   const [galleryIdx, setGalleryIdx] = useState(0); // 0 = flavour backdrop, 1 = solid black studio
   const touchStartX = useRef<number | null>(null);
 
@@ -36,10 +37,6 @@ export function BeveragePdpClient({ product }: { product: BeverageProduct }) {
     setSelectedSize(size);
     router.replace(`/products/${product.slug}?size=${size}`, { scroll: false });
   };
-
-  const hasLiveAmazonUrl = Boolean(
-    product.amazonUrl && /^https?:\/\//i.test(product.amazonUrl)
-  );
 
   const galleryBackground = galleryIdx === 0 ? product.colors.surface : '#000000';
 
@@ -225,34 +222,42 @@ export function BeveragePdpClient({ product }: { product: BeverageProduct }) {
               </div>
             </div>
 
-            {/* CTA: "Select Size" (disabled) -> "BUY ON AMAZON" (or honest disabled "BUY ON AMAZON — COMING SOON") + full-width SHOP IN STORE */}
+            {/* CTA: "BUY NOW" -> on click reveals Sold Out + New Drop email signup + full-width SHOP IN STORE */}
             <div className="space-y-3 pt-1">
-              {!selectedSize ? (
-                <button type="button" disabled className="ld-btn w-full">
-                  SELECT SIZE
-                </button>
-              ) : hasLiveAmazonUrl ? (
-                <a
-                  href={product.amazonUrl as string}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              {!buyNowClicked ? (
+                <button
+                  type="button"
+                  onClick={() => setBuyNowClicked(true)}
                   className="ld-btn ld-btn-black w-full"
                 >
-                  BUY ON AMAZON
-                </a>
+                  BUY NOW
+                </button>
               ) : (
-                <div className="space-y-3">
-                  <button type="button" disabled className="ld-btn w-full">
-                    BUY ON AMAZON — COMING SOON
+                <div className="space-y-3" aria-live="polite">
+                  <button
+                    type="button"
+                    disabled
+                    className="ld-btn w-full"
+                  >
+                    SOLD OUT
                   </button>
-                  <div className="border-2 border-[#000000] bg-[#f4f1ea] p-4 sm:p-5 space-y-3">
-                    <p className="text-[13px] font-black uppercase tracking-[0.12em] text-[#000000]">
-                      NOTIFY ME WHEN {product.name} DROPS
+                  <div className="border-[3px] border-[#000000] bg-[#f4f1ea] p-4 sm:p-5 space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="bg-[#e2231a] text-[#ffffff] px-2.5 py-1 text-[11px] font-black tracking-[0.12em] uppercase">
+                        SOLD OUT
+                      </span>
+                      <span className="text-[12px] font-black uppercase tracking-[0.14em] text-[#72561e]">
+                        NEW DROP COMING SOON
+                      </span>
+                    </div>
+                    <p className="text-[15px] font-bold text-[#000000] leading-[1.45]">
+                      {product.name} is currently sold out. Enter your email to get notified when the new drop lands.
                     </p>
                     <NotifyForm
                       formType="notify"
                       productSlug={product.slug}
                       buttonLabel="NOTIFY ME"
+                      placeholder="Enter your email for the new drop"
                     />
                   </div>
                 </div>

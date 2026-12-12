@@ -57,7 +57,7 @@ export const FAQS: FaqItem[] = [
     category: 'Orders & Availability',
     question: 'Where can I buy 61st Sec Sparkling Energy?',
     answer:
-      '61st Sec is preparing for retail and Amazon launch. Join the Country Club waitlist or check Where To Buy for launch updates, or email drink@61stsec.com.',
+      '61st Sec is currently sold out online while we prepare for our next drop and retail launch. Join the new drop list on any product page, sign up for the Country Club waitlist, check Where To Buy, or email drink@61stsec.com.',
   },
   {
     id: 'shipping-returns',
