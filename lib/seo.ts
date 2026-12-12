@@ -9,7 +9,16 @@ import type { BeverageProduct } from '@/data/products';
 import type { FaqItem } from '@/data/faqs';
 
 export function getSiteBase(): string {
-  return SITE_CONFIG.siteUrl.replace(/\/$/, '');
+  const rawEnvSiteUrl = (
+    process.env.APP_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    ''
+  ).trim();
+  const resolved =
+    rawEnvSiteUrl && !/localhost|127\.0\.0\.1/i.test(rawEnvSiteUrl)
+      ? rawEnvSiteUrl
+      : SITE_CONFIG.siteUrl;
+  return resolved.replace(/\/$/, '');
 }
 
 export function absUrl(pathOrUrl: string): string {

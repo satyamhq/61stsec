@@ -17,16 +17,10 @@ export interface NavItem {
   dropdown?: 'beverages' | 'merch';
 }
 
-const rawEnvSiteUrl = (process.env.NEXT_PUBLIC_APP_URL || '').trim();
-const resolvedSiteUrl =
-  rawEnvSiteUrl && !/localhost|127\.0\.0\.1/i.test(rawEnvSiteUrl)
-    ? rawEnvSiteUrl.replace(/\/$/, '')
-    : 'https://61stsec.com';
-
 export const SITE_CONFIG = {
   brandName: '61st Sec',
   brandSlug: '61stsec',
-  siteUrl: resolvedSiteUrl,
+  siteUrl: 'https://61stsec.com',
   category: 'Sparkling Energy Drink',
   tagline: 'The Easy-Drinking Energy Drink',
   canSlogan: 'DEATH TO DROWSY',

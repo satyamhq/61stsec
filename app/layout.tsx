@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Archivo, Archivo_Black, Anton } from 'next/font/google';
 import './globals.css';
 import { SITE_CONFIG } from '@/lib/site-config';
-import { absUrl, getGlobalGraphSchema } from '@/lib/seo';
+import { absUrl, getGlobalGraphSchema, getSiteBase } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SiteProvider } from '@/components/providers/SiteProvider';
 import { SiteHeader } from '@/components/layout/SiteHeader';
@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_CONFIG.siteUrl),
+  metadataBase: new URL(getSiteBase()),
   applicationName: SITE_CONFIG.brandName,
   title: {
     default:
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   creator: SITE_CONFIG.brandName,
   publisher: SITE_CONFIG.brandName,
   alternates: {
-    canonical: SITE_CONFIG.siteUrl,
+    canonical: getSiteBase(),
   },
   robots: {
     index: true,
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: '61st Sec: Sparkling Energy — Death to Drowsy',
     description:
       'The Easy-Drinking Energy Drink — zero sugar, 5 calories, 100mg unextreme caffeine across four 12 fl oz flavours.',
-    url: SITE_CONFIG.siteUrl,
+    url: getSiteBase(),
     siteName: SITE_CONFIG.brandName,
     type: 'website',
     locale: 'en_US',
